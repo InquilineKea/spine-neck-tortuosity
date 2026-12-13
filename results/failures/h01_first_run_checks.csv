@@ -1,0 +1,27 @@
+check,value,tolerance,passed,note
+accounting: candidates = sum of status counts,0.0,0,True,
+accounting: analysed spines = status ok with head >= 2x neck,0.0,0,True,
+download or measurement errors,0.0,0,True,candidates whose download or measurement raised
+"model R_neck = rho * measured int ds/A, max rel",5.551115123125783e-16,1e-09,True,
+"straightened: R ratio = 1/tortuosity, max rel",6.661338147750939e-16,1e-09,True,
+"uniform: R ratio = 1/bottleneck factor, max rel",1.1102230246251565e-15,1e-09,True,
+"bottleneck factor >= 1 (Jensen), min - 1",0.025582277048874724,0,True,
+"tortuosity >= 1, min - 1",0.0,0,True,
+"log-variance decomposition closes, max abs residual",21.370295420325068,1e-09,False,
+variance shares sum to 1,2.220446049250313e-16,1e-09,True,
+"Ca budget closes [measured], max abs",2.845492863841871e-09,0.002,True,
+"synaptic charge balance [measured], max abs",3.380587192649734e-09,0.005,True,
+"Ca budget closes [straightened], max abs",2.8462664073919693e-09,0.002,True,
+"synaptic charge balance [straightened], max abs",3.3753073767897603e-09,0.005,True,
+"Ca budget closes [uniform], max abs",2.8500735719318227e-09,0.002,True,
+"synaptic charge balance [uniform], max abs",3.358735624225728e-09,0.005,True,
+"Ca budget closes [measured_head], max abs",3.5119216527550116e-09,0.002,True,
+"synaptic charge balance [measured_head], max abs",3.3809895916432745e-09,0.005,True,
+phantoms measured,0.0,0,True,phantoms rejected by the pipeline
+"phantom straight necks: tortuosity - 1, max",0.010427157132922193,0.03,True,false tortuosity created by voxelisation
+"phantom arc length ratio - 1, worst",0.36011033506634593,0.15,False,
+"phantom int ds/A ratio - 1, worst",0.34089028367261953,0.25,False,
+"phantom int ds/A ratio - 1, median",-0.1438471703424513,0.12,False,
+"phantom min diameter ratio - 1, worst",0.25215180203391685,0.2,False,
+"phantom head volume ratio - 1, worst",0.034543786775174556,0.1,True,
+"phantom curved necks: tortuosity ratio - 1, worst",0.12737782986509816,0.15,True,smoothing cuts corners: tortuosity is under-estimated

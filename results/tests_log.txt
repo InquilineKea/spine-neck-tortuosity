@@ -1,3 +1,14 @@
+test_empty_and_off_cell (test_h01.Measurement) ... ok
+test_phantom_pinch_is_seen (test_h01.Measurement) ... ok
+test_phantom_recovery (test_h01.Measurement) ... ok
+test_shaft_synapse_rejected (test_h01.Measurement) ... ok
+test_bundled_cutouts_remeasure (test_h01.Model) ... ok
+test_notebook_and_script_agree (test_h01.Model) ... ok
+test_recorded_runs (test_h01.Model) ... ok
+test_variants (test_h01.Model) ... ok
+test_cutout_save_load (test_h01.Reader) ... ok
+test_decoder_roundtrip (test_h01.Reader) ... ok
+test_morton_bit_allocation (test_h01.Reader) ... ok
 test_budget_closes_with_pump (test_spine_biophys.Calcium) ... ok
 test_buffer_is_a_time_rescale (test_spine_biophys.Calcium) ... ok
 test_equal_resistance_necks_differ_only_in_calcium (test_spine_biophys.Calcium) ... ok
@@ -41,6 +52,6 @@ test_229_MOhm (test_spine_neck.TestSourceReproduction) ... ok
 test_scaling_table (test_spine_neck.TestSourceReproduction) ... ok
 
 ----------------------------------------------------------------------
-Ran 40 tests in 6.698s
+Ran 51 tests in 70.905s
 
 OK

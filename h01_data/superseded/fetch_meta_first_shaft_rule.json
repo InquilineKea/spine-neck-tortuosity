@@ -1,0 +1,48 @@
+{
+ "source": "https://storage.googleapis.com/h01-release/data/20210601/proofread_104",
+ "synapse_csv": "https://storage.googleapis.com/h01-release/data/20210601/proofread_104/synapse_locations.csv",
+ "synapse_csv_sha256": "640ccb12c75b930f96373c7273bbf9688aa111b97b425ee22d8ef6db19f496be",
+ "license": "CC BY 4.0",
+ "citation": "Shapson-Coe et al., Science 384, eadk4858 (2024); https://h01-release.storage.googleapis.com/landing.html",
+ "selection": "12 proofread cells with the most annotated postsynaptic sites; 130 sites per cell drawn without replacement, numpy default_rng(0)",
+ "cells": [
+  "4873639924",
+  "3955003482",
+  "4711567524",
+  "5832764277",
+  "5061320552",
+  "1930502394",
+  "620880207",
+  "2889815798",
+  "3329117097",
+  "5352961465",
+  "1900905433",
+  "1874244336"
+ ],
+ "cutout_half_size_vox": [
+  250,
+  250,
+  55
+ ],
+ "voxel_nm": [
+  8.0,
+  8.0,
+  33.0
+ ],
+ "n_candidates": 1560,
+ "status_counts": {
+  "spine_touches_box": 1053,
+  "no_shaft_through_box": 96,
+  "ok": 67,
+  "spine_not_attached_in_box": 30,
+  "no_distinct_head": 13,
+  "shaft_synapse": 255,
+  "no_path": 7,
+  "fragment_too_small": 29,
+  "neck_too_short": 2,
+  "path_too_short": 6,
+  "synapse_off_cell": 2
+ },
+ "wall_s": 1499.1,
+ "fetched_utc": "2026-12-13T05:53:59Z"
+}

@@ -1,0 +1,13 @@
+status,n
+shaft_synapse,512
+ok,451
+spine_touches_box,163
+no_distinct_head,139
+head_under_2x_neck,113
+fragment_too_small,50
+no_path,41
+spine_not_attached_in_box,31
+neck_too_short,24
+path_too_short,18
+no_shaft_through_box,16
+synapse_off_cell,2

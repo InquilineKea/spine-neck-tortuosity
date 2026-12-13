@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")"
 if [ "${SPINE_INNER:-0}" != "1" ]; then
   mkdir -p results
-  CLEAN=(env -i SPINE_INNER=1 HOME="$HOME" PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin" LANG=C.UTF-8
+  CLEAN=(env -i SPINE_INNER=1 H01_REMEASURE="${H01_REMEASURE:-0}" HOME="$HOME" PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin" LANG=C.UTF-8
          OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 MPLBACKEND=Agg)
   if unshare -rn true 2>/dev/null; then
     echo "isolation: scrubbed env + private network namespace (loopback only)" | tee results/reproduce_log.txt
@@ -22,12 +22,13 @@ step() { echo; echo "=== $* ==="; }
 step "1/7 static environment report (results/environment.json)"
 python3 provenance/check_env.py results/environment.json
 step "2/7 companion script -> results/script"
-rm -rf results/script results/notebook
+rm -rf results/script results/notebook results/h01_remeasure.json
 python3 spine_neck.py run --out results/script
 python3 -W ignore spine_biophys.py run --out results/script/biophys
+python3 -W ignore h01_model.py run --data h01_data --out results/script/h01   # offline: uses the bundled H01 cutout measurements
 step "3/7 build and execute notebook -> results/notebook (clean kernel, top to bottom)"
 python3 build_notebook.py
-jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1200 --ExecutePreprocessor.kernel_name=python3 spine_neck_tortuosity.ipynb
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=2400 --ExecutePreprocessor.kernel_name=python3 spine_neck_tortuosity.ipynb
 step "4/7 static HTML export -> export/spine_neck_tortuosity.html"
 mkdir -p export
 jupyter nbconvert --to html --output-dir export spine_neck_tortuosity.ipynb
@@ -38,13 +39,17 @@ set -e
 tail -4 results/tests_log.txt
 step "6/7 replay saved traces -> results/replay_log.txt"
 { for w in script notebook; do python3 spine_neck.py replay results/$w/trace_baseline.json; python3 -W ignore spine_biophys.py replay results/$w/biophys/trace_biophys.json; done; } | tee results/replay_log.txt
-step "7/7 checksums -> SHA256SUMS"
-find . -type f -not -path './.git/*' -not -path './dist/*' -not -name SHA256SUMS -not -name reproduce_log.txt -not -name tests_log.txt -not -path '*/__pycache__/*' | LC_ALL=C sort | xargs sha256sum > SHA256SUMS
+if [ "$H01_REMEASURE" = "1" ]; then
+  step "optional: re-measure all bundled H01 cutouts from the voxels (about 25 min) -> results/h01_remeasure.json"
+  python3 -W ignore h01_model.py remeasure --data h01_data | tee results/h01_remeasure.json
+fi
+step "7/7 checksums -> SHA256SUMS (H01 cutouts are listed separately in h01_data/CUTOUTS.sha256)"
+find . -type f -not -path './.git/*' -not -path './dist/*' -not -path './h01_data/cutouts/*' -not -name SHA256SUMS -not -name reproduce_log.txt -not -name tests_log.txt -not -path '*/__pycache__/*' | LC_ALL=C sort | xargs sha256sum > SHA256SUMS
 python3 - <<'PY'
 import json, sys
 bad = 0
-for w in ("script", "notebook", "script/biophys", "notebook/biophys"):
-    m = json.load(open(f"results/{w}/meta.json")); bad = bad or m['n_failed_checks']; print(f"{w:16s}: {m['n_checks'] - m['n_failed_checks']}/{m['n_checks']} validation checks passed, {m['total_s']:.1f} s")
+for w in ("script", "notebook", "script/biophys", "notebook/biophys", "script/h01", "notebook/h01"):
+    m = json.load(open(f"results/{w}/meta.json")); bad = bad or m['n_failed_checks']; print(f"{w:16s}: {m['n_checks'] - m['n_failed_checks']}/{m['n_checks']} validation checks passed, {m.get('total_s', m.get('wall_s')):.1f} s")
 sys.exit(1 if bad else 0)
 PY
 echo "tests exit code: $TEST_RC"

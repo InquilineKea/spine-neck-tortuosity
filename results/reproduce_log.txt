@@ -5,42 +5,43 @@ packages: 20/21 clean; network_reachable=False; credential-like env vars=0
 
 === 2/7 companion script -> results/script ===
 [ok] reproduce        0.00 s
-[ok] A                0.56 s
-[ok] B                1.76 s
-[ok] C                0.88 s
-[ok] overwhelm        0.99 s
-[ok] sensitivity      1.43 s
-[ok] convergence      1.54 s
-[ok] montecarlo      25.31 s
+[ok] A                0.43 s
+[ok] B                1.60 s
+[ok] C                0.86 s
+[ok] overwhelm        0.92 s
+[ok] sensitivity      1.27 s
+[ok] convergence      1.46 s
+[ok] montecarlo      23.65 s
 [ok] validate         0.05 s
-checks: 89/89 passed; total 32.5 s; outputs in results/script
-[ok] bA               2.31 s
-[ok] bB               3.65 s
-[ok] bC               2.38 s
-[ok] pair             0.68 s
-[ok] g_sweep          6.27 s
-[ok] gamma_sweep      9.25 s
-[ok] iso_R            1.62 s
-[ok] mg_control       1.52 s
-[ok] convergence      9.34 s
-[ok] montecarlo      55.11 s
-[ok] validate         0.71 s
-checks: 90/90 passed; total 92.8 s; outputs in results/script/biophys
+checks: 89/89 passed; total 30.2 s; outputs in results/script
+[ok] bA               2.06 s
+[ok] bB               3.55 s
+[ok] bC               2.42 s
+[ok] pair             0.69 s
+[ok] g_sweep          6.39 s
+[ok] gamma_sweep      8.89 s
+[ok] iso_R            1.64 s
+[ok] mg_control       1.53 s
+[ok] convergence      9.45 s
+[ok] montecarlo      55.38 s
+[ok] validate         0.72 s
+checks: 90/90 passed; total 92.7 s; outputs in results/script/biophys
+H01: 451 spines from 1560 candidates on 12 cells; checks 26/26 passed; 125.3 s; outputs in results/script/h01
 
 === 3/7 build and execute notebook -> results/notebook (clean kernel, top to bottom) ===
-wrote spine_neck_tortuosity.ipynb (unexecuted, 38 cells)
+wrote spine_neck_tortuosity.ipynb (unexecuted, 46 cells)
 [NbConvertApp] Converting notebook spine_neck_tortuosity.ipynb to notebook
 [IPKernelApp] WARNING | debugpy_stream undefined, debugging will not be enabled
-[NbConvertApp] Writing 2031750 bytes to spine_neck_tortuosity.ipynb
+[NbConvertApp] Writing 2820975 bytes to spine_neck_tortuosity.ipynb
 
 === 4/7 static HTML export -> export/spine_neck_tortuosity.html ===
 [NbConvertApp] Converting notebook spine_neck_tortuosity.ipynb to html
-[NbConvertApp] WARNING | Alternative text is missing on 14 image(s).
-[NbConvertApp] Writing 2396602 bytes to export/spine_neck_tortuosity.html
+[NbConvertApp] WARNING | Alternative text is missing on 19 image(s).
+[NbConvertApp] Writing 3204330 bytes to export/spine_neck_tortuosity.html
 
 === 5/7 tests -> results/tests_log.txt ===
 ----------------------------------------------------------------------
-Ran 40 tests in 6.698s
+Ran 51 tests in 70.905s
 
 OK
 
@@ -74,10 +75,12 @@ OK
  "sha256_replayed": "bd51434af18d33f2b83db350e1ca23a120a21efd36ba8cb512a575b4d02b36e9"
 }
 
-=== 7/7 checksums -> SHA256SUMS ===
-script          : 89/89 validation checks passed, 32.5 s
-notebook        : 89/89 validation checks passed, 29.9 s
-script/biophys  : 90/90 validation checks passed, 92.8 s
-notebook/biophys: 90/90 validation checks passed, 94.5 s
+=== 7/7 checksums -> SHA256SUMS (H01 cutouts are listed separately in h01_data/CUTOUTS.sha256) ===
+script          : 89/89 validation checks passed, 30.2 s
+notebook        : 89/89 validation checks passed, 31.2 s
+script/biophys  : 90/90 validation checks passed, 92.7 s
+notebook/biophys: 90/90 validation checks passed, 97.3 s
+script/h01      : 26/26 validation checks passed, 125.3 s
+notebook/h01    : 26/26 validation checks passed, 130.9 s
 tests exit code: 0
 REPRODUCTION OK

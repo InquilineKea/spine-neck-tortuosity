@@ -58,19 +58,19 @@
   "mg_control": "experiment A necks with the Mg block frozen at rest: isolates voltage-dependent NMDA gain"
  },
  "timing_s": {
-  "bA": 2.0716204210002616,
-  "bB": 3.6637764510001034,
-  "bC": 2.537218310999833,
-  "pair": 0.6959633419996862,
-  "g_sweep": 6.43206449399986,
-  "gamma_sweep": 8.887807794999844,
-  "iso_R": 1.6786483169998974,
-  "mg_control": 1.5743274319997909,
-  "convergence": 9.637674794999839,
-  "montecarlo": 56.594365773999925,
-  "validate": 0.7556914649999271
+  "bA": 2.133699945999979,
+  "bB": 3.683274868000808,
+  "bC": 2.5189744640001663,
+  "pair": 0.7196853790001114,
+  "g_sweep": 6.600147723999726,
+  "gamma_sweep": 9.216633156999706,
+  "iso_R": 1.7305614439992496,
+  "mg_control": 1.7500130819998958,
+  "convergence": 10.082001998000123,
+  "montecarlo": 58.08390296200014,
+  "validate": 0.7563672229998701
  },
- "total_s": 94.52915859699897,
+ "total_s": 97.27526224699977,
  "n_checks": 90,
  "n_failed_checks": 0,
  "failed_checks": []

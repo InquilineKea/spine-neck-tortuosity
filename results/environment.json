@@ -237,6 +237,7 @@
  "network_reachable": false,
  "credential_like_env_names": [],
  "env_names": [
+  "H01_REMEASURE",
   "HOME",
   "IPYTHONDIR",
   "JUPYTER_RUNTIME_DIR",

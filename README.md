@@ -23,7 +23,7 @@ runs the tests, replays the saved trace and writes `SHA256SUMS`.
 | `results/*/checks.csv`, `run_log.jsonl` | every validation check with value, tolerance, pass/fail | each producer |
 | `results/FAILURES.md` | failures hit during development and what was done | written by hand |
 | `results/tests_log.txt`, `replay_log.txt`, `reproduce_log.txt`, `environment.json` | raw logs of the last `reproduce.sh` | reproduce.sh |
-| `tests/` | 40 `unittest` tests (23 passive, 17 extension): `python3 -W ignore -m unittest discover -s tests -v` | — |
+| `tests/` | 51 `unittest` tests (23 passive, 17 extension, 11 H01): `python3 -W ignore -m unittest discover -s tests -v` | — |
 | `provenance/` | dependency provenance / integrity / risk report and its checker | — |
 | `inputs/spine-neck-source.md` | the source section supplied by the user | user |
 
@@ -44,8 +44,28 @@ runs the tests, replays the saved trace and writes `SHA256SUMS`.
 All synapse, buffer and pump values are hypothetical round numbers, so effect sizes are illustrative. The Mg²⁺ block uses the functional form of
 Jahr & Stevens (1990, J. Neurosci. 10:3178) with constants as commonly quoted, not re-read from the paper.
 
+## Measured human necks: H01 (notebook section 13)
+Geometry from the public H01 human temporal-cortex connectome (Shapson-Coe et al., Science, https://doi.org/10.1126/science.adk4858; CC BY 4.0;
+https://h01-release.storage.googleapis.com/landing.html). 1,560 postsynaptic sites on 12 proofread cells were sampled; spine necks that pass the
+measurement rules are run through the passive and biophysical models. Only the neck geometry is measured; every electrical, synaptic and Ca²⁺ value is hypothetical.
+
+| Path | What |
+|---|---|
+| `h01_reader.py` | read-only reader for the H01 segmentation (anonymous HTTPS range requests; no third-party reader) |
+| `h01_spines.py` | shaft / spine / neck measurement on a voxel mask, plus the synthetic phantom generator |
+| `h01_fetch.py` | **the only step that uses the network**: samples sites, downloads cutouts, measures. Already run; not part of `reproduce.sh` |
+| `h01_model.py` | offline: `run` (models + analysis + checks) and `remeasure` (re-measure bundled cutouts from the voxels) |
+| `h01_data/cutouts/` | the 1,560 downloaded segmentation cutouts (bit-packed masks), hashes in `h01_data/CUTOUTS.sha256` |
+| `h01_data/candidates.csv`, `profiles/` | status and scalars for every sampled site (rejections included); neck profiles |
+| `h01_data/superseded/` | first measurement pass with the earlier shaft rule (67 accepted) and the download log |
+| `results/*/h01/` | per-spine table, per-cell CSVs, phantoms, checks, figures, from each producer |
+| `results/failures/` | checks and phantom table from the first H01 model run, in which 5 checks failed |
+
+`H01_REMEASURE=1 bash reproduce.sh` additionally re-measures all cutouts from the voxels (about 25 min). To re-download instead:
+`python3 h01_fetch.py --cells 12 --per-cell 130 --seed 0 --out h01_new` (needs network, about 25 min download plus 25 min measurement).
+
 ## Scope
-All dimensions are hypothetical; ρ = 1.5 Ω·m, 0.8 µm, tortuosity 1.5 and 100 nm are the source's illustrative assumptions. No measurements were
+All dimensions outside the H01 section are hypothetical; ρ = 1.5 Ω·m, 0.8 µm, tortuosity 1.5 and 100 nm are the source's illustrative assumptions. No measurements were
 taken from the cited papers (Araya et al. 2006, https://pmc.ncbi.nlm.nih.gov/articles/PMC1693855/ ; Tønnesen et al. 2014,
 https://www.nature.com/articles/nn.3682), which were not opened. The baseline model is passive and linear; the extension adds only synaptic conductances and a linear buffer-and-pump calcium model. There are no
 voltage-gated channels, receptor kinetics or 3-D field solve; the curvature correction in experiment B is an analytical estimate. Nothing here supports a disease-specific conclusion.

@@ -1,6 +1,6 @@
-# Provenance, integrity and risk report (written before the first model run)
+# Provenance, integrity and risk report (written before the first model run; H01 section added before the first H01 download)
 
-**Imported code: none.** No repository, package or script was downloaded and executed for this work. The only third-party code that runs is
+**Imported code: none.** No repository, package or script was downloaded and executed for this work (the H01 extension downloads data only, see the last section). The only third-party code that runs is
 what was already installed on the VM. All model code in this bundle was written in this session.
 
 ## Inputs
@@ -38,3 +38,21 @@ Findings:
 * No GPU, paid API, extra machine, local-machine access or deployment was used.
 
 `check_env.py` repeats the offline part of this inspection on every `bash reproduce.sh` and writes `results/environment.json`.
+
+## H01 connectome data (added for notebook section 13)
+| Item | Value |
+|---|---|
+| Dataset | H01 human temporal cortex, release page https://h01-release.storage.googleapis.com/landing.html ; paper linked there: https://doi.org/10.1126/science.adk4858 |
+| License | "All released datasets are licensed under a Creative Commons Attribution 4.0 License" (https://h01-release.storage.googleapis.com/data.html, read in this session) |
+| Segmentation | `https://storage.googleapis.com/h01-release/data/20210601/proofread_104`, scale `8.0x8.0x33.0` (104 proofread cells) |
+| Synapse table | `.../proofread_104/synapse_locations.csv`, SHA-256 `640ccb12c75b930f96373c7273bbf9688aa111b97b425ee22d8ef6db19f496be`, bundled as `h01_data/synapse_locations.csv` |
+| Selection | recorded in `h01_data/fetch_meta.json` (12 cells with most postsynaptic rows, 130 rows per cell, `numpy.random.default_rng(0)`) |
+| Integrity | the release publishes no checksums that I found, so downloaded bytes are **not verified against the publisher**; hashes of what was received are in `h01_data/CUTOUTS.sha256` and `SHA256SUMS` |
+
+* **Code:** no reader library was installed (`cloudvolume`, `tensorstore`, `scikit-image` are absent). `h01_reader.py` was written here from the layout
+  described by the dataset's own `info` JSON (sharded precomputed volume, compressed-segmentation chunks). Its decoder is tested against an independent
+  encoder in `tests/test_h01.py`; it was not cross-checked against a reference reader. Only data is fetched; nothing downloaded is executed.
+* **Network:** `h01_fetch.py` made anonymous HTTPS GET requests (with `Range` headers) to `storage.googleapis.com` only. No credentials, cookies or
+  tokens were sent. This ran in the normal session shell, **not** inside the offline namespace; everything in `reproduce.sh` still runs offline.
+* **Dataset identity:** the user described "a 1 mm region of the human brain"; H01 is my reading of that and was not confirmed.
+* **Not established:** that the automated segmentation preserves the thinnest necks; that the 12 most-innervated proofread cells are representative.

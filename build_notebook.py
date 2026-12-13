@@ -329,7 +329,82 @@ print(json.dumps(sb.replay(os.path.join(OUT, "biophys", "trace_biophys.json")), 
 """)
 
 md(r"""
-## 13. What these results do and do not say
+## 13. Measured human spine necks (H01 connectome)
+
+**Data.** H01 is a public electron-microscopy reconstruction of about 1 mm³ of human temporal cortex (Shapson-Coe et al., *Science*,
+https://doi.org/10.1126/science.adk4858; release page https://h01-release.storage.googleapis.com/landing.html; CC BY 4.0). Used here: the segmentation of the
+104 proofread cells at 8 × 8 × 33 nm voxels and the release's table of synapse locations on those cells. `h01_fetch.py` took the 12 proofread cells with the
+most annotated postsynaptic sites, drew 130 sites per cell with a fixed seed, and downloaded a 4 × 4 × 3.7 µm segmentation cutout around each (anonymous HTTPS,
+read with `h01_reader.py`, no third-party reader installed). **This notebook does not touch the network**: it reads the cutouts' measured profiles bundled in `h01_data/`.
+
+**Measurement (`h01_spines.py`; definitions are this notebook's, not a community standard).**
+*Shaft*: morphological opening of the cell mask (largest of 220/180/150/125/100 nm radius that leaves the spine as a closed object attached to the shaft),
+keeping only pieces that run through the cutout. *Path*: centre-seeking cheapest path from the synapse to the shaft. *A(s)*: connected cross-section normal to
+the smoothed path. *Neck*: from the shaft to where the equivalent diameter crosses the geometric mean of its minimum and the head maximum. *Tortuosity*:
+neck arc length ÷ straight distance between the neck's ends. *Bottleneck factor*: ∫ds/A ÷ the same integral for a uniform neck of equal length and mean area (≥ 1).
+A spine is analysed only if its widest head section is at least 2× its narrowest neck section.
+
+**Model.** Each measured neck (arc length and diameter profile) replaces the hypothetical neck in the passive model (sections 2–9) and the biophysical model
+(section 12). Head, dendrite, resistivity, synapse, buffer and pump stay at the same hypothetical values for every spine, so differences between spines come
+from neck geometry only. Three edits isolate the mechanisms: **straightened** (same diameter profile, arc length shrunk to the end-to-end distance),
+**uniform** (same length and mean area, diameter variation removed), **measured_head** (measured neck plus the measured head volume).
+
+**What limits this.** Voxels are 33 nm thick, so a 100 nm neck is three sections; the path is smoothed over 40 nm. On synthetic spines of known shape pushed
+through the same pipeline (table and figure below) necks come out too short, neck resistance too low, and the tortuosity of curved necks too low.
+Most sampled synapses are rejected (table below): many are on the shaft or on objects that are not a closed spine in the cutout. Automated segmentation may also break
+the thinnest necks, which would remove the strongest bottlenecks from the sample; that was not measured here.
+""")
+code(r"""
+import h01_model as hm
+hres = hm.run("h01_data", os.path.join(OUT, "h01"), producer="notebook kernel (spine_neck_tortuosity.ipynb)")
+sp.h01_figures(hres, os.path.join(OUT, "h01", "figures"), stamp=STAMP, data="h01_data")
+fm = hres["fetch_meta"]
+print("source:", fm["source"]); print("citation:", fm["citation"], "|", fm["license"]); print("selection:", fm["selection"]); print("synapse table sha256:", fm["synapse_csv_sha256"])
+print("\nwhat happened to every sampled synapse (ok = analysed):")
+table(sorted(({"status": k, "n": sum(r["status"] == k for r in hres["cand"])} for k in {r["status"] for r in hres["cand"]}), key=lambda r: -r["n"]))
+""")
+code(r"""
+show(sp.hfig_gallery(hres, STAMP, "h01_data"))
+show(sp.hfig_distributions(hres, STAMP))
+print("measured geometry (nm unless stated) and neck resistance at the hypothetical resistivity:")
+table(hres["summary"], fmt="{:.4g}")
+print("per cell:"); table(hres["cells"], fmt="{:.3g}")
+""")
+md(r"""
+### What sets neck resistance in the measured necks
+
+ln R = const + ln(end-to-end distance) + ln(tortuosity) − ln(mean area) + ln(bottleneck factor) exactly, so the variance of ln R across spines splits into four
+covariance shares that sum to 1. The right-hand panel applies the *straightened* and *uniform* edits to every spine.
+""")
+code(r"""
+show(sp.hfig_drivers(hres, STAMP))
+table(hres["shares"], fmt="{:.3g}")
+print("same split when the head must be more distinct from the neck (rule sensitivity):"); table(hres["sensitivity"], fmt="{:.3g}")
+print("edited ÷ measured, across spines:"); table(hres["counterfactual"], fmt="{:.3g}")
+""")
+code(r"""
+show(sp.hfig_function(hres, STAMP))
+print("Spearman rank correlation, geometric predictor (rows) vs model output (columns):"); table(hres["corr"], fmt="{:+.2f}")
+""")
+md(r"""
+### How well the measurement recovers known shapes
+
+Synthetic shaft + neck + head objects with known length, diameter, tortuosity and pinch, rasterised at 8 × 8 × 33 nm in random orientations and measured
+by the identical code. Ratios are measured ÷ true.
+""")
+code(r"""
+show(sp.hfig_phantoms(hres, STAMP))
+cases = []
+for c in dict.fromkeys(r["case"] for r in hres["phantoms"]):
+    rr = [r for r in hres["phantoms"] if r["case"] == c and r["status"] == "ok"]
+    cases.append(dict(case=c, n_ok=len(rr), **{k: float(np.median([r[k] for r in rr])) for k in ("ratio_L", "ratio_tort", "ratio_I", "ratio_dmin", "ratio_head_vol")}))
+print("median measured ÷ true per phantom case (ratio_I is the neck-resistance integral):"); table(cases, fmt="{:.3f}")
+print("H01 validation checks:"); table(hres["checks"], fmt="{:.3g}")
+print(hres["meta"]["n_checks"] - hres["meta"]["n_failed_checks"], "/", hres["meta"]["n_checks"], "checks passed")
+""")
+
+md(r"""
+## 14. What these results do and do not say
 
 **Supported by this model (given its assumptions).**
 1. Tortuosity changes a passive signal only through the arc length it adds; at fixed arc length and cross-section it changes nothing in 1-D theory, and the
@@ -340,8 +415,12 @@ md(r"""
 4. (Biophysical extension, hypothetical parameters.) With a conductance synapse, voltage-side outputs remain functions of neck resistance alone. With
    membrane pumps, the fraction of Ca²⁺ reaching the dendrite depends on arc length beyond its effect on resistance.
 
-**Not supported — anything disease-specific.** The source's framing (tortuosity as maladaptive or pathological) is **not tested here**. This notebook contains no
-patient, animal or imaging data, no voltage-gated channels, no receptor kinetics, only a linear buffer-and-pump caricature of calcium handling with
+5. (H01 measured necks.) In the sampled human cortical spines, measured tortuosity is close to 1 and contributes little to the spread of neck
+   resistance; neck calibre and end-to-end length contribute most. This is a statement about this sample and this measurement, which under-reads tortuosity
+   and may miss the thinnest necks (section 13).
+
+**Not supported — anything disease-specific.** The source's framing (tortuosity as maladaptive or pathological) is **not tested here**. Sections 1–12 contain no
+patient, animal or imaging data; section 13 uses geometry from one human tissue sample with no disease comparison. There are no voltage-gated channels, no receptor kinetics, only a linear buffer-and-pump caricature of calcium handling with
 hypothetical parameters, and no plasticity rule. Whether tortuous spines in any disorder
 have longer or narrower necks, whether such changes are cause or consequence, and whether they matter behaviourally are empirical questions outside this model.
 The source itself notes that independent pathological effects of curvature "remain much less established"; the negative control here is consistent with that
@@ -354,7 +433,7 @@ uniform over head, neck and dendrite (the iso-resistance result depends on pumps
 """)
 
 md(r"""
-## 14. Which outputs came from where
+## 15. Which outputs came from where
 """)
 code(r"""
 import csv
@@ -385,6 +464,18 @@ if os.path.exists(os.path.join(S, "meta.json")):
                 if fx == fy or (math.isnan(fx) and math.isnan(fy)): continue
                 worst = max(worst, abs(fx - fy) / max(abs(fx), abs(fy)))
     print(f"largest relative difference between script and notebook BIOPHYSICS tables: {worst:.2e}")
+    if os.path.exists(os.path.join(S, "h01", "spines.csv")):
+        worst = 0.0
+        ra, rb = (list(csv.DictReader(open(os.path.join(d, "h01", "spines.csv")))) for d in (S, OUT))
+        assert len(ra) == len(rb)
+        for x, y in zip(ra, rb):
+            for k in x:
+                if "err" in k or "balance" in k: continue
+                try: fx, fy = float(x[k]), float(y[k])
+                except ValueError: continue
+                if fx == fy or (math.isnan(fx) and math.isnan(fy)): continue
+                worst = max(worst, abs(fx - fy) / max(abs(fx), abs(fy)))
+        print(f"largest relative difference between script and notebook H01 per-spine tables ({len(ra)} spines): {worst:.2e}")
 else:
     print("results/script not present: run `python3 spine_neck.py run --out results/script` to compare.")
 print("\nnotebook wall time: %.1f s" % (time.perf_counter() - t_start))
