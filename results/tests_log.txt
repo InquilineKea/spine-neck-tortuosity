@@ -1,3 +1,21 @@
+test_budget_closes_with_pump (test_spine_biophys.Calcium) ... ok
+test_buffer_is_a_time_rescale (test_spine_biophys.Calcium) ... ok
+test_equal_resistance_necks_differ_only_in_calcium (test_spine_biophys.Calcium) ... ok
+test_leaky_cable_formula (test_spine_biophys.Calcium) ... ok
+test_mass_conserved_without_pump (test_spine_biophys.Calcium) ... ok
+test_no_pump_restores_passive_ordering (test_spine_biophys.Calcium)
+Without pumps the iso-resistance necks pass (almost) all Ca: the arc-length effect needs neck pumps. ... ok
+test_bending_negative_control (test_spine_biophys.Controls) ... ok
+test_notebook_and_script_agree (test_spine_biophys.Controls) ... ok
+test_replay_and_recorded_checks (test_spine_biophys.Controls) ... ok
+test_charge_balance (test_spine_biophys.Synapse) ... ok
+test_conductance_response_is_sublinear_current_is_linear (test_spine_biophys.Synapse) ... ok
+test_constant_conductance_steady_state (test_spine_biophys.Synapse) ... ok
+test_frozen_block_gives_no_nmda_gain (test_spine_biophys.Synapse) ... ok
+test_head_voltage_never_exceeds_reversal (test_spine_biophys.Synapse) ... ok
+test_mg_unblock_monotone_and_bounded (test_spine_biophys.Synapse) ... ok
+test_small_conductance_equals_current_source (test_spine_biophys.Synapse) ... ok
+test_waveform_peak_is_one_and_causal (test_spine_biophys.Synapse) ... ok
 test_constriction_position_does_not_change_R (test_spine_neck.TestBottleneck) ... ok
 test_pinched_straight_beats_curly (test_spine_neck.TestBottleneck) ... ok
 test_dendrite_input_resistance_vs_cable_theory (test_spine_neck.TestCable) ... ok
@@ -23,6 +41,6 @@ test_229_MOhm (test_spine_neck.TestSourceReproduction) ... ok
 test_scaling_table (test_spine_neck.TestSourceReproduction) ... ok
 
 ----------------------------------------------------------------------
-Ran 23 tests in 2.790s
+Ran 40 tests in 6.698s
 
 OK

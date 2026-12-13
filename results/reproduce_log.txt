@@ -5,29 +5,42 @@ packages: 20/21 clean; network_reachable=False; credential-like env vars=0
 
 === 2/7 companion script -> results/script ===
 [ok] reproduce        0.00 s
-[ok] A                0.42 s
-[ok] B                1.61 s
-[ok] C                1.05 s
-[ok] overwhelm        0.97 s
-[ok] sensitivity      1.28 s
-[ok] convergence      1.46 s
-[ok] montecarlo      23.30 s
+[ok] A                0.56 s
+[ok] B                1.76 s
+[ok] C                0.88 s
+[ok] overwhelm        0.99 s
+[ok] sensitivity      1.43 s
+[ok] convergence      1.54 s
+[ok] montecarlo      25.31 s
 [ok] validate         0.05 s
-checks: 89/89 passed; total 30.1 s; outputs in results/script
+checks: 89/89 passed; total 32.5 s; outputs in results/script
+[ok] bA               2.31 s
+[ok] bB               3.65 s
+[ok] bC               2.38 s
+[ok] pair             0.68 s
+[ok] g_sweep          6.27 s
+[ok] gamma_sweep      9.25 s
+[ok] iso_R            1.62 s
+[ok] mg_control       1.52 s
+[ok] convergence      9.34 s
+[ok] montecarlo      55.11 s
+[ok] validate         0.71 s
+checks: 90/90 passed; total 92.8 s; outputs in results/script/biophys
 
 === 3/7 build and execute notebook -> results/notebook (clean kernel, top to bottom) ===
-wrote spine_neck_tortuosity.ipynb (unexecuted, 31 cells)
+wrote spine_neck_tortuosity.ipynb (unexecuted, 38 cells)
 [NbConvertApp] Converting notebook spine_neck_tortuosity.ipynb to notebook
 [IPKernelApp] WARNING | debugpy_stream undefined, debugging will not be enabled
-[NbConvertApp] Writing 62738 bytes to spine_neck_tortuosity.ipynb
+[NbConvertApp] Writing 2031750 bytes to spine_neck_tortuosity.ipynb
 
 === 4/7 static HTML export -> export/spine_neck_tortuosity.html ===
 [NbConvertApp] Converting notebook spine_neck_tortuosity.ipynb to html
-[NbConvertApp] Writing 405184 bytes to export/spine_neck_tortuosity.html
+[NbConvertApp] WARNING | Alternative text is missing on 14 image(s).
+[NbConvertApp] Writing 2396602 bytes to export/spine_neck_tortuosity.html
 
 === 5/7 tests -> results/tests_log.txt ===
 ----------------------------------------------------------------------
-Ran 23 tests in 2.790s
+Ran 40 tests in 6.698s
 
 OK
 
@@ -43,12 +56,28 @@ OK
  "ok": true,
  "max_rel_diff": 0.0,
  "bit_identical": true,
+ "sha256_saved": "bd51434af18d33f2b83db350e1ca23a120a21efd36ba8cb512a575b4d02b36e9",
+ "sha256_replayed": "bd51434af18d33f2b83db350e1ca23a120a21efd36ba8cb512a575b4d02b36e9"
+}
+{
+ "ok": true,
+ "max_rel_diff": 0.0,
+ "bit_identical": true,
  "sha256_saved": "76cf7acd440ee58219fcb0f3e1e9924f47933904bcb9903f2b8ba829b8192e49",
  "sha256_replayed": "76cf7acd440ee58219fcb0f3e1e9924f47933904bcb9903f2b8ba829b8192e49"
 }
+{
+ "ok": true,
+ "max_rel_diff": 0.0,
+ "bit_identical": true,
+ "sha256_saved": "bd51434af18d33f2b83db350e1ca23a120a21efd36ba8cb512a575b4d02b36e9",
+ "sha256_replayed": "bd51434af18d33f2b83db350e1ca23a120a21efd36ba8cb512a575b4d02b36e9"
+}
 
 === 7/7 checksums -> SHA256SUMS ===
-script   : 89/89 validation checks passed, 30.1 s
-notebook : 89/89 validation checks passed, 30.2 s
+script          : 89/89 validation checks passed, 32.5 s
+notebook        : 89/89 validation checks passed, 29.9 s
+script/biophys  : 90/90 validation checks passed, 92.8 s
+notebook/biophys: 90/90 validation checks passed, 94.5 s
 tests exit code: 0
 REPRODUCTION OK

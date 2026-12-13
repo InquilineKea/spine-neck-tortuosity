@@ -39,6 +39,11 @@ import matplotlib.pyplot as plt
 from IPython.display import HTML, display
 from dataclasses import asdict, replace
 import spine_neck as sn, spine_plots as sp
+import io
+from IPython.display import Image
+def show(fig):
+    # embed the figure as PNG regardless of the matplotlib backend
+    buf = io.BytesIO(); fig.savefig(buf, format="png", dpi=110); plt.close(fig); display(Image(data=buf.getvalue()))
 
 OUT, STAMP = "results/notebook", "notebook kernel"
 t_start = time.perf_counter()
@@ -103,8 +108,8 @@ sp.all_figures(res, os.path.join(OUT, "figures"), stamp=STAMP)
 print("wall time so far: %.1f s" % (time.perf_counter() - t_start))
 """)
 code(r"""
-display(sp.fig_geometry(res, STAMP)); plt.close("all")
-display(sp.fig_baseline(res, STAMP)); plt.close("all")
+show(sp.fig_geometry(res, STAMP))
+show(sp.fig_baseline(res, STAMP))
 b = [r for r in res["A"] if abs(r["tort"] - 1.5) < 1e-9][0]
 print(f"Baseline: R_neck {b['R_neck_analytic']/1e6:.1f} MOhm | head peak {b['Vh_peak']*1e3:.2f} mV, dendrite peak {b['Vd_peak']*1e3:.2f} mV for {p.I_amp*1e12:.0f} pA x {p.t_dur*1e3:.0f} ms")
 print(f"          head - dendrite at pulse end = {(b['Vh_end']-b['Vd_end'])*1e3:.3f} mV = I x {b['drop_end_over_I']/1e6:.1f} MOhm")
@@ -115,7 +120,7 @@ md(r"""
 ## 4. Experiment A — more arc length at fixed endpoint separation
 """)
 code(r"""
-display(sp.fig_A(res, STAMP)); plt.close("all")
+show(sp.fig_A(res, STAMP))
 cols = ["label", "L", "R_neck_analytic", "Vh_peak", "Vd_peak", "head_dend_peak_ratio", "Vd_syn_DC", "t_e", "tau_simple_VL_DA"]
 sc = dict(L=1e6, R_neck_analytic=1e-6, Vh_peak=1e3, Vd_peak=1e3, Vd_syn_DC=1e3, t_e=1e3, tau_simple_VL_DA=1e3)
 print("units: L um | R MOhm | V mV | times ms"); table(res["A"], cols, scale=sc)
@@ -136,7 +141,7 @@ Ten 3-D centre lines (straight, circular arcs, a sinusoid, helices, seeded rando
 cross-section, giving tortuosity 1.0–3.0. The *positive* control uses the same shapes scaled to a fixed 0.8 µm endpoint separation instead.
 """)
 code(r"""
-display(sp.fig_B(res, STAMP)); plt.close("all")
+show(sp.fig_B(res, STAMP))
 cols = ["shape", "tort", "mode", "arc_length", "sep", "R_neck_discrete", "Vh_peak", "Vd_peak", "t_e", "min_Rc", "tube_valid", "local_torus_factor"]
 sc = dict(arc_length=1e6, sep=1e6, R_neck_discrete=1e-6, Vh_peak=1e3, Vd_peak=1e3, t_e=1e3, min_Rc=1e9)
 print("units: lengths um | R MOhm | V mV | t ms | min_Rc nm"); table([r for r in res["B"] if r["mode"] == "fixed_arc_length"], cols, fmt="{:.6g}", scale=sc)
@@ -158,7 +163,7 @@ md(r"""
 ## 6. Experiment C — a localized constriction at fixed arc length and tortuosity
 """)
 code(r"""
-display(sp.fig_C(res, STAMP)); plt.close("all")
+show(sp.fig_C(res, STAMP))
 cols = ["label", "sweep", "dmin", "sigma", "s0_frac", "R_neck_analytic", "dc_drop_over_I", "Vh_peak", "Vd_peak", "Vd_syn_DC", "t_e", "tau_int"]
 sc = dict(dmin=1e9, sigma=1e9, R_neck_analytic=1e-6, dc_drop_over_I=1e-6, Vh_peak=1e3, Vd_peak=1e3, Vd_syn_DC=1e3, t_e=1e3, tau_int=1e3)
 print("units: nm | MOhm | mV | ms"); table(res["C"], cols, scale=sc)
@@ -171,7 +176,7 @@ md(r"""
 ## 7. A case where the bottleneck overwhelms the visual tortuosity metric
 """)
 code(r"""
-display(sp.fig_overwhelm(res, STAMP)); plt.close("all")
+show(sp.fig_overwhelm(res, STAMP))
 cols = ["label", "tort", "L", "dmin", "R_neck_analytic", "Vh_peak", "Vd_peak", "t_e"]
 table(res["overwhelm_pair"], cols, scale=dict(L=1e6, dmin=1e9, R_neck_analytic=1e-6, Vh_peak=1e3, Vd_peak=1e3, t_e=1e3))
 cu, pi_ = res["overwhelm_pair"]
@@ -186,7 +191,7 @@ Entry = d ln(output) / d ln(parameter). `neck_L` changes tortuosity at fixed sep
 Note that `rho` also sets the dendrite's axial resistance, so it moves the dendritic response as well.
 """)
 code(r"""
-display(sp.fig_sensitivity(res, STAMP)); plt.close("all")
+show(sp.fig_sensitivity(res, STAMP))
 table(res["sensitivity"], fmt="{:+.3f}")
 """)
 
@@ -197,7 +202,7 @@ Eight seeds × 40 spines with tortuosity, separation, diameter and an optional c
 The correlations describe those ranges only; they are not estimates for any real spine population. Per-spine rows are in `results/notebook/per_seed/seed_XX.csv`.
 """)
 code(r"""
-display(sp.fig_montecarlo(res, STAMP)); plt.close("all")
+show(sp.fig_montecarlo(res, STAMP))
 table(res["mc_seed"], fmt="{:.3f}")
 ms = res["mc_seed"]; rng = lambda k: f"{min(s[k] for s in ms):+.2f} to {max(s[k] for s in ms):+.2f}"
 print("Spearman with R_neck across seeds: tortuosity", rng("spearman_tort_R"), "| arc length", rng("spearman_L_R"), "| min diameter", rng("spearman_dmin_R"))
@@ -213,7 +218,7 @@ code(r"""
 chk = res["checks"]
 print(f"{sum(c['passed'] for c in chk)}/{len(chk)} checks passed")
 table(chk, fmt="{:.3e}", max_rows=200)
-display(sp.fig_convergence(res, STAMP)); plt.close("all")
+show(sp.fig_convergence(res, STAMP))
 cv = res["convergence"]
 for study, key in (("neck_mesh", "R_neck"), ("neck_mesh", "t_e"), ("dend_mesh_cable", "Vd_peak"), ("dend_mesh_diffusion", "t_e"), ("dt_cable", "Vd_peak"), ("dt_diffusion", "t_e")):
     s = [r for r in cv if r["study"] == study and ("order_" + key) in r]
@@ -236,11 +241,95 @@ tr = json.load(open(os.path.join(OUT, "trace_baseline.json")))
 fig, ax = plt.subplots(1, 2, figsize=(10, 3))
 ax[0].plot(np.array(tr["arrays"]["t_e"]) * 1e3, np.array(tr["arrays"]["V_head"]) * 1e3, label="head"); ax[0].plot(np.array(tr["arrays"]["t_e"]) * 1e3, np.array(tr["arrays"]["V_dend"]) * 1e3, label="dendrite")
 ax[0].set_xlabel("ms"); ax[0].set_ylabel("mV"); ax[0].legend(); ax[0].set_title("saved trace (read back from JSON)")
-ax[1].plot(np.array(tr["arrays"]["t_d"]) * 1e3, tr["arrays"]["c_head"]); ax[1].set_xlabel("ms"); ax[1].set_ylabel("head concentration"); plt.tight_layout(); plt.show()
+ax[1].plot(np.array(tr["arrays"]["t_d"]) * 1e3, tr["arrays"]["c_head"]); ax[1].set_xlabel("ms"); ax[1].set_ylabel("head concentration"); plt.tight_layout(); show(fig)
+""")
+
+
+md(r"""
+## 12. Biophysical extension: conductance synapse, Mg²⁺ block, buffered and pumped Ca²⁺
+
+Everything above is the passive control and is unchanged. This section (`spine_biophys.py`) reuses the same geometry and adds:
+
+* **Synapse as a conductance**, not a current: an AMPA-like and an NMDA-like double exponential on the head, reversal 0 mV, rest −70 mV. The NMDA
+  conductance is multiplied by the Mg²⁺ unblock $B(V)=1/(1+[\mathrm{Mg}]/3.57\,\mathrm{mM}\cdot e^{-0.062\,V/\mathrm{mV}})$ — the functional form of
+  Jahr & Stevens (1990, *J. Neurosci.* 10:3178), constants as commonly quoted and **not re-read from the paper in this session**.
+  The head is the only non-linear node, so each implicit step is one sparse solve plus a scalar fixed point.
+* **Calcium**: a fraction `f_ca` of the NMDA current enters the head as Ca²⁺; a fast buffer (capacity κ, rapid-buffer approximation) slows everything by
+  $1+\kappa$; a first-order surface pump removes free Ca²⁺ from head, neck and dendrite; free Ca²⁺ diffuses through the neck:
+  $(1+\kappa)\,v_i\,\dot c_i = -D_\mathrm{Ca}\,(K_\mathrm{geo}c)_i - \gamma\,a_i\,c_i + J_i(t)$.
+
+**Every number in `BioParams` is a hypothetical round value; none is taken from a measurement.** Still absent: voltage-gated channels, receptor
+kinetics and desensitisation, internal stores, buffer saturation, electrodiffusion, 3-D fields.
+
+| experiment | varied | held fixed |
+|---|---|---|
+| bA / bB / bC / pair | the same necks as passive A / B (fixed arc length) / C / bottleneck pair | all synapse, buffer and pump parameters |
+| iso-R | arc length, with diameter ∝ √L so that $\int ds/A$ (229 MΩ) is identical | everything else; neck membrane area and volume co-vary |
+| γ sweep | pump velocity, on the A necks | synapse, buffer |
+| g sweep | peak AMPA conductance on three necks | NMDA, Ca²⁺ parameters |
+| Mg control | Mg block frozen at its resting value, A necks | everything else |
+""")
+code(r"""
+import spine_biophys as sb
+bp = sb.BioParams()
+table([dict(parameter=k, value=v) for k, v in asdict(bp).items()], fmt="{:.4g}")
+bres = sb.run_all(os.path.join(OUT, "biophys"), p, bp, producer="notebook kernel (spine_neck_tortuosity.ipynb)")
+sp.biophys_figures(bres, os.path.join(OUT, "biophys", "figures"), stamp=STAMP)
+""")
+code(r"""
+show(sp.bfig_traces(bres, STAMP))
+show(sp.bfig_geometry(bres, STAMP))
+cols = ["label", "R_neck_analytic", "Vh_epsp", "Vd_epsp", "ampa_drive_loss", "nmda_gain", "ca_head_peak_uM", "ca_decay_1e", "ca_frac_escaped", "ca_frac_pumped_neck"]
+sc = dict(R_neck_analytic=1e-6, Vh_epsp=1e3, Vd_epsp=1e3, ca_decay_1e=1e3)
+print("units: R MOhm | EPSP mV | Ca peak uM | decay ms | fractions dimensionless")
+table(bres["bA"] + bres["bC"] + bres["pair"], cols, scale=sc)
+a0, a1 = bres["bA"][0], bres["bA"][-1]
+print(f"tortuosity 1 -> 3 (experiment A necks): head EPSP x{a1['Vh_epsp']/a0['Vh_epsp']:.3f}, dendritic EPSP x{a1['Vd_epsp']/a0['Vd_epsp']:.3f}, "
+      f"NMDA charge x{a1['Q_nmda']/a0['Q_nmda']:.3f}, peak head Ca x{a1['ca_head_peak']/a0['ca_head_peak']:.3f}, escape fraction x{a1['ca_frac_escaped']/a0['ca_frac_escaped']:.3f}")
+v = lambda k: np.array([r[k] for r in bres["bB"]])
+print("negative control (same arc length, bent), max/min - 1:", {k: float("%.1e" % (v(k).max() / v(k).min() - 1)) for k in ("Vh_epsp", "Vd_epsp", "Q_nmda", "ca_head_peak", "ca_frac_escaped")})
+""")
+md(r"""
+**Reading the voltage side.** With a conductance synapse the dendritic EPSP is no longer independent of the neck: a higher neck resistance depolarises the
+head more, which costs AMPA driving force (dendritic EPSP falls) and relieves a little Mg²⁺ block (NMDA charge rises). All voltage-side outputs still fall on
+a single curve against neck resistance, so for these the passive conclusion carries over: arc length and constrictions matter only through $\int ds/A$.
+With the default (hypothetical) synapse these effects are modest — see the printed ratios.
+
+**Reading the calcium side.** Here neck resistance is *not* a sufficient summary. Membrane pumps along the neck turn it into a leaky cable for Ca²⁺ with
+length constant $\lambda=\sqrt{D_\mathrm{Ca}\,r/(2\gamma)}$, so two necks with the same $\int ds/A$ pass different amounts of Ca²⁺ if their lengths differ:
+""")
+code(r"""
+show(sp.bfig_regimes(bres, STAMP))
+cols = ["label", "R_neck_analytic", "L_over_lambda", "Vh_epsp", "Vd_epsp", "passive_t_e", "ca_head_peak_uM", "ca_frac_escaped", "analytic_escape"]
+print("iso-resistance necks (units: R MOhm | EPSP mV | passive 1/e time ms)")
+table(bres["iso_R"], cols, scale=dict(R_neck_analytic=1e-6, Vh_epsp=1e3, Vd_epsp=1e3, passive_t_e=1e3))
+pr = bres["pair"]
+print(f"bottleneck pair: curly-uniform R = {pr[0]['R_neck_analytic']/1e6:.0f} MOhm, escape {pr[0]['ca_frac_escaped']:.3f} | "
+      f"straight-pinched R = {pr[1]['R_neck_analytic']/1e6:.0f} MOhm, escape {pr[1]['ca_frac_escaped']:.3f}")
+print("-> the neck with the HIGHER resistance lets MORE Ca through: opposite ordering to the passive diffusion result in section 7.")
+g = [r for r in bres["gamma_sweep"] if r["tort"] in (1.0, 3.0)]
+table(g, ["label", "gamma", "pump_over_neck", "ca_decay_1e", "lumped_tau", "ca_frac_escaped", "lumped_frac_escaped", "ca_frac_left_in_spine"])
+""")
+md(r"""
+* In the passive model the bottleneck spine was the more isolated one. With pumps it is the *less* chemically isolated of the pair, because the long uniform
+  neck has more pumping membrane in series. My first draft of this check assumed the passive ordering would survive and failed (`results/FAILURES.md`).
+* So in this model tortuosity (as arc length) has an effect that neck resistance does not capture — but only on the fraction of Ca²⁺ reaching the dendrite,
+  only when $L/\lambda$ is not small, and still not through bending as such (negative control above).
+* When pumps are strong the head decay time is set by the pump and is nearly neck-independent; when they are weak it is set by the neck. The two-rate
+  lumped columns (`lumped_*`) ignore neck pumps and are shown as an approximation, not a check; the leaky-cable formula is checked to within 5 %.
+* With γ = 0 or very small, a few percent of the Ca²⁺ is still in the spine when the run ends (`ca_frac_left_in_spine`), so those escape fractions are lower bounds.
+""")
+code(r"""
+show(sp.bfig_checks(bres, STAMP))
+bchk = bres["checks"]
+print(f"{sum(c['passed'] for c in bchk)}/{len(bchk)} biophysics checks passed; failed: {[c['check'] for c in bchk if not c['passed']]}")
+table(bchk, fmt="{:.3e}", max_rows=200)
+table(bres["mc_seed"])
+print(json.dumps(sb.replay(os.path.join(OUT, "biophys", "trace_biophys.json")), indent=1))
 """)
 
 md(r"""
-## 12. What the passive result does and does not say
+## 13. What these results do and do not say
 
 **Supported by this model (given its assumptions).**
 1. Tortuosity changes a passive signal only through the arc length it adds; at fixed arc length and cross-section it changes nothing in 1-D theory, and the
@@ -248,19 +337,24 @@ md(r"""
 2. A local constriction can change neck resistance and equilibration time more than a large change in tortuosity, and it is invisible to a tortuosity metric.
 3. For an imposed current the neck sets the head voltage, not the dendritic voltage; the dendritic signal falls with neck resistance only for conductance-type input.
 
+4. (Biophysical extension, hypothetical parameters.) With a conductance synapse, voltage-side outputs remain functions of neck resistance alone. With
+   membrane pumps, the fraction of Ca²⁺ reaching the dendrite depends on arc length beyond its effect on resistance.
+
 **Not supported — anything disease-specific.** The source's framing (tortuosity as maladaptive or pathological) is **not tested here**. This notebook contains no
-patient, animal or imaging data, no active conductances, no receptor kinetics, no calcium handling, and no plasticity rule. Whether tortuous spines in any disorder
+patient, animal or imaging data, no voltage-gated channels, no receptor kinetics, only a linear buffer-and-pump caricature of calcium handling with
+hypothetical parameters, and no plasticity rule. Whether tortuous spines in any disorder
 have longer or narrower necks, whether such changes are cause or consequence, and whether they matter behaviourally are empirical questions outside this model.
 The source itself notes that independent pathological effects of curvature "remain much less established"; the negative control here is consistent with that
 caution but is a property of the equations, not evidence about tissue.
 
 **Known limitations.** Hypothetical dimensions; isolated 1 mm dendrite with sealed ends (its input resistance sets the absolute voltages); head and dendrite radially
-lumped (no access/spreading resistance at the junctions); uniform resistivity and diffusion coefficient; no buffering, binding or extrusion; rectangular current pulse
-rather than a synaptic conductance waveform; local, one-at-a-time sensitivities.
+lumped (no access/spreading resistance at the junctions); uniform resistivity and diffusion coefficient; local, one-at-a-time sensitivities. In the
+extension: all synaptic, buffer and pump values are hypothetical, so effect *sizes* are illustrative only; buffers are linear and instantaneous; pump density is
+uniform over head, neck and dendrite (the iso-resistance result depends on pumps being present in the neck membrane); a single synaptic event from rest.
 """)
 
 md(r"""
-## 13. Which outputs came from where
+## 14. Which outputs came from where
 """)
 code(r"""
 import csv
@@ -280,6 +374,17 @@ if os.path.exists(os.path.join(S, "meta.json")):
                 if fx == fy or (math.isnan(fx) and math.isnan(fy)): continue
                 worst = max(worst, abs(fx - fy) / max(abs(fx), abs(fy)))
     print(f"largest relative difference between script and notebook tables (A, B, C, overwhelm, sensitivity, per-seed summary): {worst:.2e}")
+    worst = 0.0
+    for name in ("bA", "bB", "bC", "pair", "iso_R", "g_sweep", "gamma_sweep", "mc_seed"):
+        ra, rb = (list(csv.DictReader(open(os.path.join(d, "biophys", name + ".csv")))) for d in (S, OUT))
+        for x, y in zip(ra, rb):
+            for k in x:
+                if "err" in k or "balance" in k or "left" in k: continue
+                try: fx, fy = float(x[k]), float(y[k])
+                except ValueError: continue
+                if fx == fy or (math.isnan(fx) and math.isnan(fy)): continue
+                worst = max(worst, abs(fx - fy) / max(abs(fx), abs(fy)))
+    print(f"largest relative difference between script and notebook BIOPHYSICS tables: {worst:.2e}")
 else:
     print("results/script not present: run `python3 spine_neck.py run --out results/script` to compare.")
 print("\nnotebook wall time: %.1f s" % (time.perf_counter() - t_start))

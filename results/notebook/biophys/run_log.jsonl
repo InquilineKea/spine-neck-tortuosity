@@ -1,0 +1,11 @@
+{"stage": "bA", "status": "ok", "error": null, "wall_s": 2.072}
+{"stage": "bB", "status": "ok", "error": null, "wall_s": 3.664}
+{"stage": "bC", "status": "ok", "error": null, "wall_s": 2.537}
+{"stage": "pair", "status": "ok", "error": null, "wall_s": 0.696}
+{"stage": "g_sweep", "status": "ok", "error": null, "wall_s": 6.432}
+{"stage": "gamma_sweep", "status": "ok", "error": null, "wall_s": 8.888}
+{"stage": "iso_R", "status": "ok", "error": null, "wall_s": 1.679}
+{"stage": "mg_control", "status": "ok", "error": null, "wall_s": 1.574}
+{"stage": "convergence", "status": "ok", "error": null, "wall_s": 9.638}
+{"stage": "montecarlo", "status": "ok", "error": null, "wall_s": 56.594}
+{"stage": "validate", "status": "ok", "error": null, "wall_s": 0.756}

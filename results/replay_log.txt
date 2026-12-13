@@ -9,6 +9,20 @@
  "ok": true,
  "max_rel_diff": 0.0,
  "bit_identical": true,
+ "sha256_saved": "bd51434af18d33f2b83db350e1ca23a120a21efd36ba8cb512a575b4d02b36e9",
+ "sha256_replayed": "bd51434af18d33f2b83db350e1ca23a120a21efd36ba8cb512a575b4d02b36e9"
+}
+{
+ "ok": true,
+ "max_rel_diff": 0.0,
+ "bit_identical": true,
  "sha256_saved": "76cf7acd440ee58219fcb0f3e1e9924f47933904bcb9903f2b8ba829b8192e49",
  "sha256_replayed": "76cf7acd440ee58219fcb0f3e1e9924f47933904bcb9903f2b8ba829b8192e49"
+}
+{
+ "ok": true,
+ "max_rel_diff": 0.0,
+ "bit_identical": true,
+ "sha256_saved": "bd51434af18d33f2b83db350e1ca23a120a21efd36ba8cb512a575b4d02b36e9",
+ "sha256_replayed": "bd51434af18d33f2b83db350e1ca23a120a21efd36ba8cb512a575b4d02b36e9"
 }

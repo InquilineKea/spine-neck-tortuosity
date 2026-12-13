@@ -1,0 +1,91 @@
+check,value,tolerance,passed,note
+"small_g_limit: conductance vs current source, Vh rel",-3.15097667735742e-07,1e-05,True,
+constant_g_steady_state vs Ed*gR/(1+gR) rel,-2.0745627438145675e-12,0.001,True,2 s of constant 1 nS; residual = not yet at steady state
+mg_unblock(V -> +inf) - 1,0.0,1e-12,True,
+mg_unblock(0 mV) - 1/(1+Mg/K),0.0,1e-15,True,
+mg_block_frozen: nmda_gain == 1 when block is voltage-independent,0.02311990944866993,0.2,True,not exactly 1: driving force still falls as the head depolarises; must be <= 1
+charge_balance [bA tort=1] rel,-8.264365919398223e-10,0.002,True,synaptic charge = membrane leak + stored charge (trapezoid)
+ca_budget [bA tort=1] rel,1.7790497478692193e-10,0.002,True,injected = pumped + remaining
+ca_non_negative [bA tort=1],0.0,7.685354656596964e-12,True,
+charge_balance [bA tort=1.25] rel,-8.486630691767583e-10,0.002,True,synaptic charge = membrane leak + stored charge (trapezoid)
+ca_budget [bA tort=1.25] rel,1.348657831258709e-10,0.002,True,injected = pumped + remaining
+ca_non_negative [bA tort=1.25],0.0,7.742906574296156e-12,True,
+charge_balance [bA tort=1.5] rel,-8.383024791731245e-10,0.002,True,synaptic charge = membrane leak + stored charge (trapezoid)
+ca_budget [bA tort=1.5] rel,1.031914815783811e-10,0.002,True,injected = pumped + remaining
+ca_non_negative [bA tort=1.5],0.0,7.776225073122844e-12,True,
+charge_balance [bA tort=2] rel,-8.568890971990295e-10,0.002,True,synaptic charge = membrane leak + stored charge (trapezoid)
+ca_budget [bA tort=2] rel,6.125182812446966e-11,0.002,True,injected = pumped + remaining
+ca_non_negative [bA tort=2],0.0,7.8176380743739e-12,True,
+charge_balance [bA tort=2.5] rel,-8.622965189153282e-10,0.002,True,synaptic charge = membrane leak + stored charge (trapezoid)
+ca_budget [bA tort=2.5] rel,3.651245976131648e-11,0.002,True,injected = pumped + remaining
+ca_non_negative [bA tort=2.5],0.0,7.851134511194046e-12,True,
+charge_balance [bA tort=3] rel,-8.620359614021637e-10,0.002,True,synaptic charge = membrane leak + stored charge (trapezoid)
+ca_budget [bA tort=3] rel,2.1874363551091195e-11,0.002,True,injected = pumped + remaining
+ca_non_negative [bA tort=3],0.0,7.883836154728367e-12,True,
+charge_balance [bC dmin=100nm] rel,-8.383024791731245e-10,0.002,True,synaptic charge = membrane leak + stored charge (trapezoid)
+ca_budget [bC dmin=100nm] rel,1.031914815783811e-10,0.002,True,injected = pumped + remaining
+ca_non_negative [bC dmin=100nm],0.0,7.776225073122844e-12,True,
+charge_balance [bC dmin=80nm] rel,-8.42499201724742e-10,0.002,True,synaptic charge = membrane leak + stored charge (trapezoid)
+ca_budget [bC dmin=80nm] rel,9.897454214726656e-11,0.002,True,injected = pumped + remaining
+ca_non_negative [bC dmin=80nm],0.0,7.799286399383002e-12,True,
+charge_balance [bC dmin=60nm] rel,-8.455553453550974e-10,0.002,True,synaptic charge = membrane leak + stored charge (trapezoid)
+ca_budget [bC dmin=60nm] rel,9.191719516257352e-11,0.002,True,injected = pumped + remaining
+ca_non_negative [bC dmin=60nm],0.0,7.83179873040135e-12,True,
+charge_balance [bC dmin=50nm] rel,-8.472931527088836e-10,0.002,True,synaptic charge = membrane leak + stored charge (trapezoid)
+ca_budget [bC dmin=50nm] rel,8.654691802037777e-11,0.002,True,injected = pumped + remaining
+ca_non_negative [bC dmin=50nm],0.0,7.854814736604278e-12,True,
+charge_balance [bC dmin=40nm] rel,-8.481855706044622e-10,0.002,True,synaptic charge = membrane leak + stored charge (trapezoid)
+ca_budget [bC dmin=40nm] rel,7.903799651049128e-11,0.002,True,injected = pumped + remaining
+ca_non_negative [bC dmin=40nm],0.0,7.886403261226395e-12,True,
+charge_balance [bC dmin=30nm] rel,-8.550951023561703e-10,0.002,True,synaptic charge = membrane leak + stored charge (trapezoid)
+ca_budget [bC dmin=30nm] rel,6.807716492863927e-11,0.002,True,injected = pumped + remaining
+ca_non_negative [bC dmin=30nm],0.0,7.934088474475644e-12,True,
+charge_balance [bC dmin=20nm] rel,-8.655293403030996e-10,0.002,True,synaptic charge = membrane leak + stored charge (trapezoid)
+ca_budget [bC dmin=20nm] rel,5.161600659689426e-11,0.002,True,injected = pumped + remaining
+ca_non_negative [bC dmin=20nm],0.0,8.020129364010353e-12,True,
+"charge_balance [curly-uniform (tort 2.5, 100 nm)] rel",-8.622965189153282e-10,0.002,True,synaptic charge = membrane leak + stored charge (trapezoid)
+"ca_budget [curly-uniform (tort 2.5, 100 nm)] rel",3.651245976131648e-11,0.002,True,injected = pumped + remaining
+"ca_non_negative [curly-uniform (tort 2.5, 100 nm)]",0.0,7.851134511194046e-12,True,
+"charge_balance [straight-pinched (tort 1.05, 30 nm pinch)] rel",-8.613716234673951e-10,0.002,True,synaptic charge = membrane leak + stored charge (trapezoid)
+"ca_budget [straight-pinched (tort 1.05, 30 nm pinch)] rel",7.532257783029862e-11,0.002,True,injected = pumped + remaining
+"ca_non_negative [straight-pinched (tort 1.05, 30 nm pinch)]",0.0,8.150858066350343e-12,True,
+buffer_time_rescale: Ca pulse 1/e vs passive t_e*(1+kappa)*D/D_ca rel,0.0025169948265730824,0.005,True,
+ca_mass_conservation without pumps rel,1.773470259536225e-12,1e-10,True,
+leaky_cable_escape_fraction [gamma tort=1 gamma=1e-06] rel,-0.014628620838134432,0.05,True,"analytic 0.6996, simulated 0.6893; residual = Ca left at run end + dendritic back-pressure"
+leaky_cable_escape_fraction [gamma tort=1 gamma=1e-05] rel,-0.0175820446573558,0.05,True,"analytic 0.166, simulated 0.1631; residual = Ca left at run end + dendritic back-pressure"
+leaky_cable_escape_fraction [gamma tort=1 gamma=0.0001] rel,-0.015432257038583197,0.05,True,"analytic 0.005666, simulated 0.005578; residual = Ca left at run end + dendritic back-pressure"
+leaky_cable_escape_fraction [gamma tort=1.5 gamma=1e-06] rel,-0.02043205667771153,0.05,True,"analytic 0.5871, simulated 0.5751; residual = Ca left at run end + dendritic back-pressure"
+leaky_cable_escape_fraction [gamma tort=1.5 gamma=1e-05] rel,-0.016205525847947433,0.05,True,"analytic 0.0927, simulated 0.0912; residual = Ca left at run end + dendritic back-pressure"
+leaky_cable_escape_fraction [gamma tort=1.5 gamma=0.0001] rel,-0.015249096905495696,0.05,True,"analytic 0.001028, simulated 0.001013; residual = Ca left at run end + dendritic back-pressure"
+leaky_cable_escape_fraction [gamma tort=3 gamma=1e-06] rel,-0.045820632775516734,0.05,True,"analytic 0.3493, simulated 0.3333; residual = Ca left at run end + dendritic back-pressure"
+leaky_cable_escape_fraction [gamma tort=3 gamma=1e-05] rel,-0.015530302590439415,0.05,True,"analytic 0.018, simulated 0.01772; residual = Ca left at run end + dendritic back-pressure"
+leaky_cable_escape_fraction [gamma tort=3 gamma=0.0001] rel,-0.013179205213313061,0.05,True,"analytic 6.165e-06, simulated 6.084e-06; residual = Ca left at run end + dendritic back-pressure"
+"iso_R: resistances identical, max/min - 1",4.440892098500626e-16,1e-12,True,
+iso_R leaky_cable_escape [isoR tort=1 d=81.6nm] rel,-0.01293385473821762,0.05,True,
+iso_R leaky_cable_escape [isoR tort=1.5 d=100.0nm] rel,-0.016205525847947433,0.05,True,
+iso_R leaky_cable_escape [isoR tort=2 d=115.5nm] rel,-0.019521721320319374,0.05,True,
+iso_R leaky_cable_escape [isoR tort=3 d=141.4nm] rel,-0.025908785548944713,0.05,True,
+iso_R: escape fraction still falls with arc length at fixed resistance,0.374268898636687,1,True,value = escape(tort 3)/escape(tort 1)
+negative_control_biophys Vh_epsp: max/min - 1,1.2942980021080075e-12,1e-08,True,
+negative_control_biophys Vd_epsp: max/min - 1,2.4720225866303736e-12,1e-08,True,
+negative_control_biophys Q_nmda: max/min - 1,4.5274894944213884e-13,1e-08,True,
+negative_control_biophys ca_head_peak: max/min - 1,5.280220705117245e-13,1e-08,True,
+negative_control_biophys ca_frac_escaped: max/min - 1,1.6568968419505836e-12,1e-08,True,
+negative_control_biophys ca_decay_1e: max/min - 1,8.01581023779363e-14,1e-08,True,
+syn_dt default-step error err_Vh,0.0001166615202797816,0.002,True,
+syn_dt error decreases under refinement err_Vh,-0.0023540218111762767,0,True,"errors coarse->fine: 2.36e-03, 3.54e-04, 1.17e-04, 2.78e-05, 7.10e-06"
+syn_dt default-step error err_Qn,5.517585921266388e-06,0.002,True,
+syn_dt error decreases under refinement err_Qn,-8.807624661721913e-05,0,True,"errors coarse->fine: 8.84e-05, 2.22e-05, 5.52e-06, 1.36e-06, 3.24e-07"
+ca_dt default-step error err_peak,1.2003095020030052e-05,0.002,True,
+ca_dt error decreases under refinement err_peak,-0.00017176188281475824,0,True,"errors coarse->fine: 1.72e-04, 5.40e-05, 1.20e-05, 2.58e-06, 6.63e-07"
+ca_dt default-step error err_esc,5.4190387732688805e-09,0.002,True,
+ca_dt error decreases under refinement err_esc,-2.1445957676391458e-08,0,True,"errors coarse->fine: 2.25e-08, 1.12e-08, 5.42e-09, 2.54e-09, 1.09e-09"
+neck_mesh 120 vs 240 Vh_epsp rel,6.371257521564644e-09,0.001,True,
+neck_mesh 120 vs 240 ca_head_peak rel,1.9682175795843193e-06,0.001,True,
+neck_mesh 120 vs 240 ca_frac_escaped rel,-2.5614216418778923e-05,0.001,True,
+bA: head EPSP rises with arc length,0.0,0,True,
+bA: dendritic EPSP falls with arc length (driving-force loss),0.0,0,True,
+bA: NMDA gain rises with arc length (Mg unblock),0.0,0,True,
+bA: escape fraction falls with arc length,0.0,0,True,
+pair: pinched (tort 1.05) has larger Ca peak than curly (tort 2.5),0.00029972355515629767,0,True,
+"pair: escape ordering is OPPOSITE to resistance ordering (pinched, higher R, lets MORE Ca out)",0.0352616917895332,0,True,first draft expected the opposite and failed: the long neck's membrane pumps remove Ca in transit

@@ -24,9 +24,10 @@ python3 provenance/check_env.py results/environment.json
 step "2/7 companion script -> results/script"
 rm -rf results/script results/notebook
 python3 spine_neck.py run --out results/script
+python3 -W ignore spine_biophys.py run --out results/script/biophys
 step "3/7 build and execute notebook -> results/notebook (clean kernel, top to bottom)"
 python3 build_notebook.py
-jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 --ExecutePreprocessor.kernel_name=python3 spine_neck_tortuosity.ipynb
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1200 --ExecutePreprocessor.kernel_name=python3 spine_neck_tortuosity.ipynb
 step "4/7 static HTML export -> export/spine_neck_tortuosity.html"
 mkdir -p export
 jupyter nbconvert --to html --output-dir export spine_neck_tortuosity.ipynb
@@ -36,14 +37,14 @@ python3 -W ignore -m unittest discover -s tests -v > results/tests_log.txt 2>&1;
 set -e
 tail -4 results/tests_log.txt
 step "6/7 replay saved traces -> results/replay_log.txt"
-{ python3 spine_neck.py replay results/script/trace_baseline.json; python3 spine_neck.py replay results/notebook/trace_baseline.json; } | tee results/replay_log.txt
+{ for w in script notebook; do python3 spine_neck.py replay results/$w/trace_baseline.json; python3 -W ignore spine_biophys.py replay results/$w/biophys/trace_biophys.json; done; } | tee results/replay_log.txt
 step "7/7 checksums -> SHA256SUMS"
 find . -type f -not -path './.git/*' -not -path './dist/*' -not -name SHA256SUMS -not -name reproduce_log.txt -not -name tests_log.txt -not -path '*/__pycache__/*' | LC_ALL=C sort | xargs sha256sum > SHA256SUMS
 python3 - <<'PY'
 import json, sys
 bad = 0
-for w in ("script", "notebook"):
-    m = json.load(open(f"results/{w}/meta.json")); bad = bad or m['n_failed_checks']; print(f"{w:9s}: {m['n_checks'] - m['n_failed_checks']}/{m['n_checks']} validation checks passed, {m['total_s']:.1f} s")
+for w in ("script", "notebook", "script/biophys", "notebook/biophys"):
+    m = json.load(open(f"results/{w}/meta.json")); bad = bad or m['n_failed_checks']; print(f"{w:16s}: {m['n_checks'] - m['n_failed_checks']}/{m['n_checks']} validation checks passed, {m['total_s']:.1f} s")
 sys.exit(1 if bad else 0)
 PY
 echo "tests exit code: $TEST_RC"
