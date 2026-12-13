@@ -590,7 +590,7 @@ def validate(p, res):
     for r in res["A"] + res["C"]:
         chk(f"dc_R_discrete_vs_quad [{r['label']}] rel", r["R_neck_discrete"] / r["R_neck_analytic"] - 1, 2e-3)
         chk(f"dc_sim_drop_vs_analytic [{r['label']}] rel", r["dc_drop_over_I"] / r["R_neck_analytic"] - 1, 2e-3,
-            note="simulated (V_head - V_dend)/I at DC; residual = neck membrane leak + mesh")
+            note="simulated (V_head - V_dend)/I at DC; residual = head + neck membrane leak")
         chk(f"mass_conservation [{r['label']}] rel", r["mass_max_rel_err"], 1e-10)
     # closed form for a step constriction (independent of quad)
     L, d0, d1, w = 1.2e-6, 100e-9, 40e-9, 0.2e-6

@@ -1,0 +1,28 @@
+test_constriction_position_does_not_change_R (test_spine_neck.TestBottleneck) ... ok
+test_pinched_straight_beats_curly (test_spine_neck.TestBottleneck) ... ok
+test_dendrite_input_resistance_vs_cable_theory (test_spine_neck.TestCable) ... ok
+test_linearity_and_reciprocity (test_spine_neck.TestCable) ... ok
+test_time_stepper_vs_exact (test_spine_neck.TestCable) ... ok
+test_negative_control_equal_length_equal_area (test_spine_neck.TestCurvatureControl) ... ok
+test_positive_control_fixed_separation_differs (test_spine_neck.TestCurvatureControl) ... ok
+test_shapes_have_requested_length_and_tortuosity (test_spine_neck.TestCurvatureControl) ... ok
+test_torus_factor_against_2d_quadrature (test_spine_neck.TestCurvatureControl) ... ok
+test_discrete_matches_quadrature (test_spine_neck.TestDCResistance) ... ok
+test_quadrature_matches_independent_simpson (test_spine_neck.TestDCResistance) ... ok
+test_simulated_dc_drop (test_spine_neck.TestDCResistance) ... ok
+test_step_constriction_closed_form (test_spine_neck.TestDCResistance) ... ok
+test_all_recorded_checks_pass_or_are_listed (test_spine_neck.TestDeterminismAndOutputs) ... ok
+test_montecarlo_seed_is_deterministic (test_spine_neck.TestDeterminismAndOutputs) ... ok
+test_notebook_and_script_outputs_agree (test_spine_neck.TestDeterminismAndOutputs) ... ok
+test_saved_trace_replays (test_spine_neck.TestDeterminismAndOutputs) ... ok
+test_mass_conservation_and_positivity (test_spine_neck.TestDiffusion) ... ok
+test_matches_lumped_tau_when_neck_is_long_and_thin (test_spine_neck.TestDiffusion) ... ok
+test_stiffness_matrix_has_zero_row_sums (test_spine_neck.TestDiffusion) ... ok
+test_time_stepper_vs_exact (test_spine_neck.TestDiffusion) ... ok
+test_229_MOhm (test_spine_neck.TestSourceReproduction) ... ok
+test_scaling_table (test_spine_neck.TestSourceReproduction) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 2.790s
+
+OK

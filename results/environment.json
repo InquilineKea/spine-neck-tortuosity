@@ -1,0 +1,258 @@
+{
+ "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+ "executable": "/usr/bin/python3",
+ "packages": [
+  {
+   "name": "numpy",
+   "version": "2.2.6",
+   "installer": "pip",
+   "location": "/home/ubuntu/.local/lib/python3.10/site-packages",
+   "record_hash_ok": 1006,
+   "record_hash_mismatch": 1,
+   "mismatched_files": [
+    "numpy/distutils/__pycache__/conv_template.cpython-310.pyc"
+   ],
+   "direct_url": false
+  },
+  {
+   "name": "scipy",
+   "version": "1.15.3",
+   "installer": "pip",
+   "location": "/home/ubuntu/.local/lib/python3.10/site-packages",
+   "record_hash_ok": 1425,
+   "record_hash_mismatch": 0,
+   "mismatched_files": [],
+   "direct_url": false
+  },
+  {
+   "name": "matplotlib",
+   "version": "3.10.9",
+   "installer": "pip",
+   "location": "/home/ubuntu/.local/lib/python3.10/site-packages",
+   "record_hash_ok": 595,
+   "record_hash_mismatch": 0,
+   "mismatched_files": [],
+   "direct_url": false
+  },
+  {
+   "name": "contourpy",
+   "version": "1.3.2",
+   "installer": "pip",
+   "location": "/home/ubuntu/.local/lib/python3.10/site-packages",
+   "record_hash_ok": 24,
+   "record_hash_mismatch": 0,
+   "mismatched_files": [],
+   "direct_url": false
+  },
+  {
+   "name": "kiwisolver",
+   "version": "1.5.1",
+   "installer": "pip",
+   "location": "/home/ubuntu/.local/lib/python3.10/site-packages",
+   "record_hash_ok": 10,
+   "record_hash_mismatch": 0,
+   "mismatched_files": [],
+   "direct_url": false
+  },
+  {
+   "name": "pillow",
+   "version": "12.3.0",
+   "installer": "pip",
+   "location": "/home/ubuntu/.local/lib/python3.10/site-packages",
+   "record_hash_ok": 141,
+   "record_hash_mismatch": 0,
+   "mismatched_files": [],
+   "direct_url": false
+  },
+  {
+   "name": "cycler",
+   "version": "0.12.1",
+   "installer": "pip",
+   "location": "/home/ubuntu/.local/lib/python3.10/site-packages",
+   "record_hash_ok": 7,
+   "record_hash_mismatch": 0,
+   "mismatched_files": [],
+   "direct_url": false
+  },
+  {
+   "name": "fonttools",
+   "version": "4.65.0",
+   "installer": "pip",
+   "location": "/home/ubuntu/.local/lib/python3.10/site-packages",
+   "record_hash_ok": 367,
+   "record_hash_mismatch": 0,
+   "mismatched_files": [],
+   "direct_url": false
+  },
+  {
+   "name": "pyparsing",
+   "version": "3.3.3",
+   "installer": "pip",
+   "location": "/home/ubuntu/.local/lib/python3.10/site-packages",
+   "record_hash_ok": 23,
+   "record_hash_mismatch": 0,
+   "mismatched_files": [],
+   "direct_url": false
+  },
+  {
+   "name": "python-dateutil",
+   "version": "3.0.0",
+   "installer": "pip",
+   "location": "/home/ubuntu/.local/lib/python3.10/site-packages",
+   "record_hash_ok": 27,
+   "record_hash_mismatch": 0,
+   "mismatched_files": [],
+   "direct_url": false
+  },
+  {
+   "name": "packaging",
+   "version": "21.3",
+   "installer": "apt/dpkg",
+   "location": "/usr/lib/python3/dist-packages",
+   "record_hash_ok": 0,
+   "record_hash_mismatch": 0,
+   "mismatched_files": [],
+   "direct_url": false
+  },
+  {
+   "name": "nbconvert",
+   "version": "7.17.2",
+   "installer": "pip",
+   "location": "/home/ubuntu/.local/lib/python3.10/site-packages",
+   "record_hash_ok": 134,
+   "record_hash_mismatch": 0,
+   "mismatched_files": [],
+   "direct_url": false
+  },
+  {
+   "name": "nbclient",
+   "version": "0.11.0",
+   "installer": "pip",
+   "location": "/home/ubuntu/.local/lib/python3.10/site-packages",
+   "record_hash_ok": 15,
+   "record_hash_mismatch": 0,
+   "mismatched_files": [],
+   "direct_url": false
+  },
+  {
+   "name": "nbformat",
+   "version": "5.11.1",
+   "installer": "pip",
+   "location": "/home/ubuntu/.local/lib/python3.10/site-packages",
+   "record_hash_ok": 56,
+   "record_hash_mismatch": 0,
+   "mismatched_files": [],
+   "direct_url": false
+  },
+  {
+   "name": "jupyter_core",
+   "version": "5.9.1",
+   "installer": "pip",
+   "location": "/home/ubuntu/.local/lib/python3.10/site-packages",
+   "record_hash_ok": 19,
+   "record_hash_mismatch": 0,
+   "mismatched_files": [],
+   "direct_url": false
+  },
+  {
+   "name": "traitlets",
+   "version": "5.16.1",
+   "installer": "pip",
+   "location": "/home/ubuntu/.local/lib/python3.10/site-packages",
+   "record_hash_ok": 29,
+   "record_hash_mismatch": 0,
+   "mismatched_files": [],
+   "direct_url": false
+  },
+  {
+   "name": "ipykernel",
+   "version": "6.7.0",
+   "installer": "apt/dpkg",
+   "location": "/usr/lib/python3/dist-packages",
+   "record_hash_ok": 0,
+   "record_hash_mismatch": 0,
+   "mismatched_files": [],
+   "direct_url": false
+  },
+  {
+   "name": "jupyter_client",
+   "version": "7.1.2",
+   "installer": "apt/dpkg",
+   "location": "/usr/lib/python3/dist-packages",
+   "record_hash_ok": 0,
+   "record_hash_mismatch": 0,
+   "mismatched_files": [],
+   "direct_url": false
+  },
+  {
+   "name": "pyzmq",
+   "version": "22.3.0",
+   "installer": "apt/dpkg",
+   "location": "/usr/lib/python3/dist-packages",
+   "record_hash_ok": 0,
+   "record_hash_mismatch": 0,
+   "mismatched_files": [],
+   "direct_url": false
+  },
+  {
+   "name": "tornado",
+   "version": "6.1",
+   "installer": "apt/dpkg",
+   "location": "/usr/lib/python3/dist-packages",
+   "record_hash_ok": 0,
+   "record_hash_mismatch": 0,
+   "mismatched_files": [],
+   "direct_url": false
+  },
+  {
+   "name": "jinja2",
+   "version": "3.0.3",
+   "installer": "apt/dpkg",
+   "location": "/usr/lib/python3/dist-packages",
+   "record_hash_ok": 0,
+   "record_hash_mismatch": 0,
+   "mismatched_files": [],
+   "direct_url": false
+  }
+ ],
+ "hooks": [
+  "/usr/lib/python3/dist-packages/zope.interface-5.4.0-nspkg.pth",
+  "/usr/lib/python3.10/sitecustomize.py"
+ ],
+ "dpkg_verify": {
+  "packages": [
+   "python3-ipykernel",
+   "python3-jupyter-client",
+   "python3-zmq",
+   "python3-tornado",
+   "python3-jinja2",
+   "python3-packaging",
+   "python3.10",
+   "python3.10-minimal",
+   "libpython3.10-stdlib"
+  ],
+  "returncode": 0,
+  "output": ""
+ },
+ "network_reachable": false,
+ "credential_like_env_names": [],
+ "env_names": [
+  "HOME",
+  "IPYTHONDIR",
+  "JUPYTER_RUNTIME_DIR",
+  "LANG",
+  "MKL_NUM_THREADS",
+  "MPLBACKEND",
+  "MPLCONFIGDIR",
+  "OLDPWD",
+  "OMP_NUM_THREADS",
+  "OPENBLAS_NUM_THREADS",
+  "PATH",
+  "PWD",
+  "PYTHONDONTWRITEBYTECODE",
+  "PYTHONHASHSEED",
+  "SHLVL",
+  "SPINE_INNER",
+  "_"
+ ]
+}

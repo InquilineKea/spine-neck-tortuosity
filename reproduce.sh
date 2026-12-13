@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# One-command reproduction:  bash reproduce.sh
+# Runs with a scrubbed environment (no inherited variables, so no credentials) and,
+# where the kernel allows it, inside a network namespace with no route out.
+set -euo pipefail
+cd "$(dirname "$(readlink -f "$0")")"
+if [ "${SPINE_INNER:-0}" != "1" ]; then
+  mkdir -p results
+  CLEAN=(env -i SPINE_INNER=1 HOME="$HOME" PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin" LANG=C.UTF-8
+         OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 MPLBACKEND=Agg)
+  if unshare -rn true 2>/dev/null; then
+    echo "isolation: scrubbed env + private network namespace (loopback only)" | tee results/reproduce_log.txt
+    "${CLEAN[@]}" unshare -rn bash -c 'ip link set lo up 2>/dev/null || true; exec bash "$0"' "$0" 2>&1 | tee -a results/reproduce_log.txt
+  else
+    echo "isolation: scrubbed env only (unshare unavailable; NETWORK NOT BLOCKED)" | tee results/reproduce_log.txt
+    "${CLEAN[@]}" bash "$0" 2>&1 | tee -a results/reproduce_log.txt
+  fi
+  exit "${PIPESTATUS[0]}"
+fi
+export MPLCONFIGDIR="$(mktemp -d)" JUPYTER_RUNTIME_DIR="$(mktemp -d)" IPYTHONDIR="$(mktemp -d)"
+step() { echo; echo "=== $* ==="; }
+step "1/7 static environment report (results/environment.json)"
+python3 provenance/check_env.py results/environment.json
+step "2/7 companion script -> results/script"
+rm -rf results/script results/notebook
+python3 spine_neck.py run --out results/script
+step "3/7 build and execute notebook -> results/notebook (clean kernel, top to bottom)"
+python3 build_notebook.py
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 --ExecutePreprocessor.kernel_name=python3 spine_neck_tortuosity.ipynb
+step "4/7 static HTML export -> export/spine_neck_tortuosity.html"
+mkdir -p export
+jupyter nbconvert --to html --output-dir export spine_neck_tortuosity.ipynb
+step "5/7 tests -> results/tests_log.txt"
+set +e
+python3 -W ignore -m unittest discover -s tests -v > results/tests_log.txt 2>&1; TEST_RC=$?
+set -e
+tail -4 results/tests_log.txt
+step "6/7 replay saved traces -> results/replay_log.txt"
+{ python3 spine_neck.py replay results/script/trace_baseline.json; python3 spine_neck.py replay results/notebook/trace_baseline.json; } | tee results/replay_log.txt
+step "7/7 checksums -> SHA256SUMS"
+find . -type f -not -path './.git/*' -not -path './dist/*' -not -name SHA256SUMS -not -name reproduce_log.txt -not -name tests_log.txt -not -path '*/__pycache__/*' | LC_ALL=C sort | xargs sha256sum > SHA256SUMS
+python3 - <<'PY'
+import json, sys
+bad = 0
+for w in ("script", "notebook"):
+    m = json.load(open(f"results/{w}/meta.json")); bad = bad or m['n_failed_checks']; print(f"{w:9s}: {m['n_checks'] - m['n_failed_checks']}/{m['n_checks']} validation checks passed, {m['total_s']:.1f} s")
+sys.exit(1 if bad else 0)
+PY
+echo "tests exit code: $TEST_RC"
+[ "$TEST_RC" = 0 ] && echo "REPRODUCTION OK" || { echo "REPRODUCTION FAILED (tests)"; exit 1; }

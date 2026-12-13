@@ -1,0 +1,54 @@
+isolation: scrubbed env + private network namespace (loopback only)
+
+=== 1/7 static environment report (results/environment.json) ===
+packages: 20/21 clean; network_reachable=False; credential-like env vars=0
+
+=== 2/7 companion script -> results/script ===
+[ok] reproduce        0.00 s
+[ok] A                0.42 s
+[ok] B                1.61 s
+[ok] C                1.05 s
+[ok] overwhelm        0.97 s
+[ok] sensitivity      1.28 s
+[ok] convergence      1.46 s
+[ok] montecarlo      23.30 s
+[ok] validate         0.05 s
+checks: 89/89 passed; total 30.1 s; outputs in results/script
+
+=== 3/7 build and execute notebook -> results/notebook (clean kernel, top to bottom) ===
+wrote spine_neck_tortuosity.ipynb (unexecuted, 31 cells)
+[NbConvertApp] Converting notebook spine_neck_tortuosity.ipynb to notebook
+[IPKernelApp] WARNING | debugpy_stream undefined, debugging will not be enabled
+[NbConvertApp] Writing 62738 bytes to spine_neck_tortuosity.ipynb
+
+=== 4/7 static HTML export -> export/spine_neck_tortuosity.html ===
+[NbConvertApp] Converting notebook spine_neck_tortuosity.ipynb to html
+[NbConvertApp] Writing 405184 bytes to export/spine_neck_tortuosity.html
+
+=== 5/7 tests -> results/tests_log.txt ===
+----------------------------------------------------------------------
+Ran 23 tests in 2.790s
+
+OK
+
+=== 6/7 replay saved traces -> results/replay_log.txt ===
+{
+ "ok": true,
+ "max_rel_diff": 0.0,
+ "bit_identical": true,
+ "sha256_saved": "76cf7acd440ee58219fcb0f3e1e9924f47933904bcb9903f2b8ba829b8192e49",
+ "sha256_replayed": "76cf7acd440ee58219fcb0f3e1e9924f47933904bcb9903f2b8ba829b8192e49"
+}
+{
+ "ok": true,
+ "max_rel_diff": 0.0,
+ "bit_identical": true,
+ "sha256_saved": "76cf7acd440ee58219fcb0f3e1e9924f47933904bcb9903f2b8ba829b8192e49",
+ "sha256_replayed": "76cf7acd440ee58219fcb0f3e1e9924f47933904bcb9903f2b8ba829b8192e49"
+}
+
+=== 7/7 checksums -> SHA256SUMS ===
+script   : 89/89 validation checks passed, 30.1 s
+notebook : 89/89 validation checks passed, 30.2 s
+tests exit code: 0
+REPRODUCTION OK

@@ -35,7 +35,9 @@ def fig_geometry(res, stamp):
     ax[2].set_title("C: diameter profile, same centre line"); ax[2].set_xlabel("arc length s (µm)"); ax[2].set_ylabel("diameter (nm)"); ax[2].set_ylim(0, 110)
     for a in ax[:2]:
         a.set_aspect("equal"); a.set_xlabel("x (µm)"); a.set_ylabel("y (µm)")
+    ax[0].set_ylim(-0.05, 1.25)
     for a in ax: a.legend(fontsize=6, ncol=2)
+    ax[0].legend(fontsize=6, ncol=3, loc="upper center")
     fig.tight_layout(); _stamp(fig, stamp); return fig
 
 
@@ -87,7 +89,7 @@ def fig_B(res, stamp):
     f = _g(rows, "local_torus_factor"); lab = [f"{r['shape']} {r['tort']:.2g}" for r in rows]
     ax[2].bar(range(len(rows)), np.nan_to_num((f - 1) * 100), color=["C3" if not r["tube_valid"] else "C0" for r in rows])
     for i, r in enumerate(rows):
-        if not r["tube_valid"]: ax[2].text(i, 0, "R_c ≤ a\nundefined", ha="center", va="bottom", fontsize=6, color="C3")
+        if not r["tube_valid"]: ax[2].text(i, np.nanmin((f - 1) * 100) / 2, "undefined: bend radius ≤ tube radius", rotation=90, ha="center", va="center", fontsize=6, color="C3")
     ax[2].set_xticks(range(len(rows))); ax[2].set_xticklabels(lab, rotation=60, fontsize=7); ax[2].set_ylabel("local-torus 3-D estimate of ΔR (%)")
     ax[2].set_title("What 1-D theory omits (estimate, not a 3-D solve)", fontsize=9)
     for a in ax[:2]: a.set_xlabel("tortuosity"); a.legend(fontsize=7)
@@ -162,7 +164,7 @@ def fig_montecarlo(res, stamp):
     ps = res["mc_seed"]; w = 0.25
     for i, (k, lab) in enumerate((("spearman_tort_R", "tortuosity"), ("spearman_L_R", "arc length"), ("spearman_dmin_R", "min diameter"))):
         ax[3].bar(np.arange(len(ps)) + (i - 1) * w, [abs(s[k]) for s in ps], w, label=lab)
-    ax[3].set_xticks(range(len(ps))); ax[3].set_xlabel("seed"); ax[3].set_ylabel("|Spearman ρ| with R_neck"); ax[3].legend(fontsize=7)
+    ax[3].set_xticks(range(len(ps))); ax[3].set_xlabel("seed"); ax[3].set_ylabel("|Spearman ρ| with R_neck"); ax[3].set_ylim(0, 1.0); ax[3].legend(fontsize=7, ncol=3, loc="upper center")
     fig.suptitle("Seeded hypothetical spine populations (8 seeds × 40 spines; sampling ranges are arbitrary, not biological priors)", fontsize=10)
     fig.tight_layout(); _stamp(fig, stamp); return fig
 
