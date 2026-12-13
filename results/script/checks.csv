@@ -1,0 +1,90 @@
+check,value,tolerance,passed,note
+reproduce_229_MOhm: |R - 229| MOhm,0.18311805232929146,0.5,True,R = 229.1831 MOhm
+scaling_table_2x: |ratio - 2|,0.0,1e-12,True,
+scaling_table_4x: |ratio - 4|,0.0,1e-12,True,
+scaling_table_8x: |ratio - 8|,0.0,1e-12,True,
+dc_R_discrete_vs_quad [A tort=1] rel,0.0,0.002,True,
+dc_sim_drop_vs_analytic [A tort=1] rel,-0.0004253131470950411,0.002,True,simulated (V_head - V_dend)/I at DC; residual = neck membrane leak + mesh
+mass_conservation [A tort=1] rel,3.358247041766496e-13,1e-10,True,
+dc_R_discrete_vs_quad [A tort=1.25] rel,0.0,0.002,True,
+dc_sim_drop_vs_analytic [A tort=1.25] rel,-0.0004562629800501927,0.002,True,simulated (V_head - V_dend)/I at DC; residual = neck membrane leak + mesh
+mass_conservation [A tort=1.25] rel,5.458530788588697e-13,1e-10,True,
+dc_R_discrete_vs_quad [A tort=1.5] rel,0.0,0.002,True,
+dc_sim_drop_vs_analytic [A tort=1.5] rel,-0.0004880095683431618,0.002,True,simulated (V_head - V_dend)/I at DC; residual = neck membrane leak + mesh
+mass_conservation [A tort=1.5] rel,1.0606249008689696e-12,1e-10,True,
+dc_R_discrete_vs_quad [A tort=2] rel,0.0,0.002,True,
+dc_sim_drop_vs_analytic [A tort=2] rel,-0.000553892219932961,0.002,True,simulated (V_head - V_dend)/I at DC; residual = neck membrane leak + mesh
+mass_conservation [A tort=2] rel,5.55416542504645e-13,1e-10,True,
+dc_R_discrete_vs_quad [A tort=2.5] rel,0.0,0.002,True,
+dc_sim_drop_vs_analytic [A tort=2.5] rel,-0.0006229596331019938,0.002,True,simulated (V_head - V_dend)/I at DC; residual = neck membrane leak + mesh
+mass_conservation [A tort=2.5] rel,6.059925521698031e-13,1e-10,True,
+dc_R_discrete_vs_quad [A tort=3] rel,0.0,0.002,True,
+dc_sim_drop_vs_analytic [A tort=3] rel,-0.0006952102481243561,0.002,True,simulated (V_head - V_dend)/I at DC; residual = neck membrane leak + mesh
+mass_conservation [A tort=3] rel,5.991877799603091e-13,1e-10,True,
+dc_R_discrete_vs_quad [C dmin=100nm] rel,0.0,0.002,True,
+dc_sim_drop_vs_analytic [C dmin=100nm] rel,-0.0004880095683431618,0.002,True,simulated (V_head - V_dend)/I at DC; residual = neck membrane leak + mesh
+mass_conservation [C dmin=100nm] rel,1.0606249008689696e-12,1e-10,True,
+dc_R_discrete_vs_quad [C dmin=80nm] rel,0.0,0.002,True,
+dc_sim_drop_vs_analytic [C dmin=80nm] rel,-0.000491952643852267,0.002,True,simulated (V_head - V_dend)/I at DC; residual = neck membrane leak + mesh
+mass_conservation [C dmin=80nm] rel,2.9775476235596697e-13,1e-10,True,
+dc_R_discrete_vs_quad [C dmin=60nm] rel,2.220446049250313e-16,0.002,True,
+dc_sim_drop_vs_analytic [C dmin=60nm] rel,-0.0005001892684771692,0.002,True,simulated (V_head - V_dend)/I at DC; residual = neck membrane leak + mesh
+mass_conservation [C dmin=60nm] rel,5.603821870899515e-13,1e-10,True,
+dc_R_discrete_vs_quad [C dmin=50nm] rel,-4.440892098500626e-16,0.002,True,
+dc_sim_drop_vs_analytic [C dmin=50nm] rel,-0.0005077922549991953,0.002,True,simulated (V_head - V_dend)/I at DC; residual = neck membrane leak + mesh
+mass_conservation [C dmin=50nm] rel,3.5771032290448164e-13,1e-10,True,
+dc_R_discrete_vs_quad [C dmin=40nm] rel,-2.049471703458039e-13,0.002,True,
+dc_sim_drop_vs_analytic [C dmin=40nm] rel,-0.0005204582674084302,0.002,True,simulated (V_head - V_dend)/I at DC; residual = neck membrane leak + mesh
+mass_conservation [C dmin=40nm] rel,1.429002163993739e-13,1e-10,True,
+dc_R_discrete_vs_quad [C dmin=30nm] rel,-4.6575521217562255e-11,0.002,True,
+dc_sim_drop_vs_analytic [C dmin=30nm] rel,-0.0005442760739414743,0.002,True,simulated (V_head - V_dend)/I at DC; residual = neck membrane leak + mesh
+mass_conservation [C dmin=30nm] rel,6.512350917248173e-13,1e-10,True,
+dc_R_discrete_vs_quad [C dmin=20nm] rel,-1.4399276881960077e-08,0.002,True,
+dc_sim_drop_vs_analytic [C dmin=20nm] rel,-0.0006001060176283879,0.002,True,simulated (V_head - V_dend)/I at DC; residual = neck membrane leak + mesh
+mass_conservation [C dmin=20nm] rel,3.277325426302243e-13,1e-10,True,
+dc_R_discrete_vs_quad [C dmin=40nm sigma=25nm] rel,-4.913287188212934e-07,0.002,True,
+dc_sim_drop_vs_analytic [C dmin=40nm sigma=25nm] rel,-0.0005047611780587546,0.002,True,simulated (V_head - V_dend)/I at DC; residual = neck membrane leak + mesh
+mass_conservation [C dmin=40nm sigma=25nm] rel,3.439168657230749e-13,1e-10,True,
+dc_R_discrete_vs_quad [C dmin=40nm sigma=100nm] rel,4.433786671143025e-12,0.002,True,
+dc_sim_drop_vs_analytic [C dmin=40nm sigma=100nm] rel,-0.0005522495355291257,0.002,True,simulated (V_head - V_dend)/I at DC; residual = neck membrane leak + mesh
+mass_conservation [C dmin=40nm sigma=100nm] rel,1.1047639638494712e-12,1e-10,True,
+dc_R_discrete_vs_quad [C dmin=40nm sigma=200nm] rel,5.898964101636039e-07,0.002,True,
+dc_sim_drop_vs_analytic [C dmin=40nm sigma=200nm] rel,-0.0006117953962949674,0.002,True,simulated (V_head - V_dend)/I at DC; residual = neck membrane leak + mesh
+mass_conservation [C dmin=40nm sigma=200nm] rel,6.447981450401607e-13,1e-10,True,
+dc_R_discrete_vs_quad [C dmin=40nm at 0.2L] rel,2.8732265455744255e-09,0.002,True,
+dc_sim_drop_vs_analytic [C dmin=40nm at 0.2L] rel,-0.0005002895931782714,0.002,True,simulated (V_head - V_dend)/I at DC; residual = neck membrane leak + mesh
+mass_conservation [C dmin=40nm at 0.2L] rel,1.2266981253331067e-13,1e-10,True,
+dc_R_discrete_vs_quad [C dmin=40nm at 0.8L] rel,2.8732267676190304e-09,0.002,True,
+dc_sim_drop_vs_analytic [C dmin=40nm at 0.8L] rel,-0.0005382433192072655,0.002,True,simulated (V_head - V_dend)/I at DC; residual = neck membrane leak + mesh
+mass_conservation [C dmin=40nm at 0.8L] rel,1.9384405158936949e-13,1e-10,True,
+dc_step_constriction_closed_form rel,0.0,1e-12,True,R = 429.718 MOhm
+dc_step_constriction_sim_drop rel,-0.0005736916848806395,0.002,True,
+negative_control_fixed_arc_length spread[R_neck_discrete],3.388400671155978e-13,1e-09,True,"10 shapes, tortuosity 1.0-3.0"
+positive_control_fixed_separation spread[R_neck_discrete] > 0.5,1.999999956135698,0.5,True,same shapes must differ when arc length is allowed to change
+negative_control_fixed_arc_length spread[Vh_peak],3.106626067506113e-12,1e-09,True,"10 shapes, tortuosity 1.0-3.0"
+positive_control_fixed_separation spread[Vh_peak] > 0.5,0.6895463872622916,0.5,True,same shapes must differ when arc length is allowed to change
+negative_control_fixed_arc_length spread[Vd_peak],3.681055460447169e-12,1e-09,True,"10 shapes, tortuosity 1.0-3.0"
+negative_control_fixed_arc_length spread[t_e],6.057376822354854e-13,1e-09,True,"10 shapes, tortuosity 1.0-3.0"
+positive_control_fixed_separation spread[t_e] > 0.5,1.9621122793076364,0.5,True,same shapes must differ when arc length is allowed to change
+negative_control_fixed_arc_length spread[drop_end_over_I],2.531974629960132e-12,1e-09,True,"10 shapes, tortuosity 1.0-3.0"
+positive_control_fixed_separation spread[drop_end_over_I] > 0.5,1.9991765586324362,0.5,True,same shapes must differ when arc length is allowed to change
+neck_mesh_order_R >= 2 (midpoint rule; smooth gaussian profile converges faster),5.083724487217174,0,True,"first draft of this check expected ~2 and failed at 5-10: the expectation, not the solver, was wrong"
+neck_mesh_R_rel_err_at_default_n,2.0490330545665297e-13,1e-09,True,
+neck_mesh_last_delta_Vh_end,4.127699208700356e-11,0.0001,True,
+neck_mesh_last_delta_t_e,2.3221505630042963e-09,0.001,True,
+dend_mesh_cable_last_delta_Vd_peak,4.334516785025642e-06,0.001,True,
+dend_mesh_diffusion_last_delta_t_e,5.823147965125039e-07,0.001,True,
+dt_cable_err_Vd_peak_at_finest,8.802090293741066e-09,0.0001,True,
+dt_cable_err_Vh_end_at_finest,4.240115416689686e-09,0.0001,True,
+dt_cable_errors_decrease,0.0,0,True,
+dt_diffusion_err_t_e_at_finest,5.5523028414632235e-06,0.001,True,
+dt_diffusion_errors_decrease,0.0,0,True,
+montecarlo_mass_conservation,2.0042812848396098e-12,1e-10,True,
+"no_negative_concentration (min over A,C)",-0.0,1e-09,True,
+source_tau_VL_DA_vs_sim [A tort=1] rel,0.011602685223276898,0.1,True,source 5.4 lumped estimate vs simulated 1/e time; expected to drift for short/wide necks
+source_tau_VL_DA_vs_sim [A tort=1.25] rel,0.009486405019557553,0.1,True,source 5.4 lumped estimate vs simulated 1/e time; expected to drift for short/wide necks
+source_tau_VL_DA_vs_sim [A tort=1.5] rel,0.007717765380642394,0.1,True,source 5.4 lumped estimate vs simulated 1/e time; expected to drift for short/wide necks
+source_tau_VL_DA_vs_sim [A tort=2] rel,0.0046376007678512465,0.1,True,source 5.4 lumped estimate vs simulated 1/e time; expected to drift for short/wide necks
+source_tau_VL_DA_vs_sim [A tort=2.5] rel,0.00175458221126501,0.1,True,source 5.4 lumped estimate vs simulated 1/e time; expected to drift for short/wide necks
+source_tau_VL_DA_vs_sim [A tort=3] rel,-0.0011730737644519706,0.1,True,source 5.4 lumped estimate vs simulated 1/e time; expected to drift for short/wide necks
+overwhelm: pinched (tort 1.05) R > curly (tort 2.5) R,0.0,0,True,425.7 vs 382.0 MOhm

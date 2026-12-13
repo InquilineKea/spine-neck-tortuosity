@@ -1,0 +1,5 @@
+results/notebook_exec/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+dist/

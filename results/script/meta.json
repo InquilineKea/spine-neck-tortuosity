@@ -1,0 +1,73 @@
+{
+ "producer": "companion script (spine_neck.py run)",
+ "params": {
+  "rho": 1.5,
+  "Rm": 2.0,
+  "Cm": 0.01,
+  "head_diam": 5e-07,
+  "dend_diam": 1e-06,
+  "dend_len_e": 0.001,
+  "n_dend_e": 201,
+  "dend_len_d": 6e-05,
+  "n_dend_d": 301,
+  "n_neck": 120,
+  "D": 1e-10,
+  "I_amp": 1e-11,
+  "t_on": 0.001,
+  "t_dur": 0.005,
+  "t_end_e": 0.03,
+  "dt_e": 1e-05,
+  "diff_t_end_over_tau": 6.0,
+  "diff_steps": 1200,
+  "g_syn": 1e-09,
+  "E_syn": 0.06
+ },
+ "held_fixed": {
+  "A_arc_length_at_fixed_separation": {
+   "varied": "tortuosity -> arc length L = tort * 0.8 um",
+   "held_fixed": "endpoint separation 0.8 um; uniform 100 nm diameter; head; dendrite; rho, Rm, Cm, D; pulse",
+   "co_varies": "neck membrane area and neck volume grow with L (not compensated)"
+  },
+  "B_bend_at_fixed_arc_length": {
+   "varied": "3-D centre-line shape and tortuosity (1.0-3.0); endpoint separation = 1.2 um / tort",
+   "held_fixed": "arc length 1.2 um; uniform 100 nm diameter (so area, volume, membrane area); everything else",
+   "co_varies": "endpoint separation shrinks as the neck is bent (unavoidable at fixed L)"
+  },
+  "C_localized_constriction": {
+   "varied": "minimum diameter of a gaussian constriction (sigma 50 nm) at mid-neck; also its width and position",
+   "held_fixed": "arc length 1.2 um; tortuosity 1.5; endpoint separation 0.8 um; 100 nm diameter elsewhere; everything else",
+   "co_varies": "neck volume and membrane area fall slightly inside the constriction"
+  }
+ },
+ "timing_s": {
+  "reproduce": 1.0639000038281665e-05,
+  "A": 0.45575545500003045,
+  "B": 1.6495436579999705,
+  "C": 0.8639392310000176,
+  "overwhelm": 0.9651567050000267,
+  "sensitivity": 1.2934495160000097,
+  "convergence": 1.4940307420000636,
+  "montecarlo": 24.215976580000074,
+  "validate": 0.06342144300003838
+ },
+ "total_s": 31.00128396900027,
+ "n_checks": 89,
+ "n_failed_checks": 0,
+ "failed_checks": [],
+ "versions": {
+  "python": "3.10.12",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3"
+ },
+ "mc_seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "mc_n_per_seed": 40
+}

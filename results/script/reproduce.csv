@@ -1,0 +1,5 @@
+case,L_um,R_MOhm,ratio,source_value
+"source 5.2: rho 1.5 ohm m, sep 0.8 um, tort 1.5, d 100 nm",1.2,229.1831180523293,1.0,~229 MOhm
+double length,2.4,458.3662361046586,2.0,2x
+halve diameter,1.2,916.7324722093172,4.0,4x
+both,2.4,1833.4649444186343,8.0,8x
