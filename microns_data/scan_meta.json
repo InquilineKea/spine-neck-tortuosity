@@ -1,0 +1,37 @@
+{
+ "synapse_table": "https://storage.googleapis.com/iarpa_microns/minnie/minnie65/synapse_graph/synapses_pni_2.csv",
+ "table_bytes": 51020159848,
+ "scan_offsets": [
+  839776510,
+  2081882969,
+  13707982886,
+  30823433506,
+  32364306556,
+  37066044632,
+  41322622472,
+  46377516736
+ ],
+ "scan_bytes_each": 209715200,
+ "bytes_read": 1677721600,
+ "valid_rows_seen": 11092084,
+ "rows_on_single_nucleus_neurons": 5190713,
+ "neurons_seen": 59295,
+ "neurons_with_enough_rows": 10948,
+ "cells": [
+  "864691134917410826",
+  "864691135081666039",
+  "864691135501715266",
+  "864691135644570095",
+  "864691135807319069",
+  "864691135837464467",
+  "864691135848173406",
+  "864691135945798180",
+  "864691135994726570",
+  "864691136311770429",
+  "864691136486764562",
+  "864691136756860014"
+ ],
+ "roots_in_nucleus_table": 113177,
+ "single_nucleus_neuron_roots": 64360,
+ "scan_s": 58.0
+}

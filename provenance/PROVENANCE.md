@@ -56,3 +56,18 @@ Findings:
   tokens were sent. This ran in the normal session shell, **not** inside the offline namespace; everything in `reproduce.sh` still runs offline.
 * **Dataset identity:** the user described "a 1 mm region of the human brain"; H01 is my reading of that and was not confirmed.
 * **Not established:** that the automated segmentation preserves the thinnest necks; that the 12 most-innervated proofread cells are representative.
+
+## MICrONS connectome data (added for notebook section 15)
+* **Source.** Public bucket `https://storage.googleapis.com/iarpa_microns/minnie/minnie65`: `seg_m1300` (flat segmentation, 8 × 8 × 40 nm, sharded
+  compressed-segmentation, no voxel offset), `nucleus_neuron_classification/nucleus_neuron_svm.csv` (13 MB), `synapse_graph/synapses_pni_2.csv` (51.0 GB).
+  Citation: MICrONS Consortium, Nature 640:435–447 (2025), https://doi.org/10.1038/s41586-025-08790-w.
+* **Licence.** Citation policy at https://www.microns-explorer.org/citation-policy. No redistribution licence was found, so raw voxels and raw table rows are
+  not redistributed here; only derived measurements are.
+* **Integrity.** The bucket publishes no checksums that were used. Hashes of what was downloaded are in `microns_data/fetch_meta.json` (nucleus table, kept
+  synapse rows) and `microns_data/CUTOUTS.sha256`. The synapse table was read in 8 seeded 200 MB byte ranges (offsets in `scan_meta.json`), not in full.
+* **Code executed.** None imported: the reader is this repository's `h01_reader.py` with MICrONS settings (tested against an independent encoder, not against a
+  reference library). No new dependency was installed.
+* **Network and credentials.** Anonymous HTTPS GET / HEAD to `storage.googleapis.com` only, from `microns_fetch.py`, run once outside the offline sandbox.
+  No account, token or login; the account-gated MICrONS services (proofreading status, current root ids) were not used.
+* **Not verified.** That sampled cells are proofread (they are not selected for it); that the nucleus-table root ids denote the same objects as `seg_m1300`
+  segments (they often do not, see README).

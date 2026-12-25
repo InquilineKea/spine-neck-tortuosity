@@ -22,6 +22,13 @@ from scipy.spatial import cKDTree
 
 RES = np.array([8.0, 8.0, 33.0])
 VOX = float(RES.prod())
+
+
+def set_res(res):
+    """Voxel size in nm for all functions here (module-level; H01 is the default).  The cross-section slab stays two sections thick."""
+    global RES, VOX, SLAB
+    RES = np.array(res, float); VOX = float(RES.prod()); SLAB = 2.0 * float(RES[2])
+
 S26 = np.ones((3, 3, 3), bool)
 SLAB = 66.0          # nm
 STEP = 16.0          # nm between stations

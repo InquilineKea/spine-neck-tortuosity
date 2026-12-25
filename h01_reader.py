@@ -9,19 +9,35 @@ import gzip, os, threading
 import numpy as np
 import requests
 
-BASE = "https://storage.googleapis.com/h01-release/data/20210601/proofread_104"
-KEY = "8.0x8.0x33.0"
-RES = np.array([8.0, 8.0, 33.0])            # nm per voxel (x, y, z)
-SIZE = np.array([515892, 356400, 5293])
+DATASETS = {
+    # H01 human temporal cortex, 104 proofread cells (Shapson-Coe et al., Science, doi:10.1126/science.adk4858; CC BY 4.0)
+    "h01": dict(base="https://storage.googleapis.com/h01-release/data/20210601/proofread_104", key="8.0x8.0x33.0", res=(8.0, 8.0, 33.0),
+                size=(515892, 356400, 5293), offset=(0, 0, 0), block=(16, 16, 4), shard_bits=17),
+    # MICrONS mouse visual cortex "minnie65", flat segmentation of materialisation 1300 (MICrONS Consortium, Nature 640:435, doi:10.1038/s41586-025-08790-w)
+    "microns": dict(base="https://storage.googleapis.com/iarpa_microns/minnie/minnie65/seg_m1300", key="8.0x8.0x40.0", res=(8.0, 8.0, 40.0),
+                    size=(218809, 161359, 27858), offset=(0, 0, 0), block=(16, 16, 2), shard_bits=17),
+}
 CHUNK = np.array([128, 128, 32])
-BLOCK = (16, 16, 4)
-PRESHIFT, MINI_BITS, SHARD_BITS = 9, 6, 17
-GRID = -(-SIZE // CHUNK)
-BITS = [int(np.ceil(np.log2(g))) for g in GRID]
+PRESHIFT, MINI_BITS = 9, 6
+_shard_index, _mini_index = {}, {}
+
+
+def use(name):
+    """Select the dataset all functions in this module read from (module-level state; call before starting worker processes)."""
+    global NAME, BASE, KEY, RES, SIZE, OFFSET, BLOCK, SHARD_BITS, GRID, BITS
+    d = DATASETS[name]
+    NAME, BASE, KEY, BLOCK, SHARD_BITS = name, d["base"], d["key"], tuple(d["block"]), d["shard_bits"]
+    RES = np.array(d["res"], float)             # nm per voxel (x, y, z)
+    SIZE = np.array(d["size"]); OFFSET = np.array(d["offset"])   # voxel coordinates passed to this module are absolute; OFFSET is subtracted internally
+    GRID = -(-SIZE // CHUNK)
+    BITS = [int(np.ceil(np.log2(g))) for g in GRID]
+    _shard_index.clear(); _mini_index.clear()
+
+
+use("h01")
 
 _tls = threading.local()
 _lock = threading.Lock()
-_shard_index, _mini_index = {}, {}
 stats = {"requests": 0, "bytes": 0}
 
 
@@ -80,7 +96,8 @@ def _locate(cid):
     return url, n_idx + hit[0], n_idx + hit[0] + hit[1]
 
 
-def decode_compressed_segmentation(buf, shape, block=BLOCK):
+def decode_compressed_segmentation(buf, shape, block=None):
+    block = BLOCK if block is None else block
     """Decode one single-channel compressed_segmentation chunk (uint64) to an array indexed [x, y, z]."""
     w = np.frombuffer(buf, "<u4")
     ch = w[int(w[0]):]
@@ -126,7 +143,7 @@ def chunk(g, cache_dir=None):
 
 def cutout_mask(lo, hi, seg_id, cache_dir=None):
     """Boolean mask [x, y, z] of voxels equal to seg_id in the half-open voxel box [lo, hi)."""
-    lo, hi = np.maximum(lo, 0), np.minimum(hi, SIZE)
+    lo, hi = np.maximum(np.asarray(lo) - OFFSET, 0), np.minimum(np.asarray(hi) - OFFSET, SIZE)
     out = np.zeros(hi - lo, bool)
     g0, g1 = lo // CHUNK, (hi - 1) // CHUNK
     for gx in range(g0[0], g1[0] + 1):
@@ -140,4 +157,13 @@ def cutout_mask(lo, hi, seg_id, cache_dir=None):
                 sl_o = tuple(slice(s0[d] - lo[d], s1[d] - lo[d]) for d in range(3))
                 sl_a = tuple(slice(s0[d] - c0[d], s1[d] - c0[d]) for d in range(3))
                 out[sl_o] = a[sl_a] == np.uint64(seg_id)
-    return out, lo
+    return out, lo + OFFSET
+
+
+def seg_id_at(p, cache_dir=None):
+    """Segment id at absolute voxel coordinate p (0 = background or outside the volume)."""
+    q = np.asarray(p) - OFFSET
+    if (q < 0).any() or (q >= SIZE).any():
+        return 0
+    a = chunk(tuple(q // CHUNK), cache_dir)
+    return 0 if a is None else int(a[tuple(q % CHUNK)])

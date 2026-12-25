@@ -1,0 +1,12 @@
+status,n
+ok,525
+shaft_synapse,310
+no_shaft_through_box,289
+spine_touches_box,265
+no_distinct_head,67
+head_under_2x_neck,61
+neck_too_short,16
+path_too_short,10
+no_path,10
+no_segment_at_synapse,4
+fragment_too_small,3

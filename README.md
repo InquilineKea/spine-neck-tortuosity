@@ -23,7 +23,7 @@ runs the tests, replays the saved trace and writes `SHA256SUMS`.
 | `results/*/checks.csv`, `run_log.jsonl` | every validation check with value, tolerance, pass/fail | each producer |
 | `results/FAILURES.md` | failures hit during development and what was done | written by hand |
 | `results/tests_log.txt`, `replay_log.txt`, `reproduce_log.txt`, `environment.json` | raw logs of the last `reproduce.sh` | reproduce.sh |
-| `tests/` | 63 `unittest` tests (23 passive, 17 extension, 11 H01, 12 decomposition): `python3 -W ignore -m unittest discover -s tests -v` | — |
+| `tests/` | 75 `unittest` tests (23 passive, 17 extension, 11 H01, 12 decomposition, 12 MICrONS and comparison): `python3 -W ignore -m unittest discover -s tests -v` | — |
 | `provenance/` | dependency provenance / integrity / risk report and its checker | — |
 | `inputs/spine-neck-source.md` | the source section supplied by the user | user |
 
@@ -63,6 +63,34 @@ measurement rules are run through the passive and biophysical models. Only the n
 
 `H01_REMEASURE=1 bash reproduce.sh` additionally re-measures all cutouts from the voxels (about 25 min). To re-download instead:
 `python3 h01_fetch.py --cells 12 --per-cell 130 --seed 0 --out h01_new` (needs network, about 25 min download plus 25 min measurement).
+
+## A second volume: MICrONS mouse visual cortex (notebook section 15)
+The same measurement, models and decomposition on the MICrONS "minnie65" volume (MICrONS Consortium, Nature 640:435–447, 2025,
+https://doi.org/10.1038/s41586-025-08790-w; https://www.microns-explorer.org/cortical-mm3), public flat segmentation `seg_m1300` at 8 × 8 × 40 nm.
+1,560 postsynaptic sites on 12 neurons were sampled; 586 passed the measurement rules and 525 have a head at least twice the neck width.
+
+| Path | What |
+|---|---|
+| `h01_reader.py` | now dataset-parametrised: `use("h01")` or `use("microns")` |
+| `microns_fetch.py` | **the only MICrONS step that uses the network** (anonymous HTTPS). Already run; not part of `reproduce.sh` |
+| `microns_data/candidates.csv`, `profiles/`, `fetch_meta.json`, `scan_meta.json`, `fetch.log` | status and scalars for every sampled site (rejections included), neck profiles, what was read |
+| `microns_data/CUTOUTS.sha256` | hashes of the 1,556 downloaded cutouts, which are **not in the repository** (see below) |
+| `compare_datasets.py` | offline: H01 against MICrONS, medians with intervals, variance shares, factor split of the difference |
+| `results/*/microns/`, `results/*/microns_decomp/`, `results/*/compare/` | tables, checks and figures from each producer |
+| `results/failures/microns_first_run/` | checks and phantom table from the first MICrONS model run, in which 5 checks failed |
+
+Differences from the H01 sample that limit the comparison:
+* **Cells are not proofread.** The proofread-cell list is behind an account-gated service and was not used. Cells were drawn at random from those with exactly
+  one nucleus, classified as a neuron, in the public tables.
+* **Cell ids come from an older segmentation state.** Only 184 of 1,560 sampled sites have the table's cell id in `seg_m1300`. Ids are used to group synapses;
+  the object measured is the `seg_m1300` segment at the postsynaptic point. Per cell, 64 to 102 of 130 sites fall on one segment and the rest on small fragments.
+* **Sections are 40 nm** (H01: 33 nm). Median measurement bias on phantoms is the same as at 33 nm, but 3 of 44 phantoms fail individually
+  (a 30 nm pinch severed or read 39 % too wide; one tortuosity-2 neck short-cut), see `results/FAILURES.md` #20.
+* **Licence.** A citation policy is stated (https://www.microns-explorer.org/citation-policy); no redistribution licence was found. The voxel cutouts, the
+  nucleus table and the sampled synapse rows are therefore kept out of the repository; derived measurements are included.
+  `python3 microns_fetch.py` re-downloads them (about 1 min scan of 1.7 GB of the 51 GB synapse table, then about 1 hour).
+
+A difference between the two samples is not established as a species difference.
 
 ## Geometry decomposition (notebook section 14)
 `geom_decomp.py` separates five neck factors — path length, mean diameter, bottleneck depth (minimum ÷ mean diameter), diameter variability (SD ÷ mean)

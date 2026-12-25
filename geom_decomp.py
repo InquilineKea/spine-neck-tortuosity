@@ -304,6 +304,7 @@ def run(data, out, phantoms=None, log=print, producer="companion script (geom_de
     from multiprocessing import Pool
     os.makedirs(out, exist_ok=True); t0 = time.time(); rng = np.random.default_rng(seed)
     cand, sp_ = hm.load(data)
+    dataset = json.load(open(os.path.join(data, "fetch_meta.json"))).get("dataset", "h01")
     if isinstance(phantoms, str):
         phantoms = list(csv.DictReader(open(phantoms)))
     fac = spine_factors(sp_); cells = [f["cell"] for f in fac]
@@ -434,7 +435,8 @@ def run(data, out, phantoms=None, log=print, producer="companion script (geom_de
     meta = dict(producer=producer, n_spines=len(fac), n_cells=len(set(cells)), levels_lo=lo, levels_hi=hi, reference={p_: a["ref"] for p_, a in att.items()},
                 n_neck=N_NECK, n_boot=N_BOOT, seed=seed, measurement_model=mm, params=asdict(P), bio_params=asdict(B),
                 n_checks=len(checks), n_failed_checks=len(failed), failed_checks=failed, wall_s=round(time.time() - t0, 1),
-                note="geometry descriptors from H01 measured necks; all electrical / buffer / pump parameters hypothetical; steady-state and time-integrated outputs")
+                dataset=dataset,
+                note=f"geometry descriptors from {hm.SOURCES[dataset][0]} measured necks; all electrical / buffer / pump parameters hypothetical; steady-state and time-integrated outputs")
     json.dump(meta, open(os.path.join(out, "meta.json"), "w"), indent=1)
     log(f"decomposition: {len(fac)} spines; checks {len(checks) - len(failed)}/{len(checks)} passed; {meta['wall_s']} s; outputs in {out}")
     return dict(factors=fac, matched=match, fidelity=fid, factorial_runs=fact_runs, factorial_effects=fact_eff, shares=share_rows, spines=spine_rows,

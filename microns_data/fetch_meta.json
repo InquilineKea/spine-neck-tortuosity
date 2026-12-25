@@ -1,0 +1,88 @@
+{
+ "dataset": "microns",
+ "source": "https://storage.googleapis.com/iarpa_microns/minnie/minnie65/seg_m1300",
+ "synapse_csv": "https://storage.googleapis.com/iarpa_microns/minnie/minnie65/synapse_graph/synapses_pni_2.csv",
+ "nucleus_csv": "https://storage.googleapis.com/iarpa_microns/minnie/minnie65/nucleus_neuron_classification/nucleus_neuron_svm.csv",
+ "synapse_csv_sha256": "a163b2691720c2f74509d2bca9d769eb909212596236945f1ddd844e00953033",
+ "sha256_is_of": "synapses_sampled.csv (the rows kept from the scan), not the 51 GB table",
+ "nucleus_csv_sha256": "e54596dd4f346094f36a684578dd4b1b375330c1845042cc3726873033aeaa1a",
+ "license": "no redistribution licence found; citation policy at https://www.microns-explorer.org/citation-policy",
+ "citation": "MICrONS Consortium et al., Nature 640:435-447 (2025), https://doi.org/10.1038/s41586-025-08790-w (https://www.microns-explorer.org/cortical-mm3)",
+ "selection": "12 neurons drawn (numpy default_rng(0)) from those with exactly one nucleus (classified neuron) and >= 130 postsynaptic rows in 1.68 GB of the synapse table read at seeded offsets; 130 rows per neuron, default_rng(1); cell grouping uses the table's root ids, the measured object is the seg_m1300 segment at the postsynaptic point",
+ "cells": [
+  "864691134917410826",
+  "864691135081666039",
+  "864691135501715266",
+  "864691135644570095",
+  "864691135807319069",
+  "864691135837464467",
+  "864691135848173406",
+  "864691135945798180",
+  "864691135994726570",
+  "864691136311770429",
+  "864691136486764562",
+  "864691136756860014"
+ ],
+ "scan": {
+  "synapse_table": "https://storage.googleapis.com/iarpa_microns/minnie/minnie65/synapse_graph/synapses_pni_2.csv",
+  "table_bytes": 51020159848,
+  "scan_offsets": [
+   839776510,
+   2081882969,
+   13707982886,
+   30823433506,
+   32364306556,
+   37066044632,
+   41322622472,
+   46377516736
+  ],
+  "scan_bytes_each": 209715200,
+  "bytes_read": 1677721600,
+  "valid_rows_seen": 11092084,
+  "rows_on_single_nucleus_neurons": 5190713,
+  "neurons_seen": 59295,
+  "neurons_with_enough_rows": 10948,
+  "cells": [
+   "864691134917410826",
+   "864691135081666039",
+   "864691135501715266",
+   "864691135644570095",
+   "864691135807319069",
+   "864691135837464467",
+   "864691135848173406",
+   "864691135945798180",
+   "864691135994726570",
+   "864691136311770429",
+   "864691136486764562",
+   "864691136756860014"
+  ],
+  "roots_in_nucleus_table": 113177,
+  "single_nucleus_neuron_roots": 64360,
+  "scan_s": 58.0
+ },
+ "cutout_half_size_vox": [
+  250,
+  250,
+  45
+ ],
+ "voxel_nm": [
+  8.0,
+  8.0,
+  40.0
+ ],
+ "n_candidates": 1560,
+ "status_counts": {
+  "ok": 586,
+  "spine_touches_box": 265,
+  "shaft_synapse": 310,
+  "no_shaft_through_box": 289,
+  "path_too_short": 10,
+  "no_distinct_head": 67,
+  "no_path": 10,
+  "no_segment_at_synapse": 4,
+  "neck_too_short": 16,
+  "fragment_too_small": 3
+ },
+ "wall_s": 3603.4,
+ "fetched_utc": "2026-12-25T19:33:41Z"
+}

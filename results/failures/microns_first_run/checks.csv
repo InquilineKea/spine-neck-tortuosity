@@ -1,0 +1,27 @@
+check,value,tolerance,passed,note
+accounting: candidates = sum of status counts,0.0,0,True,
+accounting: analysed spines = status ok with head >= 2x neck,0.0,0,True,
+download or measurement errors,0.0,0,True,candidates whose download or measurement raised
+"model R_neck = rho * measured int ds/A, max rel",7.771561172376096e-16,1e-09,True,
+"straightened: R ratio = 1/tortuosity, max rel",7.771561172376096e-16,1e-09,True,
+"uniform: R ratio = 1/bottleneck factor, max rel",9.992007221626409e-16,1e-09,True,
+"bottleneck factor >= 1 (Jensen), min - 1",0.02813088376523387,0,True,
+"tortuosity >= 1, min - 1",7.098763054402824e-05,0,True,
+"log-variance decomposition closes, max abs residual",7.105427357601002e-15,1e-09,True,
+variance shares sum to 1,2.220446049250313e-16,1e-09,True,
+"Ca budget closes [measured], max abs",2.866308722809662e-09,0.002,True,
+"synaptic charge balance [measured], max abs",3.360542660821717e-09,0.005,True,
+"Ca budget closes [straightened], max abs",2.867277029097063e-09,0.002,True,
+"synaptic charge balance [straightened], max abs",3.3549560724457855e-09,0.005,True,
+"Ca budget closes [uniform], max abs",2.8734903039918982e-09,0.002,True,
+"synaptic charge balance [uniform], max abs",3.3495178037317897e-09,0.005,True,
+"Ca budget closes [measured_head], max abs",2.825530998267513e-09,0.002,True,
+"synaptic charge balance [measured_head], max abs",3.359685692025692e-09,0.005,True,
+phantoms measured,1.0,0,False,phantoms rejected by the pipeline
+"phantom straight necks: tortuosity - 1, max",0.0286066485257932,0.03,True,false tortuosity created by voxelisation
+"phantom arc length ratio - 1, worst",0.86022292420031,0.4,False,"accuracy bound claimed for the measurement, widened from 0.15 after the first run (FAILURES.md #13); necks are measured short"
+"phantom int ds/A ratio - 1, worst",0.9032436979635005,0.4,False,widened from 0.25 (FAILURES.md #13)
+"phantom int ds/A ratio - 1, median",-0.14673084197566688,0.2,True,widened from 0.12 (FAILURES.md #13); neck resistance is under-estimated
+"phantom min diameter ratio - 1, worst",0.39209307100774304,0.3,False,widened from 0.20 (FAILURES.md #13)
+"phantom head volume ratio - 1, worst",0.09271236642807001,0.1,True,
+"phantom curved necks: tortuosity ratio - 1, worst",0.4156470069840288,0.15,False,smoothing cuts corners: tortuosity is under-estimated
