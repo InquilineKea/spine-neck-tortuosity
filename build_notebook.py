@@ -404,7 +404,99 @@ print(hres["meta"]["n_checks"] - hres["meta"]["n_failed_checks"], "/", hres["met
 """)
 
 md(r"""
-## 14. What these results do and do not say
+## 14. Geometry decomposition: which factor moves which signal
+
+**Factors.** Each neck is described by five numbers measured along its arc length: path length *L*, mean diameter, bottleneck depth (minimum ÷ mean diameter,
+so bottleneck diameter = depth × mean), diameter variability (SD ÷ mean, so diameter variance = (variability × mean)²) and tortuosity (*L* ÷ end-to-end distance).
+Bottleneck and variance are used as ratios so that every combination of levels is a possible neck.
+
+**Matched synthetic necks.** d(x) = d_min + h·|x|^k on −1 ≤ x ≤ 1 (one centred pinch). Its mean, minimum and SD are closed-form, so any target
+(mean, minimum, SD) fixes d_min, h and k. A neck with the five descriptors of a measured spine is its *matched synthetic counterfactual*; changing one
+descriptor at a time, or any subset, gives the hybrids used below. The pinch position and the shape beyond these numbers are not matched.
+
+**Two ways to vary tortuosity.** At fixed path length it only moves the two ends closer together, and a 1-D model cannot respond (negative control, shown to be exactly zero).
+At fixed end-to-end distance it adds path length (*L* = distance × tortuosity). Both are reported.
+
+**Outputs, kept in two groups.** All are steady-state or time-integrated, from one linear solve each (`geom_decomp.quick`), on the same model as sections 2–13.
+
+| group | output | meaning |
+|---|---|---|
+| electrical | `R_neck` | neck resistance |
+| electrical | `v_drop` | 1 − V_dendrite ÷ V_head for steady current into the head (voltage attenuation across the neck) |
+| electrical | `Rin_head` | head depolarisation per unit current |
+| diffusive | `ca_retention` | fraction of a Ca²⁺ load removed by pumps inside the spine (1 − fraction reaching the dendrite) |
+| diffusive | `ca_escape` | fraction reaching the dendrite |
+| diffusive | `ca_dwell` | time-integrated head Ca²⁺ per unit load, as a time |
+
+Without pumps the diffusive and electrical problems are the same equation (both depend on ∫ds/A only), so any difference between the two groups comes from
+the membrane term: leak is negligible along a neck, pumping is not. Pump, buffer and electrical values are hypothetical.
+
+**Analyses.** (a) 2⁵ factorial on synthetic necks, each factor at the 25th and 75th percentile of the measured sample; effects on ln(output), all interaction orders.
+(b) Shapley attribution for every measured spine: ln(output of spine ÷ output of the median neck) split exactly among the five factors using all 32 hybrids;
+the share of a factor is Cov(attribution, total) ÷ Var(total), which sums to 1. (c) Uncertainty: resampling spines, resampling whole cells, and re-drawing each
+spine's descriptors from the measured ÷ true ratios seen on the synthetic phantoms of section 13.
+""")
+code(r"""
+import geom_decomp as gd
+dres = gd.run("h01_data", os.path.join(OUT, "decomp"), phantoms=hres["phantoms"], producer="notebook kernel (spine_neck_tortuosity.ipynb)")
+sp.decomp_figures(dres, os.path.join(OUT, "decomp", "figures"), stamp=STAMP)
+dm = dres["meta"]
+table([dict(factor=gd.LABEL[k], q25=dm["levels_lo"][k], q75=dm["levels_hi"][k], reference_median=dm["reference"]["c"].get(k, dm["reference"]["L"].get(k))) for k in ("L", "c", "dbar", "beta", "cv", "tort")], fmt="{:.4g}")
+print("how well the five descriptors reproduce each measured neck (ln of synthetic ÷ measured; r2 on ln output):"); table(dres["fidelity"], fmt="{:.3g}")
+""")
+md(r"""
+### Factorial decomposition (synthetic necks)
+`fold` is the multiplicative change in the output when the factor goes from its 25th to its 75th percentile, averaged over all levels of the other factors;
+an interaction's `fold` is how far the joint change departs from the product of the two separate changes. `epsp_drop` and `ca_frac_escaped` are the time-domain
+model (conductance synapse, 3 s Ca²⁺ run) on the same 32 necks.
+""")
+code(r"""
+show(sp.dfig_factorial(dres, STAMP))
+eff = dres["factorial_effects"]; outs = ("R_neck", "v_drop", "epsp_drop", "ca_retention", "ca_escape", "ca_dwell")
+for param, ttl in (("c", "tortuosity at fixed end-to-end distance"), ("L", "tortuosity at fixed path length")):
+    names = [r["term"] for r in eff if r["param"] == param and r["output"] == "R_neck" and r["order"] == 1]
+    print(f"main effects, fold change q25 -> q75 ({ttl}):")
+    table([dict(factor=gd.LABEL[t], **{o: next(r["fold"] for r in eff if r["param"] == param and r["output"] == o and r["term"] == t) for o in outs}) for t in names], fmt="{:.3f}")
+two = sorted({r["term"] for r in eff if r["order"] == 2 and r["param"] == "c"}, key=lambda t: -max(abs(r["effect_ln"]) for r in eff if r["term"] == t and r["param"] == "c"))
+print("two-factor interactions (fixed end-to-end distance), fold:")
+table([dict(interaction=t, **{o: next(r["fold"] for r in eff if r["param"] == "c" and r["output"] == o and r["term"] == t) for o in outs}) for t in two], fmt="{:.3f}")
+print("share of the design's sum of squares by interaction order:")
+table([dict(order=k, **{o: sum(r["ss_share"] for r in eff if r["param"] == "c" and r["output"] == o and r["order"] == k) for o in outs}) for k in (1, 2, 3, 4, 5)], fmt="{:.2e}")
+""")
+md(r"""
+### Attribution on the measured necks, with uncertainty
+`share` = part of the spine-to-spine variance of ln(output) carried by the factor. `spine_ci` resamples spines; `cell_ci` resamples whole cells (12 cells, so
+it is coarse); both are 95% percentile intervals from 2,000 resamples. The last table repeats the shares after re-drawing every spine's descriptors from the
+phantom error model (40 draws), which also removes the median measurement bias.
+""")
+code(r"""
+show(sp.dfig_shares(dres, STAMP))
+for param, ttl in (("c", "tortuosity at fixed end-to-end distance"), ("L", "tortuosity at fixed path length")):
+    print(ttl); rows = [r for r in dres["shares"] if r["param"] == param and r["share"] == r["share"]]
+    table([dict(output=r["output"], kind=r["kind"], factor=gd.LABEL[r["factor"]], share=r["share"], spine_ci=f"{r['spine_ci_lo']:.3f} to {r['spine_ci_hi']:.3f}",
+                cell_ci=f"{r['cell_ci_lo']:.3f} to {r['cell_ci_hi']:.3f}") for r in rows], fmt="{:.3f}", max_rows=60)
+print("interaction on measured spines: what one-factor-at-a-time changes from the median neck miss (rms ÷ rms of the total change):")
+table([dict(output=r["output"], kind=r["kind"], mean_abs_ln=r["mean_abs_phi"], rms_over_rms_total=r["rms_over_rms_total"]) for r in dres["shares"] if r["param"] == "c" and r["share"] != r["share"]], fmt="{:.3f}")
+print("shares under the phantom measurement-error model (fixed end-to-end distance):")
+table([dict(output=r["output"], factor=gd.LABEL[r["factor"]], as_measured=r["share_measured"], error_model_median=r["share_error_model_median"], lo=r["lo"], hi=r["hi"]) for r in dres["me"] if r["param"] == "c"], fmt="{:.3f}", max_rows=60)
+print("error model, mean and SD of ln(measured ÷ true):", {k: [round(x, 3) for x in v] for k, v in dm["measurement_model"].items() if k != "n_phantoms"})
+""")
+md(r"""
+### Analytic and numerical checks
+Closed form for a uniform cylinder between the lumped head and the sealed dendrite: with λ = √(k_a·d ÷ 4k_m), X = L ÷ λ, G∞ = k_a·A ÷ λ and dendritic load G_L,
+V_junction ÷ V_head = 1 ÷ (cosh X + (G_L ÷ G∞)·sinh X). Electrical: k_a = 1/ρ, k_m = 1/R_m. Ca²⁺: k_a = D_Ca, k_m = pump velocity; escape = G_L × that ratio ÷ (head pump + neck input conductance).
+""")
+code(r"""
+show(sp.dfig_validation(dres, STAMP))
+print("observed convergence orders (from successive mesh halvings):"); table(dres["orders"], fmt="{:.3g}", max_rows=60)
+tc = dres["transient"]; r_ = np.array([t["epsp_drop_peak"] / t["v_drop_quick"] for t in tc])
+print(f"time-domain EPSP drop ÷ steady-state voltage drop on {len(tc)} measured necks: median {np.median(r_):.2f} (range {r_.min():.2f} to {r_.max():.2f})")
+print("decomposition checks:"); table(dres["checks"], fmt="{:.3g}")
+print(dm["n_checks"] - dm["n_failed_checks"], "/", dm["n_checks"], "checks passed")
+""")
+
+md(r"""
+## 15. What these results do and do not say
 
 **Supported by this model (given its assumptions).**
 1. Tortuosity changes a passive signal only through the arc length it adds; at fixed arc length and cross-section it changes nothing in 1-D theory, and the
@@ -418,6 +510,11 @@ md(r"""
 5. (H01 measured necks.) In the sampled human cortical spines, measured tortuosity is close to 1 and contributes little to the spread of neck
    resistance; neck calibre and end-to-end length contribute most. This is a statement about this sample and this measurement, which under-reads tortuosity
    and may miss the thinnest necks (section 13).
+
+6. (Decomposition, section 14.) Across the measured necks, mean diameter and length carry almost all of the variation in both electrical and diffusive
+   outputs; bottleneck depth, diameter variability and tortuosity carry a few percent each. Length matters more for Ca²⁺ retention than for voltage
+   because pumping scales with neck membrane area. The factors combine almost multiplicatively (interactions are small). These shares describe this sample
+   under hypothetical membrane parameters; they are not a statement that bottlenecks cannot dominate in an individual neck.
 
 **Not supported — anything disease-specific.** The source's framing (tortuosity as maladaptive or pathological) is **not tested here**. Sections 1–12 contain no
 patient, animal or imaging data; section 13 uses geometry from one human tissue sample with no disease comparison. There are no voltage-gated channels, no receptor kinetics, only a linear buffer-and-pump caricature of calcium handling with
@@ -433,7 +530,7 @@ uniform over head, neck and dendrite (the iso-resistance result depends on pumps
 """)
 
 md(r"""
-## 15. Which outputs came from where
+## 16. Which outputs came from where
 """)
 code(r"""
 import csv
@@ -476,6 +573,18 @@ if os.path.exists(os.path.join(S, "meta.json")):
                 if fx == fy or (math.isnan(fx) and math.isnan(fy)): continue
                 worst = max(worst, abs(fx - fy) / max(abs(fx), abs(fy)))
         print(f"largest relative difference between script and notebook H01 per-spine tables ({len(ra)} spines): {worst:.2e}")
+    if os.path.exists(os.path.join(S, "decomp", "shapley_spines.csv")):
+        worst = 0.0
+        for name in ("shapley_spines", "factorial_effects", "shapley_shares", "matched"):
+            ra, rb = (list(csv.DictReader(open(os.path.join(d, "decomp", name + ".csv")))) for d in (S, OUT))
+            assert len(ra) == len(rb)
+            for x, y in zip(ra, rb):
+                for k in x:
+                    try: fx, fy = float(x[k]), float(y[k])
+                    except ValueError: continue
+                    if fx == fy or (math.isnan(fx) and math.isnan(fy)) or max(abs(fx), abs(fy)) < 1e-9: continue
+                    worst = max(worst, abs(fx - fy) / max(abs(fx), abs(fy)))
+        print(f"largest relative difference between script and notebook DECOMPOSITION tables: {worst:.2e}")
 else:
     print("results/script not present: run `python3 spine_neck.py run --out results/script` to compare.")
 print("\nnotebook wall time: %.1f s" % (time.perf_counter() - t_start))

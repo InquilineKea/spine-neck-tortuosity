@@ -1,0 +1,111 @@
+{
+ "producer": "companion script (geom_decomp.py run)",
+ "n_spines": 451,
+ "n_cells": 12,
+ "levels_lo": {
+  "L": 3.9962567239575704e-07,
+  "dbar": 1.6969221655168092e-07,
+  "beta": 0.6218642834586321,
+  "cv": 0.16607379297084096,
+  "tort": 1.0176519474632855,
+  "c": 3.795922409383424e-07
+ },
+ "levels_hi": {
+  "L": 8.476669665211367e-07,
+  "dbar": 2.583658633718071e-07,
+  "beta": 0.7884595568819215,
+  "cv": 0.28317547791438935,
+  "tort": 1.0621500956619068,
+  "c": 7.885592814301068e-07
+ },
+ "reference": {
+  "L": {
+   "L": 5.759482292402029e-07,
+   "dbar": 2.076314178677793e-07,
+   "beta": 0.7100385197241202,
+   "cv": 0.21792479014249055,
+   "tort": 1.0366719405003808
+  },
+  "c": {
+   "c": 5.554190588523068e-07,
+   "dbar": 2.076314178677793e-07,
+   "beta": 0.7100385197241202,
+   "cv": 0.21792479014249055,
+   "tort": 1.0366719405003808
+  }
+ },
+ "n_neck": 201,
+ "n_boot": 2000,
+ "seed": 0,
+ "measurement_model": {
+  "L": [
+   -0.13644877747952766,
+   0.09491382591821917
+  ],
+  "dbar": [
+   0.020475193690943586,
+   0.03641576815509915
+  ],
+  "dmin": [
+   -0.0032381844702683736,
+   0.056758025442984715
+  ],
+  "tort": [
+   -0.01621690151568507,
+   0.04049003957888891
+  ],
+  "n_phantoms": 44
+ },
+ "params": {
+  "rho": 1.5,
+  "Rm": 2.0,
+  "Cm": 0.01,
+  "head_diam": 5e-07,
+  "dend_diam": 1e-06,
+  "dend_len_e": 0.001,
+  "n_dend_e": 201,
+  "dend_len_d": 6e-05,
+  "n_dend_d": 301,
+  "n_neck": 120,
+  "D": 1e-10,
+  "I_amp": 1e-11,
+  "t_on": 0.001,
+  "t_dur": 0.005,
+  "t_end_e": 0.03,
+  "dt_e": 1e-05,
+  "diff_t_end_over_tau": 6.0,
+  "diff_steps": 1200,
+  "g_syn": 1e-09,
+  "E_syn": 0.06
+ },
+ "bio_params": {
+  "V_rest": -0.07,
+  "E_syn": 0.0,
+  "g_ampa": 5e-10,
+  "tau_r_ampa": 0.0002,
+  "tau_d_ampa": 0.002,
+  "g_nmda": 2e-10,
+  "tau_r_nmda": 0.002,
+  "tau_d_nmda": 0.05,
+  "mg": 1.0,
+  "mg_K": 3.57,
+  "mg_Vs": 0.016129032258064516,
+  "mg_block": true,
+  "t_on": 0.002,
+  "t_end": 0.15,
+  "dt": 2.5e-05,
+  "f_ca": 0.1,
+  "D_ca": 2.2e-10,
+  "kappa": 20.0,
+  "kappa_mob": 0.0,
+  "D_buf": 2e-11,
+  "gamma": 1e-05,
+  "ca_t_end": 3.0,
+  "ca_dt": 0.0005
+ },
+ "n_checks": 28,
+ "n_failed_checks": 0,
+ "failed_checks": [],
+ "wall_s": 97.0,
+ "note": "geometry descriptors from H01 measured necks; all electrical / buffer / pump parameters hypothetical; steady-state and time-integrated outputs"
+}

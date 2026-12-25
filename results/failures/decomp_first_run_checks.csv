@@ -1,0 +1,27 @@
+check,value,tolerance,passed,note
+"cylinder R_neck vs 4 rho L / (pi d^2), max rel (n=200)",2.220446049250313e-16,1e-12,True,
+"cylinder v_drop vs closed form, default meshes, max rel",6.8796089602862764e-06,0.005,True,includes the dendrite-mesh error of the shared model
+"cylinder v_drop vs closed form, 8x finer dendrite mesh, max rel",1.0745281864288359e-07,0.0002,True,
+"cylinder Rin_head vs closed form, default meshes, max rel",6.876935920940852e-06,0.005,True,includes the dendrite-mesh error of the shared model
+"cylinder Rin_head vs closed form, 8x finer dendrite mesh, max rel",1.0641727055116235e-07,0.0002,True,
+"cylinder ca_retention vs closed form, default meshes, max rel",1.8171695108870622e-05,0.005,True,includes the dendrite-mesh error of the shared model
+"cylinder ca_retention vs closed form, 8x finer dendrite mesh, max rel",2.766969772194372e-07,0.0002,True,
+"cylinder ca_escape vs closed form, default meshes, max rel",2.933681451411374e-05,0.005,True,includes the dendrite-mesh error of the shared model
+"cylinder ca_escape vs closed form, 8x finer dendrite mesh, max rel",7.921874733973766e-07,0.0002,True,
+"cylinder ca_dwell vs closed form, default meshes, max rel",1.2968395109669295e-05,0.005,True,includes the dendrite-mesh error of the shared model
+"cylinder ca_dwell vs closed form, 8x finer dendrite mesh, max rel",2.8601880441847527e-07,0.0002,True,
+"neck-mesh convergence order on cylinders (expect 2), min",-0.08855298011453633,1.7,False,
+"pinched necks: neck-mesh error at n=200, max rel over outputs",0.0002878156412803312,0.005,True,cusp of the |x|^k profile lowers the order; see convergence.csv
+"Ca budget: retention + escape - 1, max abs (all runs)",7.988165684480464e-12,1e-10,True,
+"fast solver vs full sparse model: head input resistance, max rel",1.1599277094376248e-11,1e-09,True,
+"fast solver vs full sparse model: transfer resistance, max rel",1.221234224857426e-11,1e-09,True,
+"steady-state Ca escape vs 3 s time-domain run + Ca still in spine, max abs",2.9055258733423628e-05,0.02,True,time-domain run stops at 3 s; remaining difference is Ca not yet cleared and the time step
+"matched synthetic neck reproduces descriptors, max rel (L, mean, min/mean, SD/mean)",0.11173871656151624,0.05,False,midpoint sampling of the pinch
+"factorial: effects reconstruct all 32 responses, max abs ln error",1.0658141036401503e-14,1e-09,True,
+negative control: every effect containing tortuosity at fixed path length,0.0,1e-12,True,
+"Shapley efficiency [L]: sum of attributions = ln(spine / reference), max abs",1.4210854715202004e-14,1e-09,True,
+"variance shares sum to 1 [L], max abs",2.220446049250313e-15,1e-09,True,
+"Shapley efficiency [c]: sum of attributions = ln(spine / reference), max abs",1.9539925233402755e-14,1e-09,True,
+"variance shares sum to 1 [c], max abs",9.992007221626409e-16,1e-09,True,
+"negative control: Shapley attribution to tortuosity at fixed path length, max abs",0.0,1e-12,True,
+matched synthetic vs measured neck: R_neck r^2 (ln),0.9979727955703211,0.9,True,how much of the measured-profile behaviour the five descriptors keep

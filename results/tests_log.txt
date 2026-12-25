@@ -1,3 +1,15 @@
+test_factorial_effects_reconstruct (test_decomp.Decomposition) ... ok
+test_notebook_and_script_agree (test_decomp.Decomposition) ... ok
+test_recorded_runs (test_decomp.Decomposition) ... ok
+test_shapley_efficiency_and_null_tortuosity (test_decomp.Decomposition) ... ok
+test_shapley_exact_for_power_law (test_decomp.Decomposition) ... ok
+test_descriptors_recovered (test_decomp.Profile) ... ok
+test_pinch_raises_resistance_at_fixed_mean (test_decomp.Profile) ... ok
+test_uniform_limit_and_exact_R (test_decomp.Profile) ... ok
+test_cylinder_closed_form (test_decomp.Solver) ... ok
+test_matches_full_sparse_model (test_decomp.Solver) ... ok
+test_matches_time_domain_calcium (test_decomp.Solver) ... ok
+test_weak_pump_limit_is_membrane_area_share (test_decomp.Solver) ... ok
 test_empty_and_off_cell (test_h01.Measurement) ... ok
 test_phantom_pinch_is_seen (test_h01.Measurement) ... ok
 test_phantom_recovery (test_h01.Measurement) ... ok
@@ -52,6 +64,6 @@ test_229_MOhm (test_spine_neck.TestSourceReproduction) ... ok
 test_scaling_table (test_spine_neck.TestSourceReproduction) ... ok
 
 ----------------------------------------------------------------------
-Ran 51 tests in 70.905s
+Ran 63 tests in 59.159s
 
 OK

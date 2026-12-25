@@ -23,7 +23,7 @@ runs the tests, replays the saved trace and writes `SHA256SUMS`.
 | `results/*/checks.csv`, `run_log.jsonl` | every validation check with value, tolerance, pass/fail | each producer |
 | `results/FAILURES.md` | failures hit during development and what was done | written by hand |
 | `results/tests_log.txt`, `replay_log.txt`, `reproduce_log.txt`, `environment.json` | raw logs of the last `reproduce.sh` | reproduce.sh |
-| `tests/` | 51 `unittest` tests (23 passive, 17 extension, 11 H01): `python3 -W ignore -m unittest discover -s tests -v` | — |
+| `tests/` | 63 `unittest` tests (23 passive, 17 extension, 11 H01, 12 decomposition): `python3 -W ignore -m unittest discover -s tests -v` | — |
 | `provenance/` | dependency provenance / integrity / risk report and its checker | — |
 | `inputs/spine-neck-source.md` | the source section supplied by the user | user |
 
@@ -63,6 +63,21 @@ measurement rules are run through the passive and biophysical models. Only the n
 
 `H01_REMEASURE=1 bash reproduce.sh` additionally re-measures all cutouts from the voxels (about 25 min). To re-download instead:
 `python3 h01_fetch.py --cells 12 --per-cell 130 --seed 0 --out h01_new` (needs network, about 25 min download plus 25 min measurement).
+
+## Geometry decomposition (notebook section 14)
+`geom_decomp.py` separates five neck factors — path length, mean diameter, bottleneck depth (minimum ÷ mean diameter), diameter variability (SD ÷ mean)
+and tortuosity — using matched synthetic necks `d(x) = d_min + h|x|^k`, and reports electrical outputs (neck resistance, head→dendrite voltage drop,
+head input resistance) separately from diffusive ones (Ca²⁺ retained in the spine, Ca²⁺ reaching the dendrite, head Ca²⁺ dwell time).
+
+| Path | What |
+|---|---|
+| `results/*/decomp/factorial_runs.csv`, `factorial_effects.csv` | 2⁵ factorial (two tortuosity conventions): all 32 necks and every main / interaction effect on ln(output) |
+| `results/*/decomp/shapley_spines.csv`, `per_cell/`, `shapley_shares.csv` | per-spine attribution for the 451 measured necks; variance shares with spine- and cell-resampling intervals |
+| `results/*/decomp/measurement_error_shares.csv` | shares after re-drawing descriptors from the phantom measurement-error model |
+| `results/*/decomp/matched.csv`, `match_fidelity.csv` | each measured neck against its matched synthetic counterfactual |
+| `results/*/decomp/convergence.csv`, `convergence_orders.csv`, `transient_check.csv`, `checks.csv` | closed-form cylinder comparison, mesh convergence, steady-state vs time-domain |
+
+Run alone (offline, about 2 min): `python3 -W ignore geom_decomp.py run`.
 
 ## Scope
 All dimensions outside the H01 section are hypothetical; ρ = 1.5 Ω·m, 0.8 µm, tortuosity 1.5 and 100 nm are the source's illustrative assumptions. No measurements were
