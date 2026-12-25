@@ -21,6 +21,18 @@ test_variants (test_h01.Model) ... ok
 test_cutout_save_load (test_h01.Reader) ... ok
 test_decoder_roundtrip (test_h01.Reader) ... ok
 test_morton_bit_allocation (test_h01.Reader) ... ok
+test_decoder_microns_block (test_microns.Dataset) ... ok
+test_morton_microns (test_microns.Dataset) ... ok
+test_out_of_bounds_is_background (test_microns.Dataset) ... ok
+test_phantom_recovery_at_40nm (test_microns.Dataset) ... ok
+test_selector (test_microns.Dataset) ... ok
+test_set_res (test_microns.Dataset) ... ok
+test_candidates_table (test_microns.Recorded) ... ok
+test_compare_tables_agree (test_microns.Recorded) ... ok
+test_cutouts_remeasure (test_microns.Recorded) ... ok
+test_recorded_runs (test_microns.Recorded) ... ok
+test_neuron_roots (test_microns.Sampling) ... ok
+test_scan_parses_ranges (test_microns.Sampling) ... ok
 test_budget_closes_with_pump (test_spine_biophys.Calcium) ... ok
 test_buffer_is_a_time_rescale (test_spine_biophys.Calcium) ... ok
 test_equal_resistance_necks_differ_only_in_calcium (test_spine_biophys.Calcium) ... ok
@@ -64,6 +76,6 @@ test_229_MOhm (test_spine_neck.TestSourceReproduction) ... ok
 test_scaling_table (test_spine_neck.TestSourceReproduction) ... ok
 
 ----------------------------------------------------------------------
-Ran 63 tests in 59.159s
+Ran 75 tests in 89.097s
 
 OK

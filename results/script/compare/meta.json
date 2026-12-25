@@ -1,0 +1,52 @@
+{
+ "producer": "companion script (compare_datasets.py run)",
+ "A": {
+  "name": "H01",
+  "species": "human temporal cortex",
+  "n_spines": 451,
+  "n_cells": 12,
+  "n_candidates": 1560,
+  "voxel_nm": [
+   8.0,
+   8.0,
+   33.0
+  ]
+ },
+ "B": {
+  "name": "MICrONS",
+  "species": "mouse visual cortex",
+  "n_spines": 525,
+  "n_cells": 12,
+  "n_candidates": 1560,
+  "voxel_nm": [
+   8.0,
+   8.0,
+   40.0
+  ]
+ },
+ "phantom_bias": {
+  "H01": {
+   "L": 0.8957534927532664,
+   "dmin": 0.988049167812755,
+   "tort": 1.0019521986801152,
+   "dbar": 1.0242686364628337,
+   "R_neck": 0.8561528296575487,
+   "n": 44
+  },
+  "MICrONS": {
+   "L": 0.8995611295137799,
+   "dmin": 0.9844137694507344,
+   "tort": 1.00189745029874,
+   "dbar": 1.0278293780958272,
+   "R_neck": 0.8532691580243331,
+   "n": 43
+  }
+ },
+ "n_boot": 2000,
+ "seed": 0,
+ "n_checks": 9,
+ "n_failed_checks": 0,
+ "failed_checks": [],
+ "wall_s": 35.4,
+ "note": "two samples measured by the same code; differences are not established as species differences (selection, proofreading and section thickness differ)"
+}

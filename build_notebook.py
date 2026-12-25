@@ -496,7 +496,91 @@ print(dm["n_checks"] - dm["n_failed_checks"], "/", dm["n_checks"], "checks passe
 """)
 
 md(r"""
-## 15. What these results do and do not say
+## 15. A second volume: MICrONS mouse visual cortex necks, measured by the same code
+
+**Data.** The MICrONS cubic-millimetre volume of mouse visual cortex ("minnie65"; MICrONS Consortium, *Nature* 640:435–447, 2025,
+https://doi.org/10.1038/s41586-025-08790-w; https://www.microns-explorer.org/cortical-mm3). Used here: the public flat segmentation `seg_m1300` at
+8 × 8 × 40 nm voxels, the public nucleus classification table and the public synapse table, all read anonymously over HTTPS by `microns_fetch.py`
+(same reader as H01, `h01_reader.py`, with different settings). **This notebook does not touch the network**: it reads the measured profiles in `microns_data/`.
+
+**How this differs from the H01 sample — read before comparing.**
+* **Cells are not proofread.** The list of proofread MICrONS cells is behind an account-gated service and was not used. Cells were drawn from those that carry
+  exactly one nucleus, classified as a neuron, in the public tables. Merge and split errors on their dendrites are therefore more likely than on the H01 cells.
+* **Cell identity comes from an older table.** Root ids in the synapse and nucleus tables do not always match `seg_m1300`; they are used only to group synapses by
+  cell. The object measured is whatever `seg_m1300` holds at the postsynaptic point.
+* **Sections are thicker** (40 nm against 33 nm), so the measurement bias differs; the phantoms below are re-run at 8 × 8 × 40 nm.
+* **Cells were drawn at random** among eligible neurons seen in seeded byte ranges of the 51 GB synapse table (H01: the 12 proofread cells with most synapses).
+* **Licence.** The MICrONS site states a citation policy; no redistribution licence was found. The voxel cutouts are therefore not in the repository
+  (`microns_fetch.py` re-downloads them); the derived measurements are.
+
+Measurement rules, model and hypothetical electrical / Ca²⁺ parameters are identical to sections 13–14.
+""")
+code(r"""
+mres = hm.run("microns_data", os.path.join(OUT, "microns"), producer="notebook kernel (spine_neck_tortuosity.ipynb)")
+sp.h01_figures(mres, os.path.join(OUT, "microns", "figures"), stamp=STAMP, data="microns_data")
+fm = mres["fetch_meta"]
+print("source:", fm["source"]); print("citation:", fm["citation"]); print("licence:", fm["license"]); print("selection:", fm["selection"])
+print("\nwhat happened to every sampled synapse (ok = analysed):")
+table(sorted(({"status": k, "n": sum(r["status"] == k for r in mres["cand"])} for k in {r["status"] for r in mres["cand"]}), key=lambda r: -r["n"]))
+""")
+code(r"""
+if os.path.isdir("microns_data/cutouts"):
+    show(sp.hfig_gallery(mres, STAMP, "microns_data"))
+else:
+    print("voxel cutouts not present (not redistributed): gallery skipped; run `python3 microns_fetch.py` to download them")
+show(sp.hfig_distributions(mres, STAMP))
+table(mres["summary"], fmt="{:.4g}")
+print("per cell:"); table(mres["cells"], fmt="{:.3g}")
+show(sp.hfig_drivers(mres, STAMP))
+table(mres["shares"], fmt="{:.3g}")
+print("edited ÷ measured, across spines:"); table(mres["counterfactual"], fmt="{:.3g}")
+""")
+code(r"""
+show(sp.hfig_phantoms(mres, STAMP))
+cases = []
+for c in dict.fromkeys(r["case"] for r in mres["phantoms"]):
+    rr = [r for r in mres["phantoms"] if r["case"] == c and r["status"] == "ok"]
+    cases.append(dict(case=c, n_ok=len(rr), **{k: float(np.median([r[k] for r in rr])) for k in ("ratio_L", "ratio_tort", "ratio_I", "ratio_dmin", "ratio_head_vol")}))
+print("phantoms rasterised at 8 × 8 × 40 nm, median measured ÷ true:"); table(cases, fmt="{:.3f}")
+print("MICrONS validation checks:"); table(mres["checks"], fmt="{:.3g}")
+print(mres["meta"]["n_checks"] - mres["meta"]["n_failed_checks"], "/", mres["meta"]["n_checks"], "checks passed")
+""")
+md(r"""
+### Geometry decomposition on the MICrONS necks, and the two samples side by side
+
+The decomposition of section 14 is repeated on the MICrONS necks (its own factor levels and reference neck). The comparison then asks two separate questions:
+which factor carries the spread *within* each sample, and which factor carries the difference *between* the two median necks (a Shapley split of
+ln(output of the median MICrONS neck ÷ output of the median H01 neck) over the five factors, at fixed end-to-end distance).
+Intervals resample whole cells. Electrical and diffusive outputs are kept apart as before.
+""")
+code(r"""
+mdres = gd.run("microns_data", os.path.join(OUT, "microns_decomp"), phantoms=mres["phantoms"], producer="notebook kernel (spine_neck_tortuosity.ipynb)")
+sp.decomp_figures(mdres, os.path.join(OUT, "microns_decomp", "figures"), stamp=STAMP)
+print("MICrONS decomposition checks:", mdres["meta"]["n_checks"] - mdres["meta"]["n_failed_checks"], "/", mdres["meta"]["n_checks"], "passed")
+table(mdres["checks"], fmt="{:.3g}")
+""")
+code(r"""
+import compare_datasets as cd
+cres = cd.run("h01_data", "microns_data", os.path.join(OUT, "compare"), os.path.join(OUT, "h01", "phantoms.csv"), os.path.join(OUT, "microns", "phantoms.csv"),
+              producer="notebook kernel (spine_neck_tortuosity.ipynb)")
+sp.compare_figures(cres, os.path.join(OUT, "compare", "figures"), stamp=STAMP)
+show(sp.cfig_compare(cres, STAMP))
+print("medians and MICrONS ÷ H01 ratio of medians (95% intervals: resampling spines, resampling cells; last column divides out each volume's phantom bias):")
+table(cres["summary"], fmt="{:.3g}")
+""")
+code(r"""
+show(sp.cfig_shares(cres, STAMP))
+print("share of within-sample variance, by factor (cell-resampled 95% interval):"); table([r for r in cres["shares"] if r["output"] in ("R_neck", "ca_retention")], fmt="{:.3g}")
+print("median MICrONS neck ÷ median H01 neck, split by factor (fold change):"); table([r for r in cres["shapley"] if r["output"] in ("R_neck", "v_drop", "ca_retention", "ca_dwell")], fmt="{:.3g}")
+print("comparison checks:"); table(cres["checks"], fmt="{:.3g}")
+""")
+md(r"""
+**Reading the comparison.** The two samples differ in species, cortical area, age, tissue preparation, section thickness, segmentation, proofreading and how
+cells were chosen. A difference between them is a difference between two samples measured the same way; it is **not** established here as a species difference.
+""")
+
+md(r"""
+## 16. What these results do and do not say
 
 **Supported by this model (given its assumptions).**
 1. Tortuosity changes a passive signal only through the arc length it adds; at fixed arc length and cross-section it changes nothing in 1-D theory, and the
@@ -516,8 +600,13 @@ md(r"""
    because pumping scales with neck membrane area. The factors combine almost multiplicatively (interactions are small). These shares describe this sample
    under hypothetical membrane parameters; they are not a statement that bottlenecks cannot dominate in an individual neck.
 
+7. (MICrONS, section 15.) In a second volume (mouse visual cortex, neurons not proofread) measured by the same code, tortuosity is again close to 1 and
+   carries about 2 % of the spread; end-to-end distance and mean diameter carry almost all of it. The median MICrONS neck is longer and slightly thinner than
+   the median H01 neck, giving about 1.5× the neck resistance and 1.2× the Ca²⁺ retention under the same hypothetical parameters. The two samples differ in
+   species, area, preparation, section thickness, proofreading and cell selection, so this is not established as a species difference.
+
 **Not supported — anything disease-specific.** The source's framing (tortuosity as maladaptive or pathological) is **not tested here**. Sections 1–12 contain no
-patient, animal or imaging data; section 13 uses geometry from one human tissue sample with no disease comparison. There are no voltage-gated channels, no receptor kinetics, only a linear buffer-and-pump caricature of calcium handling with
+patient, animal or imaging data; sections 13–15 use geometry from one human and one mouse tissue sample with no disease comparison. There are no voltage-gated channels, no receptor kinetics, only a linear buffer-and-pump caricature of calcium handling with
 hypothetical parameters, and no plasticity rule. Whether tortuous spines in any disorder
 have longer or narrower necks, whether such changes are cause or consequence, and whether they matter behaviourally are empirical questions outside this model.
 The source itself notes that independent pathological effects of curvature "remain much less established"; the negative control here is consistent with that
@@ -530,7 +619,7 @@ uniform over head, neck and dendrite (the iso-resistance result depends on pumps
 """)
 
 md(r"""
-## 16. Which outputs came from where
+## 17. Which outputs came from where
 """)
 code(r"""
 import csv
@@ -585,6 +674,19 @@ if os.path.exists(os.path.join(S, "meta.json")):
                     if fx == fy or (math.isnan(fx) and math.isnan(fy)) or max(abs(fx), abs(fy)) < 1e-9: continue
                     worst = max(worst, abs(fx - fy) / max(abs(fx), abs(fy)))
         print(f"largest relative difference between script and notebook DECOMPOSITION tables: {worst:.2e}")
+    if os.path.exists(os.path.join(S, "compare", "summary.csv")):
+        worst = 0.0
+        for sub, name in (("microns", "spines"), ("microns_decomp", "shapley_shares"), ("compare", "summary"), ("compare", "median_neck_shapley"), ("compare", "variance_shares")):
+            ra, rb = (list(csv.DictReader(open(os.path.join(d, sub, name + ".csv")))) for d in (S, OUT))
+            assert len(ra) == len(rb)
+            for x, y in zip(ra, rb):
+                for k in x:
+                    if "err" in k or "balance" in k: continue
+                    try: fx, fy = float(x[k]), float(y[k])
+                    except ValueError: continue
+                    if fx == fy or (math.isnan(fx) and math.isnan(fy)) or max(abs(fx), abs(fy)) < 1e-9: continue
+                    worst = max(worst, abs(fx - fy) / max(abs(fx), abs(fy)))
+        print(f"largest relative difference between script and notebook MICrONS and COMPARISON tables: {worst:.2e}")
 else:
     print("results/script not present: run `python3 spine_neck.py run --out results/script` to compare.")
 print("\nnotebook wall time: %.1f s" % (time.perf_counter() - t_start))

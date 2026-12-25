@@ -1,0 +1,705 @@
+param,output,kind,term,order,effect_ln,fold,ss_share
+L,R_neck,electrical,L,1,0.8030711321631547,2.2323863650581535,0.527705475861523
+L,R_neck,electrical,dbar,1,-0.7531566201918651,0.47087782185782756,0.46414552445736634
+L,R_neck,electrical,beta,1,-0.027874205953398956,0.972510695162703,0.0006357532376266923
+L,R_neck,electrical,cv,1,0.09441675664185212,1.0990176734032888,0.0072942681843860754
+L,R_neck,electrical,tort,1,0.0,1.0,0.0
+L,R_neck,electrical,L x dbar,2,-4.440892098500626e-16,0.9999999999999996,1.6137045132658e-31
+L,R_neck,electrical,L x beta,2,4.440892098500626e-16,1.0000000000000004,1.6137045132658e-31
+L,R_neck,electrical,L x cv,2,-4.440892098500626e-16,0.9999999999999996,1.6137045132658e-31
+L,R_neck,electrical,L x tort,2,0.0,1.0,0.0
+L,R_neck,electrical,dbar x beta,2,-4.440892098500626e-16,0.9999999999999996,1.6137045132658e-31
+L,R_neck,electrical,dbar x cv,2,-4.440892098500626e-16,0.9999999999999996,1.6137045132658e-31
+L,R_neck,electrical,dbar x tort,2,0.0,1.0,0.0
+L,R_neck,electrical,beta x cv,2,-0.016359073877662667,0.9837740090785265,0.00021897825909686873
+L,R_neck,electrical,beta x tort,2,0.0,1.0,0.0
+L,R_neck,electrical,cv x tort,2,0.0,1.0,0.0
+L,R_neck,electrical,L x dbar x beta,3,1.3322676295501878e-15,1.0000000000000013,1.4523340619392201e-30
+L,R_neck,electrical,L x dbar x cv,3,-4.440892098500626e-16,0.9999999999999996,1.6137045132658e-31
+L,R_neck,electrical,L x dbar x tort,3,0.0,1.0,0.0
+L,R_neck,electrical,L x beta x cv,3,-4.440892098500626e-16,0.9999999999999996,1.6137045132658e-31
+L,R_neck,electrical,L x beta x tort,3,0.0,1.0,0.0
+L,R_neck,electrical,L x cv x tort,3,0.0,1.0,0.0
+L,R_neck,electrical,dbar x beta x cv,3,-4.440892098500626e-16,0.9999999999999996,1.6137045132658e-31
+L,R_neck,electrical,dbar x beta x tort,3,0.0,1.0,0.0
+L,R_neck,electrical,dbar x cv x tort,3,0.0,1.0,0.0
+L,R_neck,electrical,beta x cv x tort,3,0.0,1.0,0.0
+L,R_neck,electrical,L x dbar x beta x cv,4,-4.440892098500626e-16,0.9999999999999996,1.6137045132658e-31
+L,R_neck,electrical,L x dbar x beta x tort,4,0.0,1.0,0.0
+L,R_neck,electrical,L x dbar x cv x tort,4,0.0,1.0,0.0
+L,R_neck,electrical,L x beta x cv x tort,4,0.0,1.0,0.0
+L,R_neck,electrical,dbar x beta x cv x tort,4,0.0,1.0,0.0
+L,R_neck,electrical,L x dbar x beta x cv x tort,5,0.0,1.0,0.0
+L,R_neck,electrical,(reconstruction max abs error),0,7.105427357601002e-15,nan,nan
+L,v_drop,electrical,L,1,0.7588812636632503,2.1358853907943303,0.5278308234590043
+L,v_drop,electrical,dbar,1,-0.7114016682748561,0.4909555581215704,0.46384923589904525
+L,v_drop,electrical,beta,1,-0.02622971045013589,0.9741113003610806,0.0006305711251080584
+L,v_drop,electrical,cv,1,0.0889767587132122,1.0930552520205299,0.0072560497037274605
+L,v_drop,electrical,tort,1,0.0,1.0,0.0
+L,v_drop,electrical,L x dbar,2,0.015120691210490533,1.015235587233825,0.00020955130793938952
+L,v_drop,electrical,L x beta,2,0.0005910393392608015,1.0005912140374271,3.201694304477026e-07
+L,v_drop,electrical,L x cv,2,-0.001958001284119548,0.9980439143499195,3.513767580317152e-06
+L,v_drop,electrical,L x tort,2,0.0,1.0,0.0
+L,v_drop,electrical,dbar x beta,2,-0.00055655543413069,0.9994435994141164,2.838990517400774e-07
+L,v_drop,electrical,dbar x cv,2,0.0018438627875406732,1.0018455637478154,3.116049055280267e-06
+L,v_drop,electrical,dbar x tort,2,0.0,1.0,0.0
+L,v_drop,electrical,beta x cv,2,-0.015347890008428289,0.984769288607976,0.00021589592402302456
+L,v_drop,electrical,beta x tort,2,0.0,1.0,0.0
+L,v_drop,electrical,cv x tort,2,0.0,1.0,0.0
+L,v_drop,electrical,L x dbar x beta,3,-0.0001902127582876778,0.999809805331012,3.3160904937440503e-08
+L,v_drop,electrical,L x dbar x cv,3,0.0006319478579426274,1.0006321475790592,3.660240137658325e-07
+L,v_drop,electrical,L x dbar x tort,3,0.0,1.0,0.0
+L,v_drop,electrical,L x beta x cv,3,0.00036246664952827023,1.000362532348502,1.204157219316281e-07
+L,v_drop,electrical,L x beta x tort,3,0.0,1.0,0.0
+L,v_drop,electrical,L x cv x tort,3,0.0,1.0,0.0
+L,v_drop,electrical,dbar x beta x cv,3,-0.00034128573034097887,0.9996587725010092,1.0675380102678759e-07
+L,v_drop,electrical,dbar x beta x tort,3,0.0,1.0,0.0
+L,v_drop,electrical,dbar x cv x tort,3,0.0,1.0,0.0
+L,v_drop,electrical,beta x cv x tort,3,0.0,1.0,0.0
+L,v_drop,electrical,L x dbar x beta x cv,4,-0.00011604115993235631,0.9998839655725826,1.2341592697305414e-08
+L,v_drop,electrical,L x dbar x beta x tort,4,0.0,1.0,0.0
+L,v_drop,electrical,L x dbar x cv x tort,4,0.0,1.0,0.0
+L,v_drop,electrical,L x beta x cv x tort,4,0.0,1.0,0.0
+L,v_drop,electrical,dbar x beta x cv x tort,4,0.0,1.0,0.0
+L,v_drop,electrical,L x dbar x beta x cv x tort,5,0.0,1.0,0.0
+L,v_drop,electrical,(reconstruction max abs error),0,8.881784197001252e-16,nan,nan
+L,Rin_head,electrical,L,1,0.04409761063638662,1.0450843612594896,0.49101128786960385
+L,Rin_head,electrical,dbar,1,-0.041774203476116156,0.9590863144811771,0.44063370564976473
+L,Rin_head,electrical,beta,1,-0.0016437279679308858,0.9983576222130074,0.0006822149757495685
+L,Rin_head,electrical,cv,1,0.0054375173049550085,1.0054523274334513,0.007465564697414623
+L,Rin_head,electrical,tort,1,0.0,1.0,0.0
+L,Rin_head,electrical,L x dbar,2,-0.015127530131193723,0.984986316158722,0.05778264429814486
+L,Rin_head,electrical,L x beta,2,-0.0005906849144938775,0.9994094895054961,8.80994340133695e-05
+L,Rin_head,electrical,L x cv,2,0.0019568666770064524,1.0019587825901273,0.0009669050641825371
+L,Rin_head,electrical,L x tort,2,0.0,1.0,0.0
+L,Rin_head,electrical,dbar x beta,2,0.0005563170420979091,1.0005564718151232,7.814588028276554e-05
+L,Rin_head,electrical,dbar x cv,2,-0.0018430855793019063,0.9981586118599224,0.0008577334784345993
+L,Rin_head,electrical,dbar x tort,2,0.0,1.0,0.0
+L,Rin_head,electrical,beta x cv,2,-0.0010106919996530905,0.9989898185774795,0.000257928311547188
+L,Rin_head,electrical,beta x tort,2,0.0,1.0,0.0
+L,Rin_head,electrical,cv x tort,2,0.0,1.0,0.0
+L,Rin_head,electrical,L x dbar x beta,3,0.00019011037116900553,1.0001901284432908,9.125842701699559e-06
+L,Rin_head,electrical,L x dbar x cv,3,-0.0006316164026580751,0.9993685830249925,0.00010073216284178305
+L,Rin_head,electrical,L x dbar x tort,3,0.0,1.0,0.0
+L,Rin_head,electrical,L x beta x cv,3,-0.0003622361183692746,0.9996378294812124,3.3131787105204566e-05
+L,Rin_head,electrical,L x beta x tort,3,0.0,1.0,0.0
+L,Rin_head,electrical,L x cv x tort,3,0.0,1.0,0.0
+L,Rin_head,electrical,dbar x beta x cv,3,0.00034113566657012484,1.0003411938599587,2.9384318038183742e-05
+L,Rin_head,electrical,dbar x beta x tort,3,0.0,1.0,0.0
+L,Rin_head,electrical,dbar x cv x tort,3,0.0,1.0,0.0
+L,Rin_head,electrical,beta x cv x tort,3,0.0,1.0,0.0
+L,Rin_head,electrical,L x dbar x beta x cv,4,0.00011597593351808655,1.0001159826589867,3.3962301501731057e-06
+L,Rin_head,electrical,L x dbar x beta x tort,4,0.0,1.0,0.0
+L,Rin_head,electrical,L x dbar x cv x tort,4,0.0,1.0,0.0
+L,Rin_head,electrical,L x beta x cv x tort,4,0.0,1.0,0.0
+L,Rin_head,electrical,dbar x beta x cv x tort,4,0.0,1.0,0.0
+L,Rin_head,electrical,L x dbar x beta x cv x tort,5,0.0,1.0,0.0
+L,Rin_head,electrical,(reconstruction max abs error),0,7.105427357601002e-15,nan,nan
+L,ca_retention,diffusive,L,1,0.4175495270342976,1.5182365957924033,0.7022820544438534
+L,ca_retention,diffusive,dbar,1,-0.25864796815577906,0.7720947771561619,0.269472046717091
+L,ca_retention,diffusive,beta,1,-0.009800088090497705,0.9902477762868114,0.00038686152344088776
+L,ca_retention,diffusive,cv,1,0.03449040939545184,1.0350921011694971,0.0047917293239431195
+L,ca_retention,diffusive,tort,1,0.0,1.0,0.0
+L,ca_retention,diffusive,L x dbar,2,0.07451581364122786,1.0773623804097032,0.022366213930032776
+L,ca_retention,diffusive,L x beta,2,0.003046969576917885,1.0030516163070025,3.7396573785447804e-05
+L,ca_retention,diffusive,L x cv,2,-0.009930664701572861,0.9901184815296785,0.0003972393074368478
+L,ca_retention,diffusive,L x tort,2,0.0,1.0,0.0
+L,ca_retention,diffusive,dbar x beta,2,-0.0016137791889209163,0.9983875222525406,1.0490200763712857e-05
+L,ca_retention,diffusive,dbar x cv,2,0.005493788117058654,1.0055089066443117,0.0001215736316309604
+L,ca_retention,diffusive,dbar x tort,2,0.0,1.0,0.0
+L,ca_retention,diffusive,beta x cv,2,-0.005371312241038206,0.9946430874632518,0.00011621344544235357
+L,ca_retention,diffusive,beta x tort,2,0.0,1.0,0.0
+L,ca_retention,diffusive,cv x tort,2,0.0,1.0,0.0
+L,ca_retention,diffusive,L x dbar x beta,3,-3.3106533539606353e-07,0.9999996689347194,4.414921625985826e-13
+L,ca_retention,diffusive,L x dbar x cv,3,0.00013003104008837973,1.0001300394944905,6.810667079650779e-08
+L,ca_retention,diffusive,L x dbar x tort,3,0.0,1.0,0.0
+L,ca_retention,diffusive,L x beta x cv,3,0.0018879342900324503,1.0018897175600299,1.4357186033166126e-05
+L,ca_retention,diffusive,L x beta x tort,3,0.0,1.0,0.0
+L,ca_retention,diffusive,L x cv x tort,3,0.0,1.0,0.0
+L,ca_retention,diffusive,dbar x beta x cv,3,-0.0009652284267972072,0.9990352372563185,3.7528031657793358e-06
+L,ca_retention,diffusive,dbar x beta x tort,3,0.0,1.0,0.0
+L,ca_retention,diffusive,dbar x cv x tort,3,0.0,1.0,0.0
+L,ca_retention,diffusive,beta x cv x tort,3,0.0,1.0,0.0
+L,ca_retention,diffusive,L x dbar x beta x cv,4,2.639470443721592e-05,1.0000263950527806,2.8062682661633833e-09
+L,ca_retention,diffusive,L x dbar x beta x tort,4,0.0,1.0,0.0
+L,ca_retention,diffusive,L x dbar x cv x tort,4,0.0,1.0,0.0
+L,ca_retention,diffusive,L x beta x cv x tort,4,0.0,1.0,0.0
+L,ca_retention,diffusive,dbar x beta x cv x tort,4,0.0,1.0,0.0
+L,ca_retention,diffusive,L x dbar x beta x cv x tort,5,0.0,1.0,0.0
+L,ca_retention,diffusive,(reconstruction max abs error),0,2.220446049250313e-16,nan,nan
+L,ca_escape,diffusive,L,1,-0.6281327745419576,0.5335871990035148,0.7117592413514532
+L,ca_escape,diffusive,dbar,1,0.3867289628629659,1.4721574278605651,0.2698010295045115
+L,ca_escape,diffusive,beta,1,0.014714390531109123,1.0148231801113201,0.0003905842820805785
+L,ca_escape,diffusive,cv,1,-0.05144274451957043,0.94985803298334,0.004773956602896339
+L,ca_escape,diffusive,tort,1,0.0,1.0,0.0
+L,ca_escape,diffusive,L x dbar,2,0.08436014422358817,1.0880206676156412,0.012838220565495167
+L,ca_escape,diffusive,L x beta,2,0.0026517868803327405,1.0026553059771062,1.2685495655073293e-05
+L,ca_escape,diffusive,L x cv,2,-0.010604464243661071,0.9894515648595161,0.00020286525435102285
+L,ca_escape,diffusive,L x tort,2,0.0,1.0,0.0
+L,ca_escape,diffusive,dbar x beta,2,-0.0018649617246461747,0.9981367762358931,6.2743689345011875e-06
+L,ca_escape,diffusive,dbar x cv,2,0.006878377077314757,1.0069020874446977,8.534973294760059e-05
+L,ca_escape,diffusive,dbar x tort,2,0.0,1.0,0.0
+L,ca_escape,diffusive,beta x cv,2,0.008272331640746033,1.008306641919546,0.00012344857465520237
+L,ca_escape,diffusive,beta x tort,2,0.0,1.0,0.0
+L,ca_escape,diffusive,cv x tort,2,0.0,1.0,0.0
+L,ca_escape,diffusive,L x dbar x beta,3,0.00042297448937195226,1.0004230639556948,3.2274428093961445e-07
+L,ca_escape,diffusive,L x dbar x cv,3,-0.0010407668765418654,0.9989597745334603,1.9540565568893478e-06
+L,ca_escape,diffusive,L x dbar x tort,3,0.0,1.0,0.0
+L,ca_escape,diffusive,L x beta x cv,3,0.0011356448901333471,1.0011362899789658,2.3265656293272614e-06
+L,ca_escape,diffusive,L x beta x tort,3,0.0,1.0,0.0
+L,ca_escape,diffusive,L x cv x tort,3,0.0,1.0,0.0
+L,ca_escape,diffusive,dbar x beta x cv,3,-0.0009003847853158997,0.9991000204394364,1.46246843409394e-06
+L,ca_escape,diffusive,dbar x beta x tort,3,0.0,1.0,0.0
+L,ca_escape,diffusive,dbar x cv x tort,3,0.0,1.0,0.0
+L,ca_escape,diffusive,beta x cv x tort,3,0.0,1.0,0.0
+L,ca_escape,diffusive,L x dbar x beta x cv,4,0.0003928661067563177,1.0003929432887524,2.784321185171311e-07
+L,ca_escape,diffusive,L x dbar x beta x tort,4,0.0,1.0,0.0
+L,ca_escape,diffusive,L x dbar x cv x tort,4,0.0,1.0,0.0
+L,ca_escape,diffusive,L x beta x cv x tort,4,0.0,1.0,0.0
+L,ca_escape,diffusive,dbar x beta x cv x tort,4,0.0,1.0,0.0
+L,ca_escape,diffusive,L x dbar x beta x cv x tort,5,0.0,1.0,0.0
+L,ca_escape,diffusive,(reconstruction max abs error),0,4.440892098500626e-16,nan,nan
+L,ca_dwell,diffusive,L,1,0.2576139788192758,1.2938392728490433,0.3395758976362157
+L,ca_dwell,diffusive,dbar,1,-0.3537769280710211,0.7020315534225927,0.6404084001202318
+L,ca_dwell,diffusive,beta,1,-0.009675889386327796,0.990370771415193,0.00047904884411718445
+L,ca_dwell,diffusive,cv,1,0.03381165254305696,1.0343897636981187,0.005849662388065139
+L,ca_dwell,diffusive,tort,1,0.0,1.0,0.0
+L,ca_dwell,diffusive,L x dbar,2,0.04965353817489282,1.0509069341610866,0.01261532396838779
+L,ca_dwell,diffusive,L x beta,2,0.003378246955931974,1.003383959663347,5.839569007885525e-05
+L,ca_dwell,diffusive,L x cv,2,-0.011299042208182508,0.9887645522251423,0.0006532527832116259
+L,ca_dwell,diffusive,L x tort,2,0.0,1.0,0.0
+L,ca_dwell,diffusive,dbar x beta,2,-0.0017365826408046736,0.9982649243463674,1.543081688624363e-05
+L,ca_dwell,diffusive,dbar x cv,2,0.005956099241817947,1.0059738720689606,0.00018151890276215006
+L,ca_dwell,diffusive,dbar x tort,2,0.0,1.0,0.0
+L,ca_dwell,diffusive,beta x cv,2,-0.0050690300654041565,0.9949437957868029,0.00013147638092943855
+L,ca_dwell,diffusive,beta x tort,2,0.0,1.0,0.0
+L,ca_dwell,diffusive,cv x tort,2,0.0,1.0,0.0
+L,ca_dwell,diffusive,L x dbar x beta,3,9.966262134120107e-06,1.0000099663117974,5.082327165299759e-10
+L,ca_dwell,diffusive,L x dbar x cv,3,0.000128951916583131,1.0001289602312389,8.50851187782141e-08
+L,ca_dwell,diffusive,L x dbar x tort,3,0.0,1.0,0.0
+L,ca_dwell,diffusive,L x beta x cv,3,0.0022539626020874892,1.0022565046853547,2.5995095581322046e-05
+L,ca_dwell,diffusive,L x beta x tort,3,0.0,1.0,0.0
+L,ca_dwell,diffusive,L x cv x tort,3,0.0,1.0,0.0
+L,ca_dwell,diffusive,dbar x beta x cv,3,-0.0010374945725598606,0.9989630434388568,5.507692354807681e-06
+L,ca_dwell,diffusive,dbar x beta x tort,3,0.0,1.0,0.0
+L,ca_dwell,diffusive,dbar x cv x tort,3,0.0,1.0,0.0
+L,ca_dwell,diffusive,beta x cv x tort,3,0.0,1.0,0.0
+L,ca_dwell,diffusive,L x dbar x beta x cv,4,2.826488537310823e-05,1.0000282652848287,4.087826586056578e-09
+L,ca_dwell,diffusive,L x dbar x beta x tort,4,0.0,1.0,0.0
+L,ca_dwell,diffusive,L x dbar x cv x tort,4,0.0,1.0,0.0
+L,ca_dwell,diffusive,L x beta x cv x tort,4,0.0,1.0,0.0
+L,ca_dwell,diffusive,dbar x beta x cv x tort,4,0.0,1.0,0.0
+L,ca_dwell,diffusive,L x dbar x beta x cv x tort,5,0.0,1.0,0.0
+L,ca_dwell,diffusive,(reconstruction max abs error),0,1.3322676295501878e-15,nan,nan
+L,epsp_drop,transient,L,1,0.7209994986823368,2.0564876404597916,0.5275406094673121
+L,epsp_drop,transient,dbar,1,-0.6755445924939629,0.5088792133319853,0.4631205103534134
+L,epsp_drop,transient,beta,1,-0.024609494277544774,0.9756908505046336,0.0006145982926048229
+L,epsp_drop,transient,cv,1,0.08420392487253625,1.0878507110086162,0.0071953287511475365
+L,epsp_drop,transient,tort,1,0.0,1.0,0.0
+L,epsp_drop,transient,L x dbar,2,0.03524648540258771,1.035875005402625,0.0012607169940289614
+L,epsp_drop,transient,L x beta,2,0.0014092389144529927,1.0014102323582237,2.015372023769949e-06
+L,epsp_drop,transient,L x cv,2,-0.004911896949606198,0.9951001466891093,2.4484118057747502e-05
+L,epsp_drop,transient,L x tort,2,0.0,1.0,0.0
+L,epsp_drop,transient,dbar x beta,2,-0.0013837742776197648,0.998617182696543,1.94319541961357e-06
+L,epsp_drop,transient,dbar x cv,2,0.004500502767188358,1.0045106452394672,2.055455303626577e-05
+L,epsp_drop,transient,dbar x tort,2,0.0,1.0,0.0
+L,epsp_drop,transient,beta x cv,2,-0.014487513536190044,0.9856169255256191,0.0002129970952286086
+L,epsp_drop,transient,beta x tort,2,0.0,1.0,0.0
+L,epsp_drop,transient,cv x tort,2,0.0,1.0,0.0
+L,epsp_drop,transient,L x dbar x beta,3,-0.0005881295955259824,0.9994120433187842,3.510201437934992e-07
+L,epsp_drop,transient,L x dbar x cv,3,0.002019292315352611,1.0020213324590643,4.137941592780994e-06
+L,epsp_drop,transient,L x dbar x tort,3,0.0,1.0,0.0
+L,epsp_drop,transient,L x beta x cv,3,0.0009352597384570949,1.0009356972302252,8.876677653906938e-07
+L,epsp_drop,transient,L x beta x tort,3,0.0,1.0,0.0
+L,epsp_drop,transient,L x cv x tort,3,0.0,1.0,0.0
+L,epsp_drop,transient,dbar x beta x cv,3,-0.0008612461773041258,0.9991391245887369,7.527323583015418e-07
+L,epsp_drop,transient,dbar x beta x tort,3,0.0,1.0,0.0
+L,epsp_drop,transient,dbar x cv x tort,3,0.0,1.0,0.0
+L,epsp_drop,transient,beta x cv x tort,3,0.0,1.0,0.0
+L,epsp_drop,transient,L x dbar x beta x cv,4,-0.0003328731482916403,0.999667182247828,1.1244586725637238e-07
+L,epsp_drop,transient,L x dbar x beta x tort,4,0.0,1.0,0.0
+L,epsp_drop,transient,L x dbar x cv x tort,4,0.0,1.0,0.0
+L,epsp_drop,transient,L x beta x cv x tort,4,0.0,1.0,0.0
+L,epsp_drop,transient,dbar x beta x cv x tort,4,0.0,1.0,0.0
+L,epsp_drop,transient,L x dbar x beta x cv x tort,5,0.0,1.0,0.0
+L,epsp_drop,transient,(reconstruction max abs error),0,8.881784197001252e-16,nan,nan
+L,Vh_epsp,transient,L,1,0.14918083126284565,1.1608828941495908,0.49157166398319424
+L,Vh_epsp,transient,dbar,1,-0.1409268588931244,0.8685528362903363,0.43868050946929527
+L,Vh_epsp,transient,beta,1,-0.005493861053764704,0.9945212026023716,0.0006666780213763914
+L,Vh_epsp,transient,cv,1,0.018280544461491743,1.0184486564448207,0.00738140522548373
+L,Vh_epsp,transient,tort,1,0.0,1.0,0.0
+L,Vh_epsp,transient,L x dbar,2,-0.05183002257289393,0.9494902450360896,0.059336727534582745
+L,Vh_epsp,transient,L x beta,2,-0.0019747597585973997,0.9980271887966008,8.613691874284888e-05
+L,Vh_epsp,transient,L x cv,2,0.006544870285664195,1.0065663347510216,0.0009461562928290005
+L,Vh_epsp,transient,L x tort,2,0.0,1.0,0.0
+L,Vh_epsp,transient,dbar x beta,2,0.0018454204978016753,1.0018471243341456,7.522314300940733e-05
+L,Vh_epsp,transient,dbar x cv,2,-0.0061787518385395535,0.9938402973949133,0.0008432615539729916
+L,Vh_epsp,transient,dbar x tort,2,0.0,1.0,0.0
+L,Vh_epsp,transient,beta x cv,2,-0.003404099560211371,0.996601687817897,0.0002559559925877516
+L,Vh_epsp,transient,beta x tort,2,0.0,1.0,0.0
+L,Vh_epsp,transient,cv x tort,2,0.0,1.0,0.0
+L,Vh_epsp,transient,L x dbar x beta,3,0.0005884131453387509,1.000588586294313,7.647606398566431e-06
+L,Vh_epsp,transient,L x dbar x cv,3,-0.0019624256101441473,0.9980394986880237,8.506427419703313e-05
+L,Vh_epsp,transient,L x dbar x tort,3,0.0,1.0,0.0
+L,Vh_epsp,transient,L x beta x cv,3,-0.0012064565621826562,0.99879427091395,3.215023672222586e-05
+L,Vh_epsp,transient,L x beta x tort,3,0.0,1.0,0.0
+L,Vh_epsp,transient,L x cv x tort,3,0.0,1.0,0.0
+L,Vh_epsp,transient,dbar x beta x cv,3,0.0011378231208344358,1.0011384706871436,2.859633025194597e-05
+L,Vh_epsp,transient,dbar x beta x tort,3,0.0,1.0,0.0
+L,Vh_epsp,transient,dbar x cv x tort,3,0.0,1.0,0.0
+L,Vh_epsp,transient,beta x cv x tort,3,0.0,1.0,0.0
+L,Vh_epsp,transient,L x dbar x beta x cv,4,0.0003575255986713044,1.0003575895185657,2.823417356139534e-06
+L,Vh_epsp,transient,L x dbar x beta x tort,4,0.0,1.0,0.0
+L,Vh_epsp,transient,L x dbar x cv x tort,4,0.0,1.0,0.0
+L,Vh_epsp,transient,L x beta x cv x tort,4,0.0,1.0,0.0
+L,Vh_epsp,transient,dbar x beta x cv x tort,4,0.0,1.0,0.0
+L,Vh_epsp,transient,L x dbar x beta x cv x tort,5,0.0,1.0,0.0
+L,Vh_epsp,transient,(reconstruction max abs error),0,2.6645352591003757e-15,nan,nan
+L,ca_frac_escaped,transient,L,1,-0.6281221800851537,0.5335928520999915,0.711741200721169
+L,ca_frac_escaped,transient,dbar,1,0.38673343407511296,1.4721640102034546,0.2698095309893457
+L,ca_frac_escaped,transient,beta,1,0.01466931804305649,1.014777440536465,0.00038819836061905076
+L,ca_frac_escaped,transient,cv,1,-0.051488966746409404,0.9498141294445421,0.004782579537447195
+L,ca_frac_escaped,transient,tort,1,0.0,1.0,0.0
+L,ca_frac_escaped,transient,L x dbar,2,0.08436443042686598,1.0880253311033874,0.012839632857799233
+L,ca_frac_escaped,transient,L x beta,2,0.0026419788861772875,1.0026454719879512,1.259193673535076e-05
+L,ca_frac_escaped,transient,L x cv,2,-0.010614923539659732,0.9894412159468442,0.00020326733273666494
+L,ca_frac_escaped,transient,L x tort,2,0.0,1.0,0.0
+L,ca_frac_escaped,transient,dbar x beta,2,-0.0018574702372011753,0.9981442537930297,6.224114526067152e-06
+L,ca_frac_escaped,transient,dbar x cv,2,0.006886333884309315,1.006910099202144,8.554802728325419e-05
+L,ca_frac_escaped,transient,dbar x tort,2,0.0,1.0,0.0
+L,ca_frac_escaped,transient,beta x cv,2,0.008318005953949326,1.008352696684666,0.00012481658662669498
+L,ca_frac_escaped,transient,beta x tort,2,0.0,1.0,0.0
+L,ca_frac_escaped,transient,cv x tort,2,0.0,1.0,0.0
+L,ca_frac_escaped,transient,L x dbar x beta,3,0.0004229007335462831,1.0004229901686685,3.226344400168519e-07
+L,ca_frac_escaped,transient,L x dbar x cv,3,-0.0010406011494570322,0.9989599400881654,1.9534506786498734e-06
+L,ca_frac_escaped,transient,L x dbar x tort,3,0.0,1.0,0.0
+L,ca_frac_escaped,transient,L x beta x cv,3,0.001146140427282255,1.0011467974972292,2.3697880811337783e-06
+L,ca_frac_escaped,transient,L x beta x tort,3,0.0,1.0,0.0
+L,ca_frac_escaped,transient,L x cv x tort,3,0.0,1.0,0.0
+L,ca_frac_escaped,transient,dbar x beta x cv,3,-0.0009072170057365381,0.999093194391193,1.4847598422357966e-06
+L,ca_frac_escaped,transient,dbar x beta x tort,3,0.0,1.0,0.0
+L,ca_frac_escaped,transient,dbar x cv x tort,3,0.0,1.0,0.0
+L,ca_frac_escaped,transient,beta x cv x tort,3,0.0,1.0,0.0
+L,ca_frac_escaped,transient,L x dbar x beta x cv,4,0.00039319629049472393,1.0003932736022887,2.789026699498318e-07
+L,ca_frac_escaped,transient,L x dbar x beta x tort,4,0.0,1.0,0.0
+L,ca_frac_escaped,transient,L x dbar x cv x tort,4,0.0,1.0,0.0
+L,ca_frac_escaped,transient,L x beta x cv x tort,4,0.0,1.0,0.0
+L,ca_frac_escaped,transient,dbar x beta x cv x tort,4,0.0,1.0,0.0
+L,ca_frac_escaped,transient,L x dbar x beta x cv x tort,5,0.0,1.0,0.0
+L,ca_frac_escaped,transient,(reconstruction max abs error),0,4.440892098500626e-16,nan,nan
+L,ca_frac_retained_t,transient,L,1,0.4175780522025399,1.5182799043644193,0.7022649806359844
+L,ca_frac_retained_t,transient,dbar,1,-0.2586727788748022,0.7720756211672246,0.26948037388106394
+L,ca_frac_retained_t,transient,beta,1,-0.009769633332157412,0.9902779345027635,0.0003843989676316306
+L,ca_frac_retained_t,transient,cv,1,0.03452381169303992,1.0351266762013311,0.004800242327922524
+L,ca_frac_retained_t,transient,tort,1,0.0,1.0,0.0
+L,ca_frac_retained_t,transient,L x dbar,2,0.07452274425495585,1.0773698472180817,0.022366774653150033
+L,ca_frac_retained_t,transient,L x beta,2,0.0030385533379669316,1.003043174420444,3.718428306119131e-05
+L,ca_frac_retained_t,transient,L x cv,2,-0.009940083987625345,0.990109155364398,0.0003979291844204405
+L,ca_frac_retained_t,transient,L x tort,2,0.0,1.0,0.0
+L,ca_frac_retained_t,transient,dbar x beta,2,-0.0016099370333650664,0.9983913582200752,1.0438629059773351e-05
+L,ca_frac_retained_t,transient,dbar x cv,2,0.005498619130690954,1.0055137642832808,0.00012176794067918417
+L,ca_frac_retained_t,transient,dbar x tort,2,0.0,1.0,0.0
+L,ca_frac_retained_t,transient,beta x cv,2,-0.005402901195782184,0.9946116682240286,0.00011756545663641777
+L,ca_frac_retained_t,transient,beta x tort,2,0.0,1.0,0.0
+L,ca_frac_retained_t,transient,cv x tort,2,0.0,1.0,0.0
+L,ca_frac_retained_t,transient,L x dbar x beta,3,-9.159401274938528e-08,0.9999999084059914,3.3787795411629633e-14
+L,ca_frac_retained_t,transient,L x dbar x cv,3,0.0001299469939442799,1.0001299554374206,6.800771118523926e-08
+L,ca_frac_retained_t,transient,L x dbar x tort,3,0.0,1.0,0.0
+L,ca_frac_retained_t,transient,L x beta x cv,3,0.0018964429706300884,1.001898242355898,1.4484558375627953e-05
+L,ca_frac_retained_t,transient,L x beta x tort,3,0.0,1.0,0.0
+L,ca_frac_retained_t,transient,L x cv x tort,3,0.0,1.0,0.0
+L,ca_frac_retained_t,transient,dbar x beta x cv,3,-0.0009699123070359833,0.9990305579058716,3.788703542288696e-06
+L,ca_frac_retained_t,transient,dbar x beta x tort,3,0.0,1.0,0.0
+L,ca_frac_retained_t,transient,dbar x cv x tort,3,0.0,1.0,0.0
+L,ca_frac_retained_t,transient,beta x cv x tort,3,0.0,1.0,0.0
+L,ca_frac_retained_t,transient,L x dbar x beta x cv,4,2.6229141820460766e-05,1.0000262294858073,2.7707277003889723e-09
+L,ca_frac_retained_t,transient,L x dbar x beta x tort,4,0.0,1.0,0.0
+L,ca_frac_retained_t,transient,L x dbar x cv x tort,4,0.0,1.0,0.0
+L,ca_frac_retained_t,transient,L x beta x cv x tort,4,0.0,1.0,0.0
+L,ca_frac_retained_t,transient,dbar x beta x cv x tort,4,0.0,1.0,0.0
+L,ca_frac_retained_t,transient,L x dbar x beta x cv x tort,5,0.0,1.0,0.0
+L,ca_frac_retained_t,transient,(reconstruction max abs error),0,2.220446049250313e-16,nan,nan
+L,t_e,transient,L,1,0.7679549074366725,2.155353845310525,0.49700192336410803
+L,t_e,transient,dbar,1,-0.7663455221010562,0.4647082349241463,0.49492099525888605
+L,t_e,transient,beta,1,-0.027130915754561613,0.973233821543765,0.0006203196449482155
+L,t_e,transient,cv,1,0.09116095221054543,1.0954453054135729,0.007003325875974419
+L,t_e,transient,tort,1,0.0,1.0,0.0
+L,t_e,transient,L x dbar,2,-0.016635228825531145,0.9835023725269502,0.00023320839915993803
+L,t_e,transient,L x beta,2,0.0001287379666436439,1.0001287462537314,1.3966896670333765e-08
+L,t_e,transient,L x cv,2,-0.0011329955958089832,0.9988676460013692,1.0817902746127422e-06
+L,t_e,transient,L x tort,2,0.0,1.0,0.0
+L,t_e,transient,dbar x beta,2,0.00023793693330315113,1.0002379652425404,4.77101024373916e-08
+L,t_e,transient,dbar x cv,2,-0.0014848848810586346,0.9985162170150326,1.8581133349241857e-06
+L,t_e,transient,dbar x tort,2,0.0,1.0,0.0
+L,t_e,transient,beta x cv,2,-0.016032150045716786,0.9840956808255583,0.0002166058426797201
+L,t_e,transient,beta x tort,2,0.0,1.0,0.0
+L,t_e,transient,cv x tort,2,0.0,1.0,0.0
+L,t_e,transient,L x dbar x beta,3,0.00011719388439568323,1.0001172007518673,1.1574347784276625e-08
+L,t_e,transient,L x dbar x cv,3,-0.000823837712027764,0.9991765015490883,5.719656744739883e-07
+L,t_e,transient,L x dbar x tort,3,0.0,1.0,0.0
+L,t_e,transient,L x beta x cv,3,0.00010467156482468765,1.0001046770430841,9.233026098178453e-09
+L,t_e,transient,L x beta x tort,3,0.0,1.0,0.0
+L,t_e,transient,L x cv x tort,3,0.0,1.0,0.0
+L,t_e,transient,dbar x beta x cv,3,0.00015804467839292125,1.000158057168111,2.1049722920592237e-08
+L,t_e,transient,dbar x beta x tort,3,0.0,1.0,0.0
+L,t_e,transient,dbar x cv x tort,3,0.0,1.0,0.0
+L,t_e,transient,beta x cv x tort,3,0.0,1.0,0.0
+L,t_e,transient,L x dbar x beta x cv,4,8.584849236059622e-05,1.0000858521774478,6.210863358875922e-09
+L,t_e,transient,L x dbar x beta x tort,4,0.0,1.0,0.0
+L,t_e,transient,L x dbar x cv x tort,4,0.0,1.0,0.0
+L,t_e,transient,L x beta x cv x tort,4,0.0,1.0,0.0
+L,t_e,transient,dbar x beta x cv x tort,4,0.0,1.0,0.0
+L,t_e,transient,L x dbar x beta x cv x tort,5,0.0,1.0,0.0
+L,t_e,transient,(reconstruction max abs error),0,1.7763568394002505e-15,nan,nan
+c,R_neck,electrical,c,1,0.7593460014067468,2.1368782480424637,0.4986669137745012
+c,R_neck,electrical,dbar,1,-0.7531566201918656,0.47087782185782734,0.49057083916336275
+c,R_neck,electrical,beta,1,-0.027874205953395403,0.9725106951627065,0.0006719487377324026
+c,R_neck,electrical,cv,1,0.09441675664185034,1.0990176734032868,0.007709554602471326
+c,R_neck,electrical,tort,1,0.04985202254782717,1.0511155434670847,0.0021492983181459666
+c,R_neck,electrical,c x dbar,2,4.440892098500626e-16,1.0000000000000004,1.705577961050066e-31
+c,R_neck,electrical,c x beta,2,2.220446049250313e-16,1.0000000000000002,4.263944902625165e-32
+c,R_neck,electrical,c x cv,2,2.220446049250313e-16,1.0000000000000002,4.263944902625165e-32
+c,R_neck,electrical,c x tort,2,-2.220446049250313e-16,0.9999999999999998,4.263944902625165e-32
+c,R_neck,electrical,dbar x beta,2,0.0,1.0,0.0
+c,R_neck,electrical,dbar x cv,2,-4.440892098500626e-16,0.9999999999999996,1.705577961050066e-31
+c,R_neck,electrical,dbar x tort,2,4.440892098500626e-16,1.0000000000000004,1.705577961050066e-31
+c,R_neck,electrical,beta x cv,2,-0.016359073877664443,0.9837740090785247,0.00023144540378644484
+c,R_neck,electrical,beta x tort,2,-8.881784197001252e-16,0.9999999999999991,6.822311844200264e-31
+c,R_neck,electrical,cv x tort,2,8.881784197001252e-16,1.0000000000000009,6.822311844200264e-31
+c,R_neck,electrical,c x dbar x beta,3,-4.440892098500626e-16,0.9999999999999996,1.705577961050066e-31
+c,R_neck,electrical,c x dbar x cv,3,0.0,1.0,0.0
+c,R_neck,electrical,c x dbar x tort,3,0.0,1.0,0.0
+c,R_neck,electrical,c x beta x cv,3,2.220446049250313e-16,1.0000000000000002,4.263944902625165e-32
+c,R_neck,electrical,c x beta x tort,3,6.661338147750939e-16,1.0000000000000007,3.837550412362648e-31
+c,R_neck,electrical,c x cv x tort,3,-2.220446049250313e-16,0.9999999999999998,4.263944902625165e-32
+c,R_neck,electrical,dbar x beta x cv,3,-4.440892098500626e-16,0.9999999999999996,1.705577961050066e-31
+c,R_neck,electrical,dbar x beta x tort,3,-4.440892098500626e-16,0.9999999999999996,1.705577961050066e-31
+c,R_neck,electrical,dbar x cv x tort,3,0.0,1.0,0.0
+c,R_neck,electrical,beta x cv x tort,3,8.881784197001252e-16,1.0000000000000009,6.822311844200264e-31
+c,R_neck,electrical,c x dbar x beta x cv,4,0.0,1.0,0.0
+c,R_neck,electrical,c x dbar x beta x tort,4,-8.881784197001252e-16,0.9999999999999991,6.822311844200264e-31
+c,R_neck,electrical,c x dbar x cv x tort,4,4.440892098500626e-16,1.0000000000000004,1.705577961050066e-31
+c,R_neck,electrical,c x beta x cv x tort,4,-2.220446049250313e-16,0.9999999999999998,4.263944902625165e-32
+c,R_neck,electrical,dbar x beta x cv x tort,4,0.0,1.0,0.0
+c,R_neck,electrical,c x dbar x beta x cv x tort,5,4.440892098500626e-16,1.0000000000000004,1.705577961050066e-31
+c,R_neck,electrical,(reconstruction max abs error),0,7.105427357601002e-15,nan,nan
+c,v_drop,electrical,c,1,0.7181561825793451,2.0506487009451573,0.4986775537321904
+c,v_drop,electrical,dbar,1,-0.712180791281161,0.4905731923255013,0.49041362185316467
+c,v_drop,electrical,beta,1,-0.026259947246505266,0.9740818468013434,0.0006667602667666693
+c,v_drop,electrical,cv,1,0.08907706841034146,1.0931649015611697,0.007672092748004697
+c,v_drop,electrical,tort,1,0.04704223772352323,1.048166280302245,0.0021397249836212053
+c,v_drop,electrical,c x dbar,2,0.014108186134460299,1.0142081762655668,0.00019245286235521905
+c,v_drop,electrical,c x beta,2,0.0005516276921756491,1.000551779866711,2.9422131559262867e-07
+c,v_drop,electrical,c x cv,2,-0.0018273307913115044,0.9981743377611118,3.2286157254783094e-06
+c,v_drop,electrical,c x tort,2,-0.0009615423334908557,0.9990389198002064,8.93961534111725e-07
+c,v_drop,electrical,dbar x beta,2,-0.0005473267235582835,0.9994528230323898,2.8965119178920546e-07
+c,v_drop,electrical,dbar x cv,2,0.0018131141294562836,1.00181475881473,3.1785737885125245e-06
+c,v_drop,electrical,dbar x tort,2,0.0009565077526489385,1.000956965352077,8.846245788975746e-07
+c,v_drop,electrical,beta x cv,2,-0.015366385643770908,0.9847510748427554,0.00022831028157534666
+c,v_drop,electrical,beta x tort,2,3.733322159737984e-05,1.0000373339184907,1.3476370717256219e-09
+c,v_drop,electrical,cv x tort,2,-0.0001237137860040649,0.9998762938662308,1.4798517439806885e-08
+c,v_drop,electrical,c x dbar x beta,3,-0.00017791285478174768,0.9998221029707717,3.060530204172961e-08
+c,v_drop,electrical,c x dbar x cv,3,0.0005910171751761784,1.000591191860239,3.377397804393437e-07
+c,v_drop,electrical,c x dbar x tort,3,0.00031185869738176164,1.0003119073303608,9.403677664460444e-08
+c,v_drop,electrical,c x beta x cv,3,0.00033833298801658196,1.0003383902290772,1.1068039530973227e-07
+c,v_drop,electrical,c x beta x tort,3,1.1982285134076731e-05,1.000011982356922,1.3882296408703584e-10
+c,v_drop,electrical,c x cv x tort,3,-3.982921142872686e-05,0.9999601715817438,1.5338589650388882e-09
+c,v_drop,electrical,dbar x beta x cv,3,-0.0003356855297331762,0.9996643708063504,1.0895502243125669e-07
+c,v_drop,electrical,dbar x beta x tort,3,-1.1883982385441083e-05,0.9999881160882288,1.3655449858683246e-10
+c,v_drop,electrical,dbar x cv x tort,3,3.950391684598431e-05,1.000039504697136,1.5089065018412567e-09
+c,v_drop,electrical,beta x cv x tort,3,2.288315569975996e-05,1.000022883417521,5.06306897935915e-10
+c,v_drop,electrical,c x dbar x beta x cv,4,-0.0001085600513349716,0.9998914458410941,1.1395203702530631e-08
+c,v_drop,electrical,c x dbar x beta x tort,4,-3.3800583045251464e-06,0.9999966199474078,1.1046644974214401e-11
+c,v_drop,electrical,c x dbar x cv x tort,4,1.131404112914014e-05,1.0000113141051332,1.2377060659451412e-10
+c,v_drop,electrical,c x beta x cv x tort,4,7.302990374630225e-06,1.0000073030170415,5.156837775779851e-11
+c,v_drop,electrical,dbar x beta x cv x tort,4,-7.242603119517188e-06,0.9999927574231081,5.071908240333241e-11
+c,v_drop,electrical,c x dbar x beta x cv x tort,5,-2.0334040403136022e-06,0.9999979665980271,3.9978765308377265e-12
+c,v_drop,electrical,(reconstruction max abs error),0,1.3322676295501878e-15,nan,nan
+c,Rin_head,electrical,c,1,0.041104050844094964,1.041960516776526,0.46684513467196304
+c,Rin_head,electrical,dbar,1,-0.04099473741289539,0.959834181145492,0.4643653506212584
+c,Rin_head,electrical,beta,1,-0.0016135138777180202,0.9983877871359702,0.0007193644950912799
+c,Rin_head,electrical,cv,1,0.005337279790216698,1.0053515484419637,0.007871246780587753
+c,Rin_head,electrical,tort,1,0.0028038361670912337,1.0028077705920189,0.002172245247630814
+c,Rin_head,electrical,c x dbar,2,-0.01411457452982412,0.9859845690725305,0.055047699161618516
+c,Rin_head,electrical,c x beta,2,-0.0005513004447812442,0.9994488514933865,8.398085165673674e-05
+c,Rin_head,electrical,c x cv,2,0.0018262828206943027,1.0018279514908315,0.000921594037965405
+c,Rin_head,electrical,c x tort,2,0.0009592632949013691,1.000959723535088,0.00025426070265707475
+c,Rin_head,electrical,dbar x beta,2,0.0005470945316841114,1.0005472442151933,8.270434694606842e-05
+c,Rin_head,electrical,dbar x cv,2,-0.0018123568819279345,0.9981892844450992,0.0009075927778504101
+c,Rin_head,electrical,dbar x tort,2,-0.0009569374217208715,0.9990435202968794,0.00025302921342737684
+c,Rin_head,electrical,beta x cv,2,-0.000992211286915179,0.9990082807919416,0.00027202693918735124
+c,Rin_head,electrical,beta x tort,2,-3.730953311276153e-05,0.9999626911628792,3.8463005547413057e-07
+c,Rin_head,electrical,cv x tort,2,0.00012363810366977646,1.0001236457471752,4.22384778873793e-06
+c,Rin_head,electrical,c x dbar x beta,3,0.00017781804884076102,1.0001778338594072,8.736857852324445e-06
+c,Rin_head,electrical,c x dbar x cv,3,-0.0005907101514714963,0.9994094642834215,9.641674317725683e-05
+c,Rin_head,electrical,c x dbar x tort,3,-0.0003119912876308195,0.99968805737659,2.6896051136857706e-05
+c,Rin_head,electrical,c x beta x cv,3,-0.00033812026342205925,0.9996619368927921,3.1589735248190055e-05
+c,Rin_head,electrical,c x beta x tort,3,-1.1970846619302478e-05,0.999988029225031,3.9596182876452596e-08
+c,Rin_head,electrical,c x cv x tort,3,3.979306053114584e-05,1.0000397938522856,4.375405152332696e-07
+c,Rin_head,electrical,dbar x beta x cv,3,0.0003355394527522204,1.0003355957524112,3.1109338219755435e-05
+c,Rin_head,electrical,dbar x beta x tort,3,1.1877245038371953e-05,1.000011877315573,3.8979388500555e-08
+c,Rin_head,electrical,dbar x cv x tort,3,-3.948212475823887e-05,0.9999605186546506,4.3072950481273245e-07
+c,Rin_head,electrical,beta x cv x tort,3,-2.286770848591857e-05,0.9999771325529782,1.4449369044780158e-07
+c,Rin_head,electrical,c x dbar x beta x cv,4,0.00010849968331627657,1.0001085055696197,3.2528237331639085e-06
+c,Rin_head,electrical,c x dbar x beta x tort,4,3.3770829366286392e-06,1.000003377088639,3.1512803524100346e-09
+c,Rin_head,electrical,c x dbar x cv x tort,4,-1.130452952557981e-05,0.9999886955343704,3.531088266980518e-08
+c,Rin_head,electrical,c x beta x cv x tort,4,-7.295396748485672e-06,0.9999927046298629,1.4706232217569798e-08
+c,Rin_head,electrical,dbar x beta x cv x tort,4,7.2382983187235794e-06,1.0000072383245153,1.4476932353186168e-08
+c,Rin_head,electrical,c x dbar x beta x cv x tort,5,2.0314778492735996e-06,1.0000020314799127,1.140322704098631e-09
+c,Rin_head,electrical,(reconstruction max abs error),0,1.4210854715202004e-14,nan,nan
+c,ca_retention,diffusive,c,1,0.3971366576747032,1.48755920254322,0.6766891281250468
+c,ca_retention,diffusive,dbar,1,-0.2611697526395712,0.7701501734933267,0.29265436198329126
+c,ca_retention,diffusive,beta,1,-0.009911188419756467,0.9901377655440462,0.00042146421987649557
+c,ca_retention,diffusive,cv,1,0.03485757516960375,1.0354722213414298,0.0052131904540102915
+c,ca_retention,diffusive,tort,1,0.02575061683076607,1.0260850282274245,0.002845014730513647
+c,ca_retention,diffusive,c x dbar,2,0.07049905078530479,1.0730435508815224,0.02132434917987508
+c,ca_retention,diffusive,c x beta,2,0.0028779566058120265,1.0028821018986283,3.553675177761912e-05
+c,ca_retention,diffusive,c x cv,2,-0.009375899826768688,0.9906679168747494,0.0003771682819015237
+c,ca_retention,diffusive,c x tort,2,-0.003912190247898489,0.9960954523986253,6.566730278686093e-05
+c,ca_retention,diffusive,dbar x beta,2,-0.0016310155979383234,0.9983703137851556,1.1413674286898842e-05
+c,ca_retention,diffusive,dbar x cv,2,0.00554531078912078,1.005560714484592,0.00013193530607220688
+c,ca_retention,diffusive,dbar x tort,2,0.004425422253749263,1.004435228895652,8.402696492710827e-05
+c,ca_retention,diffusive,beta x cv,2,-0.005438302668429262,0.9945764581295098,0.0001268925121166294
+c,ca_retention,diffusive,beta x tort,2,0.0001805950523753319,1.0001806113606435,1.3993325692197436e-07
+c,ca_retention,diffusive,cv x tort,2,-0.0005899456971709682,0.9994102282865766,1.4932527457120224e-06
+c,ca_retention,diffusive,c x dbar x beta,3,-1.072630471780911e-05,0.9999892737528088,4.936390490854431e-10
+c,ca_retention,diffusive,c x dbar x cv,3,0.000156575596825477,1.000156587855424,1.0518586863710218e-07
+c,ca_retention,diffusive,c x dbar x tort,3,0.0002461473623264071,1.000246177659074,2.599558641350888e-07
+c,ca_retention,diffusive,c x beta x cv,3,0.0017845240233938103,1.0017861172339555,1.3663250913309647e-05
+c,ca_retention,diffusive,c x beta x tort,3,1.9400020360452186e-05,1.000019400208542,1.6147809512451674e-09
+c,ca_retention,diffusive,c x cv x tort,3,-6.800437172717333e-05,0.9999319979405177,1.9841884234587184e-08
+c,ca_retention,diffusive,dbar x beta x cv,3,-0.0009764132500348494,0.9990240632862711,4.090501672629138e-06
+c,ca_retention,diffusive,dbar x beta x tort,3,-8.212397444376518e-07,0.9999991787605927,2.893671084263483e-12
+c,ca_retention,diffusive,dbar x cv x tort,3,1.0744470361069569e-05,1.000010744528083,4.953124798536266e-10
+c,ca_retention,diffusive,beta x cv x tort,3,0.00011161716018737167,1.0001116233896143,5.345288912755607e-08
+c,ca_retention,diffusive,c x dbar x beta x cv,4,1.8765237241334665e-05,1.0000187654133095,1.5108361404155655e-09
+c,ca_retention,diffusive,c x dbar x beta x tort,4,2.0132200236333553e-05,1.0000201324028903,1.7389685541550877e-09
+c,ca_retention,diffusive,c x dbar x cv x tort,4,-6.514431953100891e-05,0.9999348578023141,1.820800442036701e-08
+c,ca_retention,diffusive,c x beta x cv x tort,4,1.0124918065235189e-05,1.0000101249693223,4.398375273401498e-10
+c,ca_retention,diffusive,dbar x beta x cv x tort,4,1.0762557988361343e-06,1.000001076256378,4.969815371829477e-12
+c,ca_retention,diffusive,c x dbar x beta x cv x tort,5,1.2109689103582955e-05,1.0000121097624262,6.291804694846419e-10
+c,ca_retention,diffusive,(reconstruction max abs error),0,4.440892098500626e-16,nan,nan
+c,ca_escape,diffusive,c,1,-0.5861017635398428,0.5564924008922897,0.6845842534035249
+c,ca_escape,diffusive,dbar,1,0.38355189109697707,1.467487700019593,0.2931764662570176
+c,ca_escape,diffusive,beta,1,0.01465919125478199,1.0147671641522125,0.0004282534508065943
+c,ca_escape,diffusive,cv,1,-0.05112413723574222,0.9501607128867018,0.005208741839716439
+c,ca_escape,diffusive,tort,1,-0.039911979545996734,0.9608740119969744,0.0031745881138061836
+c,ca_escape,diffusive,c x dbar,2,0.07949523684628615,1.0827404022581884,0.012593981886439025
+c,ca_escape,diffusive,c x beta,2,0.0025328161968672935,1.0025360264855958,1.2784631030383163e-05
+c,ca_escape,diffusive,c x cv,2,-0.010056839021660074,0.9899935618844571,0.0002015597662867762
+c,ca_escape,diffusive,c x tort,2,-0.012596480976418495,0.9874825226197256,0.00031621270794314477
+c,ca_escape,diffusive,dbar x beta,2,-0.0019006518856654608,0.9981011532093296,7.199229374016757e-06
+c,ca_escape,diffusive,dbar x cv,2,0.006978394942676908,1.00700280067859,9.704919526963081e-05
+c,ca_escape,diffusive,dbar x tort,2,0.005236234429100588,1.0052499674639326,5.464104706288004e-05
+c,ca_escape,diffusive,beta x cv,2,0.008274353361469589,1.0083086804360404,0.0001364422827183025
+c,ca_escape,diffusive,beta x tort,2,0.00015323723802701528,1.0001532489794522,4.67960805972921e-08
+c,ca_escape,diffusive,cv x tort,2,-0.000633010969359693,0.9993671893398157,7.985522192072763e-07
+c,ca_escape,diffusive,c x dbar x beta,3,0.00038623640545908805,1.0003863110043436,2.9729476535662714e-07
+c,ca_escape,diffusive,c x dbar x cv,3,-0.000942302477836228,0.999058141349726,1.7695446089299249e-06
+c,ca_escape,diffusive,c x dbar x tort,3,0.00048321477508974503,1.0004833315421562,4.6533022150006894e-07
+c,ca_escape,diffusive,c x beta x cv,3,0.0011035790677752788,1.0011041882352223,2.427100489565584e-06
+c,ca_escape,diffusive,c x beta x tort,3,-2.7394890575155317e-05,0.9999726054846614,1.495615609663605e-09
+c,ca_escape,diffusive,c x cv x tort,3,1.2862171253152921e-05,1.0000128622539712,3.2969277084756726e-10
+c,ca_escape,diffusive,dbar x beta x cv,3,-0.000930993842336969,0.9990694393979718,1.727326620628713e-06
+c,ca_escape,diffusive,dbar x beta x tort,3,2.62235612300335e-05,1.0000262239050706,1.3704531345763549e-09
+c,ca_escape,diffusive,dbar x cv x tort,3,-6.525971135259295e-05,0.999934742418016,8.487331127451191e-09
+c,ca_escape,diffusive,beta x cv x tort,3,6.026891050397998e-05,1.0000602707267112,7.238815880855596e-09
+c,ca_escape,diffusive,c x dbar x beta x cv,4,0.00035999428305386744,1.000360059088772,2.582688667990465e-07
+c,ca_escape,diffusive,c x dbar x beta x tort,4,2.4882806314248385e-05,1.0000248831158938,1.2338988720829289e-09
+c,ca_escape,diffusive,c x dbar x cv x tort,4,-7.45054465174852e-05,0.9999254973289443,1.1062591931516708e-08
+c,ca_escape,diffusive,c x beta x cv x tort,4,-3.703065021917751e-05,0.9999629700354069,2.7327727903857926e-09
+c,ca_escape,diffusive,dbar x beta x cv x tort,4,2.499622651840755e-05,1.0000249965389267,1.245173164574036e-09
+c,ca_escape,diffusive,c x dbar x beta x cv x tort,5,1.976827133139819e-05,1.000019768466725,7.787861795989585e-10
+c,ca_escape,diffusive,(reconstruction max abs error),0,8.881784197001252e-16,nan,nan
+c,ca_dwell,diffusive,c,1,0.24710908819766536,1.2803187728278649,0.3193327177434235
+c,ca_dwell,diffusive,dbar,1,-0.3551963167534531,0.7010358046254161,0.6597856840781205
+c,ca_dwell,diffusive,beta,1,-0.009814145941968277,0.9902338556285007,0.0005036989024377487
+c,ca_dwell,diffusive,cv,1,0.03429980118020759,1.0348948229135053,0.006152465485199567
+c,ca_dwell,diffusive,tort,1,0.015907865036991153,1.016035068740003,0.0013233958738398327
+c,ca_dwell,diffusive,c x dbar,2,0.047173663813961014,1.0483040457513828,0.011637647437733442
+c,ca_dwell,diffusive,c x beta,2,0.003179454263740722,1.0031845140895221,5.2865354019093896e-05
+c,ca_dwell,diffusive,c x cv,2,-0.010613315866467965,0.9894428066462406,0.0005890717012812113
+c,ca_dwell,diffusive,c x tort,2,-0.0062188054689307215,0.9938004912801687,0.00020224599228067601
+c,ca_dwell,diffusive,dbar x beta,2,-0.0017548315937240544,0.9982467072229841,1.6104115262433645e-05
+c,ca_dwell,diffusive,dbar x cv,2,0.006006887337719674,1.0060249648638917,0.00018869698190468153
+c,ca_dwell,diffusive,dbar x tort,2,0.0028830866257704424,1.0028872467170233,4.3469171584619865e-05
+c,ca_dwell,diffusive,beta x cv,2,-0.005167324276134755,0.9948460033779674,0.00013963600462586165
+c,ca_dwell,diffusive,beta x tort,2,0.0002039983840876891,1.000204019193173,2.176303373894135e-07
+c,ca_dwell,diffusive,cv x tort,2,-0.0006910353732910712,0.9993092033366636,2.4972759726982595e-06
+c,ca_dwell,diffusive,c x dbar x beta,3,-1.4646100892912184e-06,0.9999985353909833,1.1217860210480109e-11
+c,ca_dwell,diffusive,c x dbar x cv,3,0.00015468354743100599,1.000154695511548,1.2512792062439596e-07
+c,ca_dwell,diffusive,c x dbar x tort,3,-8.558676743899984e-05,0.9999144168950039,3.830709581991618e-08
+c,ca_dwell,diffusive,c x beta x cv,3,0.0021164336326301436,1.0021186748591477,2.3424767522875186e-05
+c,ca_dwell,diffusive,c x beta x tort,3,3.5946132020070465e-05,1.00003594677809,6.7572550383752784e-09
+c,ca_dwell,diffusive,c x cv x tort,3,-0.000143071548289464,0.9998569386859564,1.0704651543711983e-07
+c,ca_dwell,diffusive,dbar x beta x cv,3,-0.0010487544566579465,0.998951795294096,5.751930362106475e-06
+c,ca_dwell,diffusive,dbar x beta x tort,3,-1.0001374942114616e-07,0.9999998999862556,5.231008171766767e-14
+c,ca_dwell,diffusive,dbar x cv x tort,3,1.143372429965317e-05,1.0000114337896648,6.836619549149666e-10
+c,ca_dwell,diffusive,beta x cv x tort,3,0.00013821294097671188,1.0001382224928252,9.989951901051883e-08
+c,ca_dwell,diffusive,c x dbar x beta x cv,4,2.0544949164230664e-05,1.000020545160213,2.2073750160145094e-09
+c,ca_dwell,diffusive,c x dbar x beta x tort,4,2.08348013344406e-05,1.0000208350183803,2.2700985334457736e-09
+c,ca_dwell,diffusive,c x dbar x cv x tort,4,-6.48052681367639e-05,0.9999351968316793,2.196274425672216e-08
+c,ca_dwell,diffusive,c x beta x cv x tort,4,2.933794767695508e-05,1.0000293383780388,4.501170253409964e-09
+c,ca_dwell,diffusive,dbar x beta x cv x tort,4,1.1454724626880353e-06,1.0000011454731188,6.861756257467182e-12
+c,ca_dwell,diffusive,c x dbar x beta x cv x tort,5,1.2154732690311532e-05,1.0000121548065595,7.726037381364927e-10
+c,ca_dwell,diffusive,(reconstruction max abs error),0,1.7763568394002505e-15,nan,nan
+c,epsp_drop,transient,c,1,0.6831799136043691,1.9801644832495187,0.49812420958827314
+c,epsp_drop,transient,dbar,1,-0.6776337249885453,0.5078172069538711,0.4900692983341276
+c,epsp_drop,transient,beta,1,-0.024699512418488334,0.975603024581158,0.0006510948074605631
+c,epsp_drop,transient,cv,1,0.08445725861354547,1.0881263352098764,0.007612747630395204
+c,epsp_drop,transient,tort,1,0.044503995950112785,1.0455091545045323,0.0021138077525043398
+c,epsp_drop,transient,c x dbar,2,0.03269206417608217,1.033232321002356,0.0011406493494411204
+c,epsp_drop,transient,c x beta,2,0.0013406188260208785,1.001341517857147,1.9181302707238725e-06
+c,epsp_drop,transient,c x cv,2,-0.004463239523390228,0.9955467059283186,2.12602251761294e-05
+c,epsp_drop,transient,c x tort,2,-0.0022778633938579373,0.9977247289682402,5.537615815355539e-06
+c,epsp_drop,transient,dbar x beta,2,-0.0013340082953543497,0.9986668810981816,1.8992604818971494e-06
+c,epsp_drop,transient,dbar x cv,2,0.0044373373674300165,1.004447196926889,2.1014176211491358e-05
+c,epsp_drop,transient,dbar x tort,2,0.0022750208277892425,1.0022776106512676,5.523803558510667e-06
+c,epsp_drop,transient,beta x cv,2,-0.014491633574703178,0.985612864754292,0.00022413111931723
+c,epsp_drop,transient,beta x tort,2,8.98605016221854e-05,1.000089864539198,8.617973389337281e-09
+c,epsp_drop,transient,cv x tort,2,-0.00033068935990165915,0.9996693653117981,1.1670995847205858e-07
+c,epsp_drop,transient,c x dbar x beta,3,-0.0005310772419848675,0.9994690637545725,3.010113378147145e-07
+c,epsp_drop,transient,c x dbar x cv,3,0.001873984910564841,1.001875741917651,3.7480005914206472e-06
+c,epsp_drop,transient,c x dbar x tort,3,0.0009616241319230778,1.00096208664065,9.86911428911898e-07
+c,epsp_drop,transient,c x beta x cv,3,0.0008514257695891869,1.0008517883354018,7.736794342047302e-07
+c,epsp_drop,transient,c x beta x tort,3,2.4863031598210128e-05,1.0000248633406859,6.597442827397046e-10
+c,epsp_drop,transient,c x cv x tort,3,-0.00018689789289388914,0.9998131195714293,3.728003245730948e-08
+c,epsp_drop,transient,dbar x beta x cv,3,-0.0008510420615170933,0.9991493199720689,7.729822503494219e-07
+c,epsp_drop,transient,dbar x beta x tort,3,-3.428884528394738e-05,0.9999657117425718,1.2547961905241013e-09
+c,epsp_drop,transient,dbar x cv x tort,3,0.00017656685737954536,1.0001765824462245,3.327253159659664e-08
+c,epsp_drop,transient,beta x cv x tort,3,0.00010831953776302417,1.000108325404536,1.2522212449296622e-08
+c,epsp_drop,transient,c x dbar x beta x cv,4,-0.00032571714203821767,0.9996743358980312,1.1322666155593159e-07
+c,epsp_drop,transient,c x dbar x beta x tort,4,-5.162855174489778e-07,0.9999994837146158,2.8447712931718443e-13
+c,epsp_drop,transient,c x dbar x cv x tort,4,-8.211627835152946e-06,0.9999917884058802,7.19657718910066e-11
+c,epsp_drop,transient,c x beta x cv x tort,4,-2.6729491666599436e-05,0.9999732708655631,7.625158413894365e-10
+c,epsp_drop,transient,dbar x beta x cv x tort,4,1.693169056088406e-05,1.0000169318339027,3.059624410552286e-10
+c,epsp_drop,transient,c x dbar x beta x cv x tort,5,2.96348047421624e-05,1.0000296352438574,9.37284881247328e-10
+c,epsp_drop,transient,(reconstruction max abs error),0,8.881784197001252e-16,nan,nan
+c,Vh_epsp,transient,c,1,0.13908286389571717,1.14921932484849,0.4672648365774099
+c,Vh_epsp,transient,dbar,1,-0.1383621663843475,0.8707832662039107,0.46243485112434174
+c,Vh_epsp,transient,beta,1,-0.005401155169571403,0.994613404843587,0.0007046754783727617
+c,Vh_epsp,transient,cv,1,0.017969410190366908,1.0181318314545318,0.0077998005138775195
+c,Vh_epsp,transient,tort,1,0.009446074225391676,1.009490829193112,0.0021553537433626744
+c,Vh_epsp,transient,c x dbar,2,-0.04845088208257031,0.9527041329995607,0.056704722127637615
+c,Vh_epsp,transient,c x beta,2,-0.0018450492456864587,0.9981566518113342,8.223028111613789e-05
+c,Vh_epsp,transient,c x cv,2,0.006149703615614677,1.0061686518650201,0.0009135329604358829
+c,Vh_epsp,transient,c x tort,2,0.0032490271608054955,1.0032543109704153,0.00025498963908492686
+c,Vh_epsp,transient,dbar x beta,2,0.0018300851978647614,1.0018317608258052,8.090185266344564e-05
+c,Vh_epsp,transient,dbar x cv,2,-0.006101042820346736,0.9939175307494895,0.0008991331225184335
+c,Vh_epsp,transient,dbar x tort,2,-0.0032290678591850863,0.9967761399734448,0.0002518663764505666
+c,Vh_epsp,transient,beta x cv,2,-0.0033368258380610527,0.9966687351781752,0.0002689570482647804
+c,Vh_epsp,transient,beta x tort,2,-0.00012346983874689244,0.99987653778334,3.682456389570662e-07
+c,Vh_epsp,transient,cv x tort,2,0.0003905742975387483,1.000390650581611,3.6848784870214465e-06
+c,Vh_epsp,transient,c x dbar x beta,3,0.0005601325247194255,1.0005602894282362,7.578747409339742e-06
+c,Vh_epsp,transient,c x dbar x cv,3,-0.001863616544477975,0.9981381189105928,8.389362587823889e-05
+c,Vh_epsp,transient,c x dbar x tort,3,-0.000998957463598571,0.999001541328304,2.4105150227758216e-05
+c,Vh_epsp,transient,c x beta x cv,3,-0.0011291690806342625,0.998871468190887,3.0798800710052874e-05
+c,Vh_epsp,transient,c x beta x tort,3,-3.916369343509585e-05,0.9999608370734523,3.704956686051389e-08
+c,Vh_epsp,transient,c x cv x tort,3,0.00010126270359617218,1.0001012678308367,2.4769365809205543e-07
+c,Vh_epsp,transient,dbar x beta x cv,3,0.0011191401645969101,1.0011197666356322,3.0254140195355357e-05
+c,Vh_epsp,transient,dbar x beta x tort,3,3.6762019624436704e-05,1.0000367626953557,3.264484234047768e-08
+c,Vh_epsp,transient,dbar x cv x tort,3,-0.00010194947418695754,0.9998980557224841,2.5106480182680106e-07
+c,Vh_epsp,transient,beta x cv x tort,3,-7.164134436532521e-05,0.9999283612218145,1.2397762263401692e-07
+c,Vh_epsp,transient,c x dbar x beta x cv,4,0.000334971820094343,1.0003350279294194,2.7103938078115867e-06
+c,Vh_epsp,transient,c x dbar x beta x tort,4,9.480954699214728e-06,1.0000094809996436,2.1713008049717157e-09
+c,Vh_epsp,transient,c x dbar x cv x tort,4,-1.5717355018041168e-05,0.9999842827684989,5.967257463526446e-09
+c,Vh_epsp,transient,c x beta x cv x tort,4,-3.23681324178593e-05,0.9999676323914245,2.5307610085009658e-08
+c,Vh_epsp,transient,dbar x beta x cv x tort,4,3.0099566113328535e-05,1.0000301000191099,2.1884484493972103e-08
+c,Vh_epsp,transient,c x dbar x beta x cv x tort,5,1.7515778361620882e-05,1.0000175159317637,7.410964496261261e-09
+c,Vh_epsp,transient,(reconstruction max abs error),0,5.329070518200751e-15,nan,nan
+c,ca_frac_escaped,transient,c,1,-0.586091726277101,0.5564979865807637,0.6845656285337827
+c,ca_frac_escaped,transient,dbar,1,0.3835561218557825,1.4674939086192351,0.2931849994482149
+c,ca_frac_escaped,transient,beta,1,0.014614471079432367,1.0147217846013907,0.00042564752550524574
+c,ca_frac_escaped,transient,cv,1,-0.051169953813566926,0.9501171807717077,0.005218118754040931
+c,ca_frac_escaped,transient,tort,1,-0.03991134073103897,0.9608746258178619,0.0031745088557956526
+c,ca_frac_escaped,transient,c x dbar,2,0.07949922757232089,1.0827447231871223,0.01259533510516891
+c,ca_frac_escaped,transient,c x beta,2,0.0025235593385319333,1.0025267461945757,1.2691441458103467e-05
+c,ca_frac_escaped,transient,c x cv,2,-0.010066688032292326,0.9899838114753562,0.00020195617124070864
+c,ca_frac_escaped,transient,c x tort,2,-0.012596487354694971,0.9874825163212891,0.0003162152558211911
+c,ca_frac_escaped,transient,dbar x beta,2,-0.001893130437974011,0.9981086604031767,7.142413426242166e-06
+c,ca_frac_escaped,transient,dbar x cv,2,0.006986364830839656,1.007010826410273,9.727168307658291e-05
+c,ca_frac_escaped,transient,dbar x tort,2,0.005236498446797577,1.0052502328677488,5.464694231823606e-05
+c,ca_frac_escaped,transient,beta x cv,2,0.008319640684661178,1.008354345071135,0.00013794089791979594
+c,ca_frac_escaped,transient,beta x tort,2,0.00015263558578665348,1.0001526472351905,4.642966008165575e-08
+c,ca_frac_escaped,transient,cv x tort,2,-0.0006336597875826744,0.9993665409323822,8.001956818744374e-07
+c,ca_frac_escaped,transient,c x dbar x beta,3,0.0003861819310810449,1.000386256508923,2.9721300476728336e-07
+c,ca_frac_escaped,transient,c x dbar x cv,3,-0.000942137027070522,0.9990583066446742,1.7689357269793479e-06
+c,ca_frac_escaped,transient,c x dbar x tort,3,0.000483330572654761,1.0004834473956967,4.655565513597357e-07
+c,ca_frac_escaped,transient,c x beta x cv,3,0.0011134794649357294,1.0011140996133479,2.470861103617772e-06
+c,ca_frac_escaped,transient,c x beta x tort,3,-2.743680953100347e-05,0.9999725635668548,1.5002067850353942e-09
+c,ca_frac_escaped,transient,c x cv x tort,3,1.2788645911768204e-05,1.0000127887276868,3.259365276071304e-10
+c,ca_frac_escaped,transient,dbar x beta x cv,3,-0.0009378746682161959,0.9990625649987689,1.752966111089075e-06
+c,ca_frac_escaped,transient,dbar x beta x tort,3,2.6222815395396393e-05,1.0000262231592165,1.3703848344628896e-09
+c,ca_frac_escaped,transient,dbar x cv x tort,3,-6.524402163934906e-05,0.9999347581067055,8.483310339160375e-09
+c,ca_frac_escaped,transient,beta x cv x tort,3,6.091111832934315e-05,1.0000609129734492,7.393959289730524e-09
+c,ca_frac_escaped,transient,c x dbar x beta x cv,4,0.00036028386920917976,1.0003603487792374,2.5868636893825845e-07
+c,ca_frac_escaped,transient,c x dbar x beta x tort,4,2.4848809764069224e-05,1.0000248491184982,1.2305381742453886e-09
+c,ca_frac_escaped,transient,c x dbar x cv x tort,4,-7.453027047779615e-05,0.9999254725068338,1.107004288363891e-08
+c,ca_frac_escaped,transient,c x beta x cv x tort,4,-3.69732837601916e-05,0.9999630273997432,2.72433152792639e-09
+c,ca_frac_escaped,transient,dbar x beta x cv x tort,4,2.5014622561062017e-05,1.0000250149354293,1.247015401193071e-09
+c,ca_frac_escaped,transient,c x dbar x beta x cv x tort,5,1.9812700609259104e-05,1.000019812896882,7.822962753332175e-10
+c,ca_frac_escaped,transient,(reconstruction max abs error),0,6.661338147750939e-16,nan,nan
+c,ca_frac_retained_t,transient,c,1,0.3971637956268939,1.4875995724015147,0.6766714664744823
+c,ca_frac_retained_t,transient,dbar,1,-0.2611947661833951,0.7701309095491419,0.29266278383781136
+c,ca_frac_retained_t,transient,beta,1,-0.009880427227152988,0.9901682238310203,0.0004187839282039239
+c,ca_frac_retained_t,transient,cv,1,0.03489129981688166,1.0355071428657154,0.005222432747982553
+c,ca_frac_retained_t,transient,tort,1,0.025752401795232666,1.0260868597543744,0.0028449460698852054
+c,ca_frac_retained_t,transient,c x dbar,2,0.07050561630318927,1.073050595991274,0.021324850005492307
+c,ca_frac_retained_t,transient,c x beta,2,0.002870007277844089,1.002874129691574,3.533495599440871e-05
+c,ca_frac_retained_t,transient,c x cv,2,-0.009384807470888365,0.9906590923968078,0.0003778237844035502
+c,ca_frac_retained_t,transient,c x tort,2,-0.003912510085178109,0.9960951338102165,6.566735121720633e-05
+c,ca_frac_retained_t,transient,dbar x beta,2,-0.0016271363319594334,0.9983741867366603,1.1357596712658767e-05
+c,ca_frac_retained_t,transient,dbar x cv,2,0.005550186988438385,1.0055656178110164,0.00013214592906392742
+c,ca_frac_retained_t,transient,dbar x tort,2,0.00442585759230589,1.00443566616513,8.402981944660219e-05
+c,ca_frac_retained_t,transient,beta x cv,2,-0.00547020764423245,0.9945447266978767,0.00012836486928114214
+c,ca_frac_retained_t,transient,beta x tort,2,0.000180095786202622,1.0001801120044223,1.391379696726751e-07
+c,ca_frac_retained_t,transient,cv x tort,2,-0.0005905085794241371,0.9994096657364537,1.4958601144881825e-06
+c,ca_frac_retained_t,transient,c x dbar x beta,3,-1.0473194405530295e-05,0.9999895268604382,4.705403691524459e-10
+c,ca_frac_retained_t,transient,c x dbar x cv,3,0.00015652107550567784,1.0001565333255684,1.0509552052872279e-07
+c,ca_frac_retained_t,transient,c x dbar x tort,3,0.00024611761276501637,1.0002461479021896,2.5985073325014376e-07
+c,ca_frac_retained_t,transient,c x beta x cv,3,0.0017925558535302893,1.001794163442195,1.3784275730760243e-05
+c,ca_frac_retained_t,transient,c x beta x tort,3,1.9347283862714004e-05,1.0000193474710226,1.605752349148104e-09
+c,ca_frac_retained_t,transient,c x cv x tort,3,-6.803711843995919e-05,0.9999319651960323,1.9857765702428888e-08
+c,ca_frac_retained_t,transient,dbar x beta x cv,3,-0.0009811388409973337,0.9990193423183411,4.1295192623485945e-06
+c,ca_frac_retained_t,transient,dbar x beta x tort,3,-8.034159219572068e-07,0.9999991965844007,2.7689775027893467e-12
+c,ca_frac_retained_t,transient,dbar x cv x tort,3,1.0742583464978805e-05,1.0000107426411666,4.950579418880488e-10
+c,ca_frac_retained_t,transient,beta x cv x tort,3,0.00011212380840239233,1.0001121300945115,5.393047431974818e-08
+c,ca_frac_retained_t,transient,c x dbar x beta x cv,4,1.8580228850650915e-05,1.000018580401464,1.4809509560035665e-09
+c,ca_frac_retained_t,transient,c x dbar x beta x tort,4,2.0079161077206364e-05,1.000020079362665,1.7295363182065837e-09
+c,ca_frac_retained_t,transient,c x dbar x cv x tort,4,-6.519482252013292e-05,0.9999348073026161,1.8233278833449147e-08
+c,ca_frac_retained_t,transient,c x beta x cv x tort,4,1.018396438723368e-05,1.000010184016244,4.4491013866329135e-10
+c,ca_frac_retained_t,transient,dbar x beta x cv x tort,4,1.0638327566508954e-06,1.0000010638333225,4.854955750485464e-12
+c,ca_frac_retained_t,transient,c x dbar x beta x cv x tort,5,1.2164646320915462e-05,1.0000121647203106,6.348008973126753e-10
+c,ca_frac_retained_t,transient,(reconstruction max abs error),0,4.440892098500626e-16,nan,nan
+c,t_e,transient,c,1,0.726794935066575,2.068440486278742,0.4692949861831059
+c,t_e,transient,dbar,1,-0.7652031294321858,0.4652394175566912,0.5202062971899487
+c,t_e,transient,beta,1,-0.027146403535803554,0.9732187484279646,0.0006547066187932832
+c,t_e,transient,cv,1,0.09126488247822229,1.0955591612538214,0.007399962653687033
+c,t_e,transient,tort,1,0.047472743286203545,1.0486176188614384,0.0020022153556031744
+c,t_e,transient,c x dbar,2,-0.015289571781669509,0.9848267202812945,0.00020768865534172688
+c,t_e,transient,c x beta,2,0.00011389150163565454,1.000113897987519,1.1524040298036836e-08
+c,t_e,transient,c x cv,2,-0.0010229244597536324,0.9989775985491235,9.296281304502624e-07
+c,t_e,transient,c x tort,2,-0.0008492315279772511,0.9991511289670617,6.407289518133009e-07
+c,t_e,transient,dbar x beta,2,0.0002270465498979135,1.0002270723269167,4.579857274871342e-08
+c,t_e,transient,dbar x cv,2,-0.00141728194880264,0.998583721920947,1.7845743301927528e-06
+c,t_e,transient,dbar x tort,2,-0.0011528033131256166,0.99884786090935,1.1806809662998179e-06
+c,t_e,transient,beta x cv,2,-0.016043605995406107,0.9840844071395247,0.00022867890601104102
+c,t_e,transient,beta x tort,2,9.700861856587473e-06,1.0000097009089102,8.360702505034226e-11
+c,t_e,transient,cv x tort,2,-8.265750961522489e-05,0.9999173459064226,6.069973048355773e-09
+c,t_e,transient,c x dbar x beta,3,0.00010601636162899108,1.000106021981562,9.985456437575306e-09
+c,t_e,transient,c x dbar x cv,3,-0.0007494550080686113,0.9992508257631898,4.990146114201161e-07
+c,t_e,transient,c x dbar x tort,3,-0.0005948153256407629,0.9994053615419255,3.143304321727344e-07
+c,t_e,transient,c x beta x cv,3,9.359188708338295e-05,1.0000935962669406,7.782131016825765e-09
+c,t_e,transient,c x beta x tort,3,1.1045684087301888e-05,1.000011045745091,1.0839452988475499e-10
+c,t_e,transient,c x cv x tort,3,-6.684522375891011e-05,0.9999331570103333,3.969747582662714e-09
+c,t_e,transient,dbar x beta x cv,3,0.00015013762555715626,1.0001501488967746,2.002632299803522e-08
+c,t_e,transient,dbar x beta x tort,3,8.493328209624451e-06,1.000008493364278,6.408818081703236e-11
+c,t_e,transient,dbar x cv x tort,3,-5.886689501977127e-05,0.9999411348376019,3.0786788528150292e-09
+c,t_e,transient,beta x cv x tort,3,7.5743814816897626e-06,1.0000075744101673,5.097021659013862e-11
+c,t_e,transient,c x dbar x beta x cv,4,7.779248030415076e-05,1.0000777955062177,5.376471738867422e-09
+c,t_e,transient,c x dbar x beta x tort,4,6.760909998015929e-06,1.0000067609328531,4.0609948556228444e-11
+c,t_e,transient,c x dbar x cv x tort,4,-3.987055467480349e-05,0.9999601302401452,1.4122991094544046e-09
+c,t_e,transient,c x beta x cv x tort,4,7.79817991805598e-06,1.000007798210324,5.402672372815631e-11
+c,t_e,transient,dbar x beta x cv x tort,4,6.1038926220113865e-06,1.0000061039112509,3.3100602597396836e-11
+c,t_e,transient,c x dbar x beta x cv x tort,5,4.930298810823519e-06,1.0000049303109648,2.1595765992586578e-11
+c,t_e,transient,(reconstruction max abs error),0,3.552713678800501e-15,nan,nan

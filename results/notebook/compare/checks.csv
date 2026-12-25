@@ -1,0 +1,10 @@
+check,value,tolerance,passed,note
+"median-neck Shapley: attributions sum to ln(B / A), max abs",3.1086244689504383e-15,1e-10,True,
+variance shares sum to 1 [H01],8.881784197001252e-16,1e-09,True,
+analysed spines [H01] >= 200,451.0,200,True,
+cells contributing [H01] >= 8,12.0,8,True,
+variance shares sum to 1 [MICrONS],5.329070518200751e-15,1e-09,True,
+analysed spines [MICrONS] >= 200,525.0,200,True,
+cells contributing [MICrONS] >= 8,12.0,8,True,
+"same in-plane voxel size in both datasets (nm), difference",0.0,0,True,
+"section thickness differs (nm): recorded, not a failure",7.0,0,True,measurement bias differs with section thickness; see the phantom-corrected ratios
