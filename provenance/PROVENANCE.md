@@ -71,3 +71,16 @@ Findings:
   No account, token or login; the account-gated MICrONS services (proofreading status, current root ids) were not used.
 * **Not verified.** That sampled cells are proofread (they are not selected for it); that the nucleus-table root ids denote the same objects as `seg_m1300`
   segments (they often do not, see README).
+
+## Allen Cell Types Database reconstructions (added for notebook section 16)
+* **Source.** `https://api.brain-map.org` (Allen Brain Atlas API): specimen query `ApiCellTypesSpecimenDetail` and `well_known_file_download/<id>` for each SWC
+  file. Citation: © 2015 Allen Institute for Brain Science. Allen Cell Types Database. Available from: celltypes.brain-map.org.
+* **Licence.** Allen Institute Terms of Use, https://alleninstitute.org/terms-of-use/ (read 2026-12-25): content may be used, copied and distributed for research
+  or other noncommercial purposes with citation; redistribution for commercial purposes needs written permission. The 20 SWC files are bundled on that basis.
+* **Integrity.** The API publishes no checksums that were used. Size and SHA-256 of each downloaded file are in `arbor_data/cells.csv`.
+* **Code executed.** None imported: SWC is plain text (id, type, x, y, z, radius, parent) parsed by `arbor_model.read_swc`. No new dependency was installed;
+  the Allen SDK was not used.
+* **Network and credentials.** Anonymous HTTPS GET to `api.brain-map.org` (and one GET of the terms page) from `arbor_fetch.py`, run once outside the offline
+  sandbox. No account, token or login.
+* **Not verified.** The reconstructed radii (light microscopy; values below the optical resolution are common); that dendrites are complete (cells were
+  selected on the database's "intact apical" tag only; basal dendrites can be cut at the slice surface).

@@ -23,7 +23,7 @@ runs the tests, replays the saved trace and writes `SHA256SUMS`.
 | `results/*/checks.csv`, `run_log.jsonl` | every validation check with value, tolerance, pass/fail | each producer |
 | `results/FAILURES.md` | failures hit during development and what was done | written by hand |
 | `results/tests_log.txt`, `replay_log.txt`, `reproduce_log.txt`, `environment.json` | raw logs of the last `reproduce.sh` | reproduce.sh |
-| `tests/` | 75 `unittest` tests (23 passive, 17 extension, 11 H01, 12 decomposition, 12 MICrONS and comparison): `python3 -W ignore -m unittest discover -s tests -v` | — |
+| `tests/` | 88 `unittest` tests (23 passive, 17 extension, 11 H01, 12 decomposition, 12 MICrONS and comparison, 13 arbors): `python3 -W ignore -m unittest discover -s tests -v` | — |
 | `provenance/` | dependency provenance / integrity / risk report and its checker | — |
 | `inputs/spine-neck-source.md` | the source section supplied by the user | user |
 
@@ -91,6 +91,25 @@ Differences from the H01 sample that limit the comparison:
   `python3 microns_fetch.py` re-downloads them (about 1 min scan of 1.7 GB of the 51 GB synapse table, then about 1 hour).
 
 A difference between the two samples is not established as a species difference.
+
+## Real dendritic arbors (notebook section 16)
+The straight hypothetical dendrite is replaced by reconstructed arbors from the Allen Cell Types Database (© 2015 Allen Institute for Brain Science,
+celltypes.brain-map.org): 10 spiny neurons from human middle temporal gyrus and 10 from mouse primary visual cortex, each with 40 sampled dendritic sites.
+H01 necks are placed on the human arbors and MICrONS necks on the mouse arbors (every neck at every site; the necks and arbors are not from the same cells).
+
+| Path | What |
+|---|---|
+| `arbor_fetch.py` | **the only arbor step that uses the network** (anonymous HTTPS to api.brain-map.org). Already run; not part of `reproduce.sh` |
+| `arbor_data/swc/*.swc`, `cells.csv`, `fetch_meta.json` | the 20 reconstructions as downloaded, with specimen metadata, sizes and SHA-256. Allen Institute Terms of Use (https://alleninstitute.org/terms-of-use/): research / noncommercial use, citation required |
+| `arbor_model.py` | offline: passive tree solve per arbor, loads at each site, every neck on every site, variance partition, analytic checks |
+| `results/*/arbor/` | tables, checks and figures from each producer |
+| `results/failures/arbor_first_run/` | checks from the first arbor run, in which 4 checks failed |
+
+Result (arbor shape and neck geometry measured; membrane, cytoplasm, buffer and pump parameters hypothetical; steady state): Ca²⁺ retention is set by the neck
+(92-94 % of variance; position on the arbor 3-5 %), while the electrical outputs depend on position: the input resistance a spine sees spans more than a decade
+across sites, position carries 99 % of the variance in head input resistance, 91-94 % in head-to-soma attenuation and 29-50 % in the head-to-dendrite voltage drop.
+Limits: reconstructed diameters come from light microscopy and scaling them by 0.75 or 1.5 changes both loads by about 0.6 to 2 times; spines are not in the
+reconstructions, so their membrane is not added; no active conductances; no time dependence.
 
 ## Geometry decomposition (notebook section 14)
 `geom_decomp.py` separates five neck factors — path length, mean diameter, bottleneck depth (minimum ÷ mean diameter), diameter variability (SD ÷ mean)

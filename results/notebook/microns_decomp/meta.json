@@ -106,7 +106,7 @@
  "n_checks": 28,
  "n_failed_checks": 0,
  "failed_checks": [],
- "wall_s": 129.5,
+ "wall_s": 130.7,
  "dataset": "microns",
  "note": "geometry descriptors from MICrONS measured necks; all electrical / buffer / pump parameters hypothetical; steady-state and time-integrated outputs"
 }

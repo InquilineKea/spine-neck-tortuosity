@@ -1,0 +1,19 @@
+check,value,tolerance,passed,note
+"sealed cylinder input conductance vs analytic [electrical], n=400",1.5823372641055045e-06,0.0001,True,
+tree-mesh convergence order on the cylinder (expect 2) [electrical],-1.8687575783271626e-05,0.2,True,
+"Rall 3/2 branch = equivalent cylinder [electrical], n=800",0.00013537244171835106,0.0003,True,
+Rall branch error halves when the mesh is halved (first order at the radius step) [electrical],-0.00022192031546719448,0.3,True,
+"sealed cylinder input conductance vs analytic [Ca], n=400",1.5823481944732265e-06,0.0001,True,
+tree-mesh convergence order on the cylinder (expect 2) [Ca],-1.8726256402423758e-05,0.2,True,
+"Rall 3/2 branch = equivalent cylinder [Ca], n=800",0.00013537243634664797,0.0003,True,
+Rall branch error halves when the mesh is halved (first order at the radius step) [Ca],-0.00022157776139319907,0.3,True,
+straight dendrite as a tree reproduces the electrical load of sections 2-15,-9.484441564899804e-06,0.02,True,node-centred tree vs compartment-centred cable
+straight dendrite as a tree reproduces the Ca load of sections 2-15,-5.051514762044462e-14,0.02,True,node-centred tree vs compartment-centred cable
+"reciprocity of transfer resistance on a real arbor, rel",3.9968028886505635e-15,1e-09,True,
+"real arbors: electrical load changes when the 0.25 um mesh is halved, max rel",0.0004475825440978243,0.001,True,
+"real arbors: Ca load changes when the 0.25 um mesh is halved, max rel",0.005359833578180928,0.02,True,
+"real arbors: Ca load error if SWC segments are used unsplit, max rel (reported, not a pass criterion)",0.6056406141512776,inf,True,why the trees are refined: the first run used raw segments
+"variance partition sums to 1, max abs",2.220446049250313e-15,1e-09,True,
+orphan dendrite fragments in the reconstructions,0.0,0,True,
+"site-to-soma voltage ratio within [0, 1]",-0.002848816858922293,0,True,
+"ladder with the straight loads reproduces geom_decomp.quick, max rel",0.0,1e-12,True,

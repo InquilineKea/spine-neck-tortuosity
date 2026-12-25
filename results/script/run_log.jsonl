@@ -1,9 +1,9 @@
 {"stage": "reproduce", "status": "ok", "error": null, "wall_s": 0.0}
-{"stage": "A", "status": "ok", "error": null, "wall_s": 0.336}
-{"stage": "B", "status": "ok", "error": null, "wall_s": 1.32}
-{"stage": "C", "status": "ok", "error": null, "wall_s": 0.673}
-{"stage": "overwhelm", "status": "ok", "error": null, "wall_s": 0.802}
-{"stage": "sensitivity", "status": "ok", "error": null, "wall_s": 1.108}
-{"stage": "convergence", "status": "ok", "error": null, "wall_s": 1.289}
-{"stage": "montecarlo", "status": "ok", "error": null, "wall_s": 18.737}
-{"stage": "validate", "status": "ok", "error": null, "wall_s": 0.04}
+{"stage": "A", "status": "ok", "error": null, "wall_s": 0.347}
+{"stage": "B", "status": "ok", "error": null, "wall_s": 1.287}
+{"stage": "C", "status": "ok", "error": null, "wall_s": 0.779}
+{"stage": "overwhelm", "status": "ok", "error": null, "wall_s": 0.701}
+{"stage": "sensitivity", "status": "ok", "error": null, "wall_s": 1.068}
+{"stage": "convergence", "status": "ok", "error": null, "wall_s": 1.202}
+{"stage": "montecarlo", "status": "ok", "error": null, "wall_s": 19.731}
+{"stage": "validate", "status": "ok", "error": null, "wall_s": 0.041}

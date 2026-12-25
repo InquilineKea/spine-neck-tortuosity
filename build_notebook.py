@@ -580,7 +580,45 @@ cells were chosen. A difference between them is a difference between two samples
 """)
 
 md(r"""
-## 16. What these results do and do not say
+## 16. Real dendritic arbors in place of the straight dendrite
+
+Sections 2-15 attach every neck to one hypothetical straight dendrite (1 µm diameter, sealed ends). Here that dendrite is replaced by **reconstructed
+arbors** from the Allen Cell Types Database (© 2015 Allen Institute for Brain Science, celltypes.brain-map.org; Allen Institute Terms of Use, research /
+noncommercial use with citation): 10 spiny neurons with intact apical dendrite from human middle temporal gyrus and 10 from mouse primary visual cortex,
+drawn at random (seed 0) by `arbor_fetch.py`. **This notebook does not touch the network**: it reads the SWC files in `arbor_data/`.
+
+* **Measured:** arbor branching, lengths and reconstructed diameters (light microscopy of biocytin fills; spines are not in the reconstructions; axons are dropped);
+  neck geometry (H01 necks on human arbors, MICrONS necks on mouse arbors).
+* **Hypothetical:** membrane resistance, cytoplasmic resistivity, buffers and pumps, the same values as before, uniform over soma and dendrites. Steady state only.
+* **Not the same cells:** the arbors and the necks come from different tissue and different neurons. Every neck is placed at every sampled site (40 per cell,
+  uniform per unit dendritic length), so the result is a what-if, not a measured pairing of spines to positions.
+* **Method:** each SWC segment, split to at most 0.25 µm, is one compartment of a passive tree. At each site the tree gives an electrical input conductance and
+  a Ca²⁺ sink conductance that replace the straight-dendrite loads in the head + neck ladder of section 14, and a voltage transfer to the soma.
+""")
+code(r"""
+import arbor_model as am
+ares = am.run("arbor_data", os.path.join(OUT, "arbor"), producer="notebook kernel (spine_neck_tortuosity.ipynb)")
+sp.arbor_figures(ares, os.path.join(OUT, "arbor", "figures"), stamp=STAMP)
+show(sp.afig_arbors(ares, STAMP))
+print("reconstructed cells:"); table(ares["cells"], fmt="{:.3g}")
+""")
+code(r"""
+show(sp.afig_effects(ares, STAMP))
+print("each output on the real arbor, and its ratio to the same neck on the straight dendrite (percentiles over necks x sites):"); table(ares["summary"], fmt="{:.3g}")
+print("share of variance from neck geometry, from position on the arbor, and from their interaction:"); table(ares["parts"], fmt="{:.3g}")
+print("all reconstructed diameters scaled together (median change in the loads):"); table(ares["sens"], fmt="{:.3g}")
+print("arbor checks:"); table(ares["checks"], fmt="{:.3g}")
+""")
+md(r"""
+**Reading the arbor result.** Electrical and diffusive outputs separate cleanly. The Ca²⁺ outputs are set almost entirely by the neck: Ca²⁺ is pumped out within a
+few µm of the junction, so the rest of the tree is invisible to it and only the local dendrite diameter matters. The electrical outputs depend strongly on where
+the spine sits: the input resistance the spine sees ranges over more than a decade across sites, which sets the head depolarisation and the attenuation to the soma,
+and shares the head-to-dendrite voltage drop about equally with neck geometry. The reconstructed diameters are the weak point: scaling them by 0.75 or 1.5
+changes both loads by roughly 0.6 to 2 times.
+""")
+
+md(r"""
+## 17. What these results do and do not say
 
 **Supported by this model (given its assumptions).**
 1. Tortuosity changes a passive signal only through the arc length it adds; at fixed arc length and cross-section it changes nothing in 1-D theory, and the
@@ -619,7 +657,7 @@ uniform over head, neck and dendrite (the iso-resistance result depends on pumps
 """)
 
 md(r"""
-## 17. Which outputs came from where
+## 18. Which outputs came from where
 """)
 code(r"""
 import csv
@@ -687,6 +725,18 @@ if os.path.exists(os.path.join(S, "meta.json")):
                     if fx == fy or (math.isnan(fx) and math.isnan(fy)) or max(abs(fx), abs(fy)) < 1e-9: continue
                     worst = max(worst, abs(fx - fy) / max(abs(fx), abs(fy)))
         print(f"largest relative difference between script and notebook MICrONS and COMPARISON tables: {worst:.2e}")
+    if os.path.exists(os.path.join(S, "arbor", "summary.csv")):
+        worst = 0.0
+        for name in ("sites", "cells", "summary", "variance_partition", "diameter_sensitivity"):
+            ra, rb = (list(csv.DictReader(open(os.path.join(d, "arbor", name + ".csv")))) for d in (S, OUT))
+            assert len(ra) == len(rb)
+            for x, y in zip(ra, rb):
+                for k in x:
+                    try: fx, fy = float(x[k]), float(y[k])
+                    except ValueError: continue
+                    if fx == fy or (math.isnan(fx) and math.isnan(fy)): continue
+                    worst = max(worst, abs(fx - fy) / max(abs(fx), abs(fy)))
+        print(f"largest relative difference between script and notebook ARBOR tables: {worst:.2e}")
 else:
     print("results/script not present: run `python3 spine_neck.py run --out results/script` to compare.")
 print("\nnotebook wall time: %.1f s" % (time.perf_counter() - t_start))

@@ -1,0 +1,25 @@
+{
+ "producer": "companion script (arbor_model.py run)",
+ "source": "https://api.brain-map.org",
+ "citation": "(c) 2015 Allen Institute for Brain Science. Allen Cell Types Database. Available from: celltypes.brain-map.org",
+ "license": "Allen Institute Terms of Use, https://alleninstitute.org/terms-of-use/ (research / noncommercial use; citation required)",
+ "n_cells": 20,
+ "n_sites_per_cell": 40,
+ "necks": {
+  "human_MTG": {
+   "data": "h01_data",
+   "n": 451
+  },
+  "mouse_VISp": {
+   "data": "microns_data",
+   "n": 525
+  }
+ },
+ "straight_Rin_MOhm": 788.3399755871039,
+ "seed": 0,
+ "n_checks": 18,
+ "n_failed_checks": 0,
+ "failed_checks": [],
+ "wall_s": 38.5,
+ "note": "arbor shape and diameters measured (Allen Cell Types reconstructions); neck geometry measured (H01, MICrONS); membrane, cytoplasm, buffer and pump parameters hypothetical; steady state"
+}

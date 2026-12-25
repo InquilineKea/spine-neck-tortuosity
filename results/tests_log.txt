@@ -1,3 +1,16 @@
+test_bundled_swc_match_recorded_hashes (test_arbor.Data) ... ok
+test_every_arbor_is_one_tree_with_one_soma_node (test_arbor.Data) ... ok
+test_script_and_notebook_outputs_agree (test_arbor.Data) ... ok
+test_reader_drops_axon_and_reindexes (test_arbor.Swc) ... ok
+test_refine_keeps_indices_length_and_bound (test_arbor.Swc) ... ok
+test_segment_leaving_soma_uses_child_radius (test_arbor.Swc) ... ok
+test_cylinder_matches_analytic_for_both_problems (test_arbor.Tree) ... ok
+test_load_scales_with_diameter_to_the_three_halves_on_a_long_cable (test_arbor.Tree) ... ok
+test_midpoint_of_cylinder_is_two_half_cables (test_arbor.Tree) ... ok
+test_on_site_with_straight_loads_equals_quick (test_arbor.Tree) ... ok
+test_stiffer_dendrite_raises_voltage_drop_and_lowers_ca_retention (test_arbor.Tree) ... ok
+test_transfer_to_far_end_of_sealed_cable (test_arbor.Tree) ... ok
+test_two_way_partition (test_arbor.Tree) ... ok
 test_factorial_effects_reconstruct (test_decomp.Decomposition) ... ok
 test_notebook_and_script_agree (test_decomp.Decomposition) ... ok
 test_recorded_runs (test_decomp.Decomposition) ... ok
@@ -76,6 +89,6 @@ test_229_MOhm (test_spine_neck.TestSourceReproduction) ... ok
 test_scaling_table (test_spine_neck.TestSourceReproduction) ... ok
 
 ----------------------------------------------------------------------
-Ran 75 tests in 89.097s
+Ran 88 tests in 110.008s
 
 OK
