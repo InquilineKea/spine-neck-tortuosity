@@ -57,6 +57,6 @@
  "n_checks": 26,
  "n_failed_checks": 0,
  "failed_checks": [],
- "wall_s": 125.3,
+ "wall_s": 87.3,
  "note": "geometry measured from H01; all electrical / synaptic / Ca parameters hypothetical"
 }
