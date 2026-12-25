@@ -106,7 +106,7 @@
  "n_checks": 28,
  "n_failed_checks": 0,
  "failed_checks": [],
- "wall_s": 145.2,
+ "wall_s": 118.6,
  "dataset": "h01",
  "note": "geometry descriptors from H01 measured necks; all electrical / buffer / pump parameters hypothetical; steady-state and time-integrated outputs"
 }

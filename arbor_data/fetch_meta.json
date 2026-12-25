@@ -1,0 +1,24 @@
+{
+ "source": "https://api.brain-map.org",
+ "query": "https://api.brain-map.org/api/v2/data/query.json?criteria=model::ApiCellTypesSpecimenDetail,rma::criteria,[nr__reconstruction_type$eq'full'][tag__dendrite_type$eq'spiny'][tag__apical$eq'intact'],rma::options[num_rows$eq2000]",
+ "n_specimens_returned": 76,
+ "per_group": 10,
+ "seed": 0,
+ "groups": [
+  [
+   "human_MTG",
+   "Homo Sapiens",
+   "MTG"
+  ],
+  [
+   "mouse_VISp",
+   "Mus musculus",
+   "VISp"
+  ]
+ ],
+ "citation": "(c) 2015 Allen Institute for Brain Science. Allen Cell Types Database. Available from: celltypes.brain-map.org",
+ "license": "Allen Institute Terms of Use, https://alleninstitute.org/terms-of-use/ (research / noncommercial use; citation required)",
+ "n_cells": 20,
+ "wall_s": 39.1,
+ "fetched_utc": "2026-12-25T20:40:25Z"
+}

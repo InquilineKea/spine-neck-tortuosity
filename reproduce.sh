@@ -30,6 +30,7 @@ python3 -W ignore geom_decomp.py run --data h01_data --out results/script/decomp
 python3 -W ignore h01_model.py run --data microns_data --out results/script/microns   # offline: uses the bundled MICrONS neck measurements
 python3 -W ignore geom_decomp.py run --data microns_data --out results/script/microns_decomp --phantoms results/script/microns/phantoms.csv
 python3 -W ignore compare_datasets.py run --a h01_data --b microns_data --out results/script/compare
+python3 -W ignore arbor_model.py run --arbors arbor_data --out results/script/arbor   # offline: uses the bundled Allen Cell Types SWC reconstructions
 step "3/7 build and execute notebook -> results/notebook (clean kernel, top to bottom)"
 python3 build_notebook.py
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=4800 --ExecutePreprocessor.kernel_name=python3 spine_neck_tortuosity.ipynb
@@ -52,7 +53,7 @@ find . -type f -not -path './.git/*' -not -path './dist/*' -not -path './h01_dat
 python3 - <<'PY'
 import json, sys
 bad = 0
-for w in ("script", "notebook", "script/biophys", "notebook/biophys", "script/h01", "notebook/h01", "script/decomp", "notebook/decomp", "script/microns", "notebook/microns", "script/microns_decomp", "notebook/microns_decomp", "script/compare", "notebook/compare"):
+for w in ("script", "notebook", "script/biophys", "notebook/biophys", "script/h01", "notebook/h01", "script/decomp", "notebook/decomp", "script/microns", "notebook/microns", "script/microns_decomp", "notebook/microns_decomp", "script/compare", "notebook/compare", "script/arbor", "notebook/arbor"):
     m = json.load(open(f"results/{w}/meta.json")); bad = bad or m['n_failed_checks']; print(f"{w:16s}: {m['n_checks'] - m['n_failed_checks']}/{m['n_checks']} validation checks passed, {m.get('total_s', m.get('wall_s')):.1f} s")
 sys.exit(1 if bad else 0)
 PY
