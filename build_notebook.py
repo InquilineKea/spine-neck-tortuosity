@@ -618,7 +618,44 @@ changes both loads by roughly 0.6 to 2 times.
 """)
 
 md(r"""
-## 17. What these results do and do not say
+## 17. Spine density: spines per µm of dendrite in H01 and MICrONS
+
+Sections 13 and 15 sampled synapses, so they cannot give a density. Here spines are **counted along stretches of dendrite** in the same two segmentations
+(`spine_density.py`). **This notebook does not touch the network**: it reads the per-stretch counts in `h01_data/stretches.csv` and `microns_data/stretches.csv`
+(every attempted stretch, rejections included) and re-runs the synthetic validation.
+
+* **Sampling.** For each of the 12 cells per volume, neck cutouts are taken in a random order (seed 0) until 10 have a dendrite running through the box. From
+  each, the box is moved 1.5 half-widths (3.3 µm) beyond the point where the dendrite leaves the cutout, then once more beyond that. The new 4.4 µm boxes do not
+  contain the source synapse. Stretches whose centre lies within 3 µm of an earlier one on the same cell are marked duplicates and not counted.
+* **Counting rule (declared, not a standard).** Shaft = the opened core that crosses the box, as in section 13. A spine = a connected piece of the cell outside the
+  shaft, attached to it, reaching at least 300 nm from the shaft surface, at least 0.004 µm³, with its base at least 300 nm from both ends of the stretch.
+  Touching spines are separated by their separate contact patches with the shaft. Density = spines ÷ (centreline length − 600 nm).
+* **Uncertainty.** Density per cell = its spines ÷ its counted length; the headline is the mean over cells with a 95% interval from a two-level bootstrap
+  (cells, then stretches within cells; 2,000 draws).
+* **Limits.** Spines the segmentation left detached from the cell cannot be counted, so this is a lower bound. Stubby bumps under 300 nm are excluded by rule.
+  The starting points are synapse sites, so heavily innervated dendrites are over-represented. Cells were not selected by type: aspiny cells and thick proximal
+  dendrites are included. Nothing here identifies dopaminergic (or any other transmitter-specific) synapses.
+""")
+code(r"""
+import spine_density as sd
+dres = sd.run(os.path.join(OUT, "density"), producer="notebook kernel (spine_neck_tortuosity.ipynb)", figures=False)
+sp.density_figures(dres, os.path.join(OUT, "density", "figures"), stamp=STAMP)
+show(sp.dfig_density(dres, STAMP))
+print("spines per um of dendrite (mean of cells, 95% bootstrap interval; 'pooled' = all spines / all length):"); table(dres["summary"], fmt="{:.3g}")
+print("per cell:"); table(dres["cells"], fmt="{:.3g}")
+print("what happened to every attempted stretch:"); table(dres["status"], fmt="{:.3g}")
+""")
+code(r"""
+if os.path.isdir("h01_data/stretches"):
+    show(sp.dfig_examples(STAMP))
+print("sensitivity to the counting rule:"); table(dres["sens"], fmt="{:.3g}")
+print("first box beyond the source cutout vs second box:"); table(dres["steps"], fmt="{:.3g}")
+print("counter on synthetic dendrites of known spine number:"); table(dres["phantoms"], fmt="{:.3g}")
+print("density checks:"); table(dres["checks"], fmt="{:.3g}")
+""")
+
+md(r"""
+## 18. What these results do and do not say
 
 **Supported by this model (given its assumptions).**
 1. Tortuosity changes a passive signal only through the arc length it adds; at fixed arc length and cross-section it changes nothing in 1-D theory, and the
@@ -737,6 +774,18 @@ if os.path.exists(os.path.join(S, "meta.json")):
                     if fx == fy or (math.isnan(fx) and math.isnan(fy)): continue
                     worst = max(worst, abs(fx - fy) / max(abs(fx), abs(fy)))
         print(f"largest relative difference between script and notebook ARBOR tables: {worst:.2e}")
+    if os.path.exists(os.path.join(S, "density", "summary.csv")):
+        worst = 0.0
+        for name in ("stretches", "cells", "summary", "sensitivity", "by_step", "phantoms"):
+            ra, rb = (list(csv.DictReader(open(os.path.join(d, "density", name + ".csv")))) for d in (S, OUT))
+            assert len(ra) == len(rb)
+            for x, y in zip(ra, rb):
+                for k in x:
+                    try: fx, fy = float(x[k]), float(y[k])
+                    except ValueError: continue
+                    if fx == fy or (math.isnan(fx) and math.isnan(fy)): continue
+                    worst = max(worst, abs(fx - fy) / max(abs(fx), abs(fy)))
+        print(f"largest relative difference between script and notebook DENSITY tables: {worst:.2e}")
 else:
     print("results/script not present: run `python3 spine_neck.py run --out results/script` to compare.")
 print("\nnotebook wall time: %.1f s" % (time.perf_counter() - t_start))

@@ -23,7 +23,7 @@ runs the tests, replays the saved trace and writes `SHA256SUMS`.
 | `results/*/checks.csv`, `run_log.jsonl` | every validation check with value, tolerance, pass/fail | each producer |
 | `results/FAILURES.md` | failures hit during development and what was done | written by hand |
 | `results/tests_log.txt`, `replay_log.txt`, `reproduce_log.txt`, `environment.json` | raw logs of the last `reproduce.sh` | reproduce.sh |
-| `tests/` | 88 `unittest` tests (23 passive, 17 extension, 11 H01, 12 decomposition, 12 MICrONS and comparison, 13 arbors): `python3 -W ignore -m unittest discover -s tests -v` | — |
+| `tests/` | 98 `unittest` tests (23 passive, 17 extension, 11 H01, 12 decomposition, 12 MICrONS and comparison, 13 arbors, 10 density): `python3 -W ignore -m unittest discover -s tests -v` | — |
 | `provenance/` | dependency provenance / integrity / risk report and its checker | — |
 | `inputs/spine-neck-source.md` | the source section supplied by the user | user |
 
@@ -91,6 +91,25 @@ Differences from the H01 sample that limit the comparison:
   `python3 microns_fetch.py` re-downloads them (about 1 min scan of 1.7 GB of the 51 GB synapse table, then about 1 hour).
 
 A difference between the two samples is not established as a species difference.
+
+## Spine density (notebook section 17)
+Spines per µm of dendrite, counted along stretches of dendrite in both segmentations. Geometry is measured; the counting rule is declared in
+`spine_density.py`. No transmitter identity (dopamine or other) is available in either volume.
+
+| Path | What |
+|---|---|
+| `spine_density.py fetch` | **the only density step that uses the network** (anonymous HTTPS). Already run (H01 11 min, MICrONS 18 min); not part of `reproduce.sh` |
+| `spine_density.py run` | offline: synthetic validation, per-cell densities, two-level bootstrap, sensitivity, checks |
+| `h01_data/stretches.csv`, `microns_data/stretches.csv` | every attempted stretch with status (rejections included) and counts |
+| `*/stretch_spines/` | length, volume and position of every counted protrusion |
+| `h01_data/stretches/` | the 4.4 µm H01 voxel boxes (CC BY 4.0, 32 MB). MICrONS boxes are **not in the repository**; hashes in `microns_data/STRETCHES.sha256` |
+| `results/*/density/` | tables, checks and figures from each producer |
+| `results/failures/density_first_counter/` | synthetic test of the first counter, which read dense dendrites 16 % low |
+
+Result: H01 0.60 spines/µm (95 % interval 0.39-0.80; 497 spines on 829 µm, 12 cells, per-cell range 0.03-1.17); MICrONS 0.89 spines/µm (0.64-1.17; 809 spines on
+903 µm, 12 cells, per-cell range 0.22-1.78). Limits: a lower bound (detached spines are not counted; the counter reads synthetic dendrites 6 % low overall and
+up to 20 % low when dense); stubby bumps under 300 nm are excluded; stretches start next to sampled synapses, so densely innervated dendrites are
+over-represented; cells were not selected by type; MICrONS cells are not proofread. The difference between volumes is not established as a species difference.
 
 ## Real dendritic arbors (notebook section 16)
 The straight hypothetical dendrite is replaced by reconstructed arbors from the Allen Cell Types Database (© 2015 Allen Institute for Brain Science,

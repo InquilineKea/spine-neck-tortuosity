@@ -23,6 +23,15 @@ test_cylinder_closed_form (test_decomp.Solver) ... ok
 test_matches_full_sparse_model (test_decomp.Solver) ... ok
 test_matches_time_domain_calcium (test_decomp.Solver) ... ok
 test_weak_pump_limit_is_membrane_area_share (test_decomp.Solver) ... ok
+test_bare_dendrite_has_no_spines_and_right_length (test_density.Counter) ... ok
+test_empty_and_blob_boxes_are_rejected_not_zero (test_density.Counter) ... ok
+test_known_count_recovered (test_density.Counter) ... ok
+test_length_threshold_counts_are_monotone (test_density.Counter) ... ok
+test_near_rejects_a_different_process (test_density.Counter) ... ok
+test_stubby_bumps_not_counted (test_density.Counter) ... ok
+test_ratio_estimator_and_bootstrap (test_density.Estimator) ... ok
+test_script_results (test_density.Saved) ... ok
+test_tables_keep_every_row_and_duplicates_are_marked (test_density.Saved) ... ok
 test_empty_and_off_cell (test_h01.Measurement) ... ok
 test_phantom_pinch_is_seen (test_h01.Measurement) ... ok
 test_phantom_recovery (test_h01.Measurement) ... ok
@@ -89,6 +98,6 @@ test_229_MOhm (test_spine_neck.TestSourceReproduction) ... ok
 test_scaling_table (test_spine_neck.TestSourceReproduction) ... ok
 
 ----------------------------------------------------------------------
-Ran 88 tests in 110.008s
+Ran 97 tests in 129.467s
 
 OK

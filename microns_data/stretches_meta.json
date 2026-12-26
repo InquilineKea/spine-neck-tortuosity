@@ -1,0 +1,11 @@
+{
+ "dataset": "microns",
+ "seed": 0,
+ "n_sources_per_cell": 10,
+ "n_steps": 2,
+ "step_factor": 1.5,
+ "half_nm": 2200.0,
+ "n_rows": 455,
+ "wall_s": 1090.0,
+ "fetched_utc": "2026-12-25T23:49:39Z"
+}

@@ -4,3 +4,4 @@ __pycache__/
 microns_data/cutouts/
 microns_data/nucleus_neuron_svm.csv
 microns_data/synapses_sampled.csv
+microns_data/stretches/

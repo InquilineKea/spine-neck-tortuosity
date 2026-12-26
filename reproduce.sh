@@ -31,6 +31,7 @@ python3 -W ignore h01_model.py run --data microns_data --out results/script/micr
 python3 -W ignore geom_decomp.py run --data microns_data --out results/script/microns_decomp --phantoms results/script/microns/phantoms.csv
 python3 -W ignore compare_datasets.py run --a h01_data --b microns_data --out results/script/compare
 python3 -W ignore arbor_model.py run --arbors arbor_data --out results/script/arbor   # offline: uses the bundled Allen Cell Types SWC reconstructions
+python3 -W ignore spine_density.py run --out results/script/density   # offline: uses the bundled per-stretch spine counts; re-runs the synthetic validation
 step "3/7 build and execute notebook -> results/notebook (clean kernel, top to bottom)"
 python3 build_notebook.py
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=4800 --ExecutePreprocessor.kernel_name=python3 spine_neck_tortuosity.ipynb
@@ -49,11 +50,11 @@ if [ "$H01_REMEASURE" = "1" ]; then
   python3 -W ignore h01_model.py remeasure --data h01_data | tee results/h01_remeasure.json
 fi
 step "7/7 checksums -> SHA256SUMS (H01 cutouts are listed separately in h01_data/CUTOUTS.sha256)"
-find . -type f -not -path './.git/*' -not -path './dist/*' -not -path './h01_data/cutouts/*' -not -path './microns_data/cutouts/*' -not -name SHA256SUMS -not -name reproduce_log.txt -not -name tests_log.txt -not -path '*/__pycache__/*' | LC_ALL=C sort | xargs sha256sum > SHA256SUMS
+find . -type f -not -path './.git/*' -not -path './dist/*' -not -path './h01_data/cutouts/*' -not -path './microns_data/cutouts/*' -not -path './microns_data/stretches/*' -not -name SHA256SUMS -not -name reproduce_log.txt -not -name tests_log.txt -not -path '*/__pycache__/*' | LC_ALL=C sort | xargs sha256sum > SHA256SUMS
 python3 - <<'PY'
 import json, sys
 bad = 0
-for w in ("script", "notebook", "script/biophys", "notebook/biophys", "script/h01", "notebook/h01", "script/decomp", "notebook/decomp", "script/microns", "notebook/microns", "script/microns_decomp", "notebook/microns_decomp", "script/compare", "notebook/compare", "script/arbor", "notebook/arbor"):
+for w in ("script", "notebook", "script/biophys", "notebook/biophys", "script/h01", "notebook/h01", "script/decomp", "notebook/decomp", "script/microns", "notebook/microns", "script/microns_decomp", "notebook/microns_decomp", "script/compare", "notebook/compare", "script/arbor", "notebook/arbor", "script/density", "notebook/density"):
     m = json.load(open(f"results/{w}/meta.json")); bad = bad or m['n_failed_checks']; print(f"{w:16s}: {m['n_checks'] - m['n_failed_checks']}/{m['n_checks']} validation checks passed, {m.get('total_s', m.get('wall_s')):.1f} s")
 sys.exit(1 if bad else 0)
 PY

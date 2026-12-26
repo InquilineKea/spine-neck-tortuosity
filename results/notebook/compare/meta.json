@@ -47,6 +47,6 @@
  "n_checks": 9,
  "n_failed_checks": 0,
  "failed_checks": [],
- "wall_s": 37.1,
+ "wall_s": 33.1,
  "note": "two samples measured by the same code; differences are not established as species differences (selection, proofreading and section thickness differ)"
 }
