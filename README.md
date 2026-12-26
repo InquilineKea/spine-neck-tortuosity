@@ -1,5 +1,12 @@
 # Dendritic spine neck: when does tortuosity change a signal?
 
+**Preliminary, AI-assisted work; not peer reviewed.** The models, the 97 tests,
+the measurement code and this README were written by the Devin coding agent
+between 2026-12-13 and 2026-12-26; every commit in the history is the agent's.
+The human contribution was the source section in `inputs/spine-neck-source.md`
+and the scope. The checks below are the agent's own; no result here has been
+independently reproduced.
+
 Passive head–neck–dendrite cable plus 1-D diffusion, and a biophysical extension (conductance synapse with Mg²⁺ block, buffered and pumped Ca²⁺).
 CPU only, about 5 minutes end to end.
 
