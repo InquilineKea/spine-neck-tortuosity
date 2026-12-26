@@ -57,7 +57,7 @@
  "n_checks": 26,
  "n_failed_checks": 0,
  "failed_checks": [],
- "wall_s": 133.5,
+ "wall_s": 88.0,
  "dataset": "h01",
  "voxel_nm": [
   8.0,

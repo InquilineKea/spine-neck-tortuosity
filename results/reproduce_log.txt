@@ -5,48 +5,51 @@ packages: 20/21 clean; network_reachable=False; credential-like env vars=0
 
 === 2/7 companion script -> results/script ===
 [ok] reproduce        0.00 s
-[ok] A                0.35 s
-[ok] B                1.29 s
-[ok] C                0.78 s
-[ok] overwhelm        0.70 s
-[ok] sensitivity      1.07 s
-[ok] convergence      1.20 s
-[ok] montecarlo      19.73 s
+[ok] A                0.31 s
+[ok] B                1.15 s
+[ok] C                0.62 s
+[ok] overwhelm        0.60 s
+[ok] sensitivity      0.92 s
+[ok] convergence      1.06 s
+[ok] montecarlo      17.39 s
 [ok] validate         0.04 s
-checks: 89/89 passed; total 25.2 s; outputs in results/script
-[ok] bA               1.60 s
-[ok] bB               2.78 s
-[ok] bC               1.86 s
-[ok] pair             0.53 s
-[ok] g_sweep          4.92 s
-[ok] gamma_sweep      7.34 s
-[ok] iso_R            1.31 s
-[ok] mg_control       1.23 s
-[ok] convergence      7.57 s
-[ok] montecarlo      44.14 s
-[ok] validate         0.57 s
-checks: 90/90 passed; total 73.8 s; outputs in results/script/biophys
-H01: 451 spines from 1560 candidates on 12 cells; checks 26/26 passed; 129.7 s; outputs in results/script/h01
-decomposition: 451 spines; checks 28/28 passed; 118.6 s; outputs in results/script/decomp
-MICrONS: 525 spines from 1560 candidates on 12 cells; checks 31/31 passed; 123.9 s; outputs in results/script/microns
-decomposition: 525 spines; checks 28/28 passed; 133.6 s; outputs in results/script/microns_decomp
-compare: H01 451 vs MICrONS 525 necks; checks 9/9 passed; 35.1 s; outputs in results/script/compare
+checks: 89/89 passed; total 22.1 s; outputs in results/script
+[ok] bA               1.47 s
+[ok] bB               2.44 s
+[ok] bC               1.70 s
+[ok] pair             0.49 s
+[ok] g_sweep          4.43 s
+[ok] gamma_sweep      8.35 s
+[ok] iso_R            1.15 s
+[ok] mg_control       1.10 s
+[ok] convergence      7.89 s
+[ok] montecarlo      42.11 s
+[ok] validate         0.51 s
+checks: 90/90 passed; total 71.6 s; outputs in results/script/biophys
+H01: 451 spines from 1560 candidates on 12 cells; checks 26/26 passed; 86.9 s; outputs in results/script/h01
+decomposition: 451 spines; checks 28/28 passed; 94.5 s; outputs in results/script/decomp
+MICrONS: 525 spines from 1560 candidates on 12 cells; checks 31/31 passed; 109.8 s; outputs in results/script/microns
+decomposition: 525 spines; checks 28/28 passed; 128.0 s; outputs in results/script/microns_decomp
+compare: H01 451 vs MICrONS 525 necks; checks 9/9 passed; 43.0 s; outputs in results/script/compare
 arbors: 20 cells, 800 sites; checks 18/18 passed; 38.5 s; outputs in results/script/arbor
+h01: 0.60 spines/um (95% 0.39-0.80), 497 spines on 829 um, 195 stretches, 12 cells
+microns: 0.89 spines/um (95% 0.65-1.17), 809 spines on 903 um, 214 stretches, 12 cells
+density: checks 28/28 passed; 126.3 s; outputs in results/script/density
 
 === 3/7 build and execute notebook -> results/notebook (clean kernel, top to bottom) ===
-wrote spine_neck_tortuosity.ipynb (unexecuted, 67 cells)
+wrote spine_neck_tortuosity.ipynb (unexecuted, 70 cells)
 [NbConvertApp] Converting notebook spine_neck_tortuosity.ipynb to notebook
 [IPKernelApp] WARNING | debugpy_stream undefined, debugging will not be enabled
-[NbConvertApp] Writing 4417145 bytes to spine_neck_tortuosity.ipynb
+[NbConvertApp] Writing 4820102 bytes to spine_neck_tortuosity.ipynb
 
 === 4/7 static HTML export -> export/spine_neck_tortuosity.html ===
 [NbConvertApp] Converting notebook spine_neck_tortuosity.ipynb to html
-[NbConvertApp] WARNING | Alternative text is missing on 30 image(s).
-[NbConvertApp] Writing 4866906 bytes to export/spine_neck_tortuosity.html
+[NbConvertApp] WARNING | Alternative text is missing on 32 image(s).
+[NbConvertApp] Writing 5280147 bytes to export/spine_neck_tortuosity.html
 
 === 5/7 tests -> results/tests_log.txt ===
 ----------------------------------------------------------------------
-Ran 88 tests in 110.008s
+Ran 97 tests in 129.467s
 
 OK
 
@@ -81,21 +84,23 @@ OK
 }
 
 === 7/7 checksums -> SHA256SUMS (H01 cutouts are listed separately in h01_data/CUTOUTS.sha256) ===
-script          : 89/89 validation checks passed, 25.2 s
-notebook        : 89/89 validation checks passed, 25.1 s
-script/biophys  : 90/90 validation checks passed, 73.8 s
-notebook/biophys: 90/90 validation checks passed, 80.1 s
-script/h01      : 26/26 validation checks passed, 129.7 s
-notebook/h01    : 26/26 validation checks passed, 133.5 s
-script/decomp   : 28/28 validation checks passed, 118.6 s
-notebook/decomp : 28/28 validation checks passed, 109.3 s
-script/microns  : 31/31 validation checks passed, 123.9 s
-notebook/microns: 31/31 validation checks passed, 121.8 s
-script/microns_decomp: 28/28 validation checks passed, 133.6 s
-notebook/microns_decomp: 28/28 validation checks passed, 130.7 s
-script/compare  : 9/9 validation checks passed, 35.1 s
-notebook/compare: 9/9 validation checks passed, 37.1 s
+script          : 89/89 validation checks passed, 22.1 s
+notebook        : 89/89 validation checks passed, 25.2 s
+script/biophys  : 90/90 validation checks passed, 71.6 s
+notebook/biophys: 90/90 validation checks passed, 69.0 s
+script/h01      : 26/26 validation checks passed, 86.9 s
+notebook/h01    : 26/26 validation checks passed, 88.0 s
+script/decomp   : 28/28 validation checks passed, 94.5 s
+notebook/decomp : 28/28 validation checks passed, 98.5 s
+script/microns  : 31/31 validation checks passed, 109.8 s
+notebook/microns: 31/31 validation checks passed, 95.0 s
+script/microns_decomp: 28/28 validation checks passed, 128.0 s
+notebook/microns_decomp: 28/28 validation checks passed, 111.0 s
+script/compare  : 9/9 validation checks passed, 43.0 s
+notebook/compare: 9/9 validation checks passed, 33.1 s
 script/arbor    : 18/18 validation checks passed, 38.5 s
-notebook/arbor  : 18/18 validation checks passed, 36.2 s
+notebook/arbor  : 18/18 validation checks passed, 32.5 s
+script/density  : 28/28 validation checks passed, 126.3 s
+notebook/density: 28/28 validation checks passed, 128.2 s
 tests exit code: 0
 REPRODUCTION OK

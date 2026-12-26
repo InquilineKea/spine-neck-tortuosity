@@ -1,0 +1,29 @@
+check,value,tolerance,passed,note
+phantoms 33 nm sections: every stretch measured,0.0,0,True,
+phantoms 33 nm sections: bare dendrites give zero spines,0.0,0,True,
+"phantoms 33 nm sections: stretch length error (worst, fraction)",0.027040484153235123,0.05,True,
+"phantoms 33 nm sections: counted / true spines, all cases pooled",-0.05555555555555558,0.15,True,negative = undercount (touching spines merge)
+phantoms 33 nm sections: worst count error at <= 2.6 spines/um (spines),1.0,2,True,
+"phantoms 33 nm sections: stubby bumps not counted (overcount, spines)",1.0,1,True,
+phantoms 40 nm sections: every stretch measured,0.0,0,True,
+phantoms 40 nm sections: bare dendrites give zero spines,0.0,0,True,
+"phantoms 40 nm sections: stretch length error (worst, fraction)",0.03465502772936091,0.05,True,
+"phantoms 40 nm sections: counted / true spines, all cases pooled",-0.05555555555555558,0.15,True,negative = undercount (touching spines merge)
+phantoms 40 nm sections: worst count error at <= 2.6 spines/um (spines),1.0,2,True,
+"phantoms 40 nm sections: stubby bumps not counted (overcount, spines)",1.0,1,True,
+h01: all sampled cells have a measured stretch,0.0,0,True,
+h01: no stretch contains its source synapse,0.0,0,True,
+h01: every row has a status; none silently dropped,0.0,0,True,
+h01: no download or measurement errors,0.0,0,True,
+h01: at least 100 um of dendrite counted,828.7147181039803,100,True,
+h01: spines counted equals sum of per-cell counts,0.0,0,True,
+h01: density positive and below 10 per um,0.6011635600256655,10,True,
+"h01: walking a second box further does not change density (step 2 - step 1, relative)",0.045737040739232654,0.35,True,a large positive or negative value would mean the box next to the source synapse is not representative
+microns: all sampled cells have a measured stretch,0.0,0,True,
+microns: no stretch contains its source synapse,0.0,0,True,
+microns: every row has a status; none silently dropped,0.0,0,True,
+microns: no download or measurement errors,0.0,0,True,
+microns: at least 100 um of dendrite counted,902.906102942189,100,True,
+microns: spines counted equals sum of per-cell counts,0.0,0,True,
+microns: density positive and below 10 per um,0.8920316345936565,10,True,
+"microns: walking a second box further does not change density (step 2 - step 1, relative)",0.14242475251243247,0.35,True,a large positive or negative value would mean the box next to the source synapse is not representative

@@ -1,0 +1,14 @@
+{
+ "producer": "notebook kernel (spine_neck_tortuosity.ipynb)",
+ "seed": 0,
+ "n_boot": 2000,
+ "min_len_nm": 300.0,
+ "min_vol_um3": 0.004,
+ "margin_nm": 300.0,
+ "half_nm": 2200.0,
+ "dedup_nm": 3000.0,
+ "n_checks": 28,
+ "n_failed_checks": 0,
+ "failed_checks": [],
+ "wall_s": 128.2
+}

@@ -1,0 +1,11 @@
+{
+ "dataset": "h01",
+ "seed": 0,
+ "n_sources_per_cell": 10,
+ "n_steps": 2,
+ "step_factor": 1.5,
+ "half_nm": 2200.0,
+ "n_rows": 485,
+ "wall_s": 679.9,
+ "fetched_utc": "2026-12-25T23:31:28Z"
+}

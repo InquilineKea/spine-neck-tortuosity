@@ -20,6 +20,6 @@
  "n_checks": 18,
  "n_failed_checks": 0,
  "failed_checks": [],
- "wall_s": 36.2,
+ "wall_s": 32.5,
  "note": "arbor shape and diameters measured (Allen Cell Types reconstructions); neck geometry measured (H01, MICrONS); membrane, cytoplasm, buffer and pump parameters hypothetical; steady state"
 }

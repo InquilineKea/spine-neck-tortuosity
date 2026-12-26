@@ -1,0 +1,16 @@
+First version of the spine counter (one spine per connected protrusion), synthetic dendrites, 33 nm sections.
+Columns: spines placed, shaft radius nm, stubby bumps, seed, true spines in counted length, counted.  (40 nm sections gave the same counts.)
+20 250 0 0  18 13
+20 250 0 1  17 15
+20 250 0 2  18 16
+10 150 0 0  10 8
+10 150 0 2  10 9
+30 400 6 0  25 17
+30 400 6 1  25 22
+30 400 6 2  24 20
+15 600 5 0  14 13
+15 600 5 1  13 12
+15 600 5 2  13 11
+10 350 4 0  10 9
+10 350 4 2  10 9
+Cases with 0 to 4 spines and 10 350 4 seed 1 were exact.  Pooled over these rows: 174 counted of 207 (16 % low).

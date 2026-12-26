@@ -84,3 +84,9 @@ Findings:
   sandbox. No account, token or login.
 * **Not verified.** The reconstructed radii (light microscopy; values below the optical resolution are common); that dendrites are complete (cells were
   selected on the database's "intact apical" tag only; basal dendrites can be cut at the slice surface).
+
+## Dendrite stretches for spine density (added for notebook section 17)
+* Same sources, readers and access as the H01 and MICrONS sections above: anonymous HTTPS GET to `storage.googleapis.com`, no credentials, no new dependency, no imported code.
+* `spine_density.py fetch` read 4.4 µm boxes of the segmentation displaced along dendrites from existing neck cutouts (seed 0): 485 rows for H01 (680 s) and 455 for MICrONS (1,090 s); see `*/stretches_meta.json`.
+* H01 boxes are redistributed under CC BY 4.0 (`h01_data/stretches/`, hashes in `h01_data/STRETCHES.sha256`). MICrONS boxes are not redistributed (no redistribution licence found); only counts and hashes are.
+* `spine_density.py run` and the notebook section are offline.
