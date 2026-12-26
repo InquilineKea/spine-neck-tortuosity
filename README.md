@@ -23,7 +23,7 @@ runs the tests, replays the saved trace and writes `SHA256SUMS`.
 | `results/*/checks.csv`, `run_log.jsonl` | every validation check with value, tolerance, pass/fail | each producer |
 | `results/FAILURES.md` | failures hit during development and what was done | written by hand |
 | `results/tests_log.txt`, `replay_log.txt`, `reproduce_log.txt`, `environment.json` | raw logs of the last `reproduce.sh` | reproduce.sh |
-| `tests/` | 98 `unittest` tests (23 passive, 17 extension, 11 H01, 12 decomposition, 12 MICrONS and comparison, 13 arbors, 10 density): `python3 -W ignore -m unittest discover -s tests -v` | — |
+| `tests/` | 97 `unittest` tests (23 passive, 17 extension, 11 H01, 12 decomposition, 12 MICrONS and comparison, 13 arbors, 9 density): `python3 -W ignore -m unittest discover -s tests -v` | — |
 | `provenance/` | dependency provenance / integrity / risk report and its checker | — |
 | `inputs/spine-neck-source.md` | the source section supplied by the user | user |
 
@@ -107,7 +107,7 @@ Spines per µm of dendrite, counted along stretches of dendrite in both segmenta
 | `results/failures/density_first_counter/` | synthetic test of the first counter, which read dense dendrites 16 % low |
 
 Result: H01 0.60 spines/µm (95 % interval 0.39-0.80; 497 spines on 829 µm, 12 cells, per-cell range 0.03-1.17); MICrONS 0.89 spines/µm (0.64-1.17; 809 spines on
-903 µm, 12 cells, per-cell range 0.22-1.78). Limits: a lower bound (detached spines are not counted; the counter reads synthetic dendrites 6 % low overall and
+903 µm, 12 cells, per-cell range 0.22-1.78). About 45 % of the counted protrusions run out of the 4.4 µm box; some of these may be thin branches, not spines. Leaving them all out gives 0.32 (H01) and 0.55 (MICrONS) spines/µm, so the count is uncertain by about that much beyond the interval. Other limits: a lower bound in another respect (detached spines are not counted; the counter reads synthetic dendrites 6 % low overall and
 up to 20 % low when dense); stubby bumps under 300 nm are excluded; stretches start next to sampled synapses, so densely innervated dendrites are
 over-represented; cells were not selected by type; MICrONS cells are not proofread. The difference between volumes is not established as a species difference.
 
